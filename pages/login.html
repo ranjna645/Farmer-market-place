@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | The Farmer Marketplace</title>
+  <meta name="description" content="Sign in to your Farmer, Buyer, or Admin account on The Farmer Marketplace for real-time APMC price updates and intelligence.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="bg-agri-bg text-gray-900 min-h-screen flex flex-col justify-between">
+
+  <!-- Dynamic Navbar -->
+  <div id="app-navbar"></div>
+
+  <main class="flex-1 flex items-center justify-center p-4 my-8">
+    <div class="bg-white rounded-3xl shadow-xl border border-gray-200 overflow-hidden max-w-4xl w-full grid grid-cols-1 md:grid-cols-2">
+      
+      <!-- Left Banner Panel -->
+      <div class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-850 p-8 text-white flex flex-col justify-between relative overflow-hidden">
+        <div class="relative z-10">
+          <div class="flex items-center gap-2 mb-6">
+            <div class="w-9 h-9 bg-amber-400 text-emerald-950 rounded-xl flex items-center justify-center font-extrabold text-xl shadow-lg">🌾</div>
+            <span class="font-heading font-extrabold text-xl tracking-tight">MARKET PLACE</span>
+          </div>
+
+          <h2 class="text-3xl font-extrabold mb-3 leading-tight">Welcome Back 👋</h2>
+          <p class="text-xs text-emerald-200 leading-relaxed">
+            Access real-time APMC price monitoring, manage target price alerts, compare regional mandi buyer rates, and optimize agricultural trade revenue.
+          </p>
+        </div>
+
+        <div class="relative z-10 my-6">
+          <div class="bg-emerald-900/80 backdrop-blur-md p-4 rounded-2xl border border-emerald-700/60 text-xs">
+            <p class="text-amber-300 font-bold mb-1">“Know the Market. Know Your Price. Make Better Decisions.”</p>
+            <span class="text-emerald-300 text-[10px]">— Digital Mandi Intelligence Platform</span>
+          </div>
+        </div>
+
+        <div class="relative z-10 space-y-2">
+          <div class="text-[11px] text-emerald-300 flex items-center gap-2">
+            <i class="fa-solid fa-circle-check text-amber-400"></i> Secure encrypted login portal
+          </div>
+          <div class="text-[11px] text-emerald-300 flex items-center gap-2">
+            <i class="fa-solid fa-bolt text-amber-400"></i> Direct access to verified APMC mandi data
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Login Form Panel -->
+      <div class="p-8 flex flex-col justify-center">
+        
+        <div class="mb-6 text-center">
+          <h3 class="text-2xl font-extrabold text-gray-900">Sign In to Your Account</h3>
+          <p class="text-xs text-gray-500 mt-1">Select your account role to access your dashboard</p>
+
+          <!-- Role Selector Tabs -->
+          <div class="flex justify-center gap-2 mt-4 bg-gray-100 p-1.5 rounded-2xl border border-gray-200 shadow-inner">
+            <button type="button" onclick="selectLoginRole('farmer', this)" class="login-role-btn active flex-1 py-2 text-xs font-extrabold rounded-xl bg-emerald-800 text-white shadow-sm transition">
+              <i class="fa-solid fa-wheat-awn mr-1"></i> Farmer
+            </button>
+            <button type="button" onclick="selectLoginRole('buyer', this)" class="login-role-btn flex-1 py-2 text-xs font-extrabold rounded-xl text-gray-600 hover:text-gray-900 transition">
+              <i class="fa-solid fa-cart-shopping mr-1"></i> Buyer
+            </button>
+            <button type="button" onclick="selectLoginRole('admin', this)" class="login-role-btn flex-1 py-2 text-xs font-extrabold rounded-xl text-gray-600 hover:text-gray-900 transition">
+              <i class="fa-solid fa-user-shield mr-1"></i> Admin
+            </button>
+          </div>
+        </div>
+
+        <form id="login-form" action="../LoginServlet" method="POST" class="space-y-4">
+          <input type="hidden" name="role" id="login-role-hidden" value="farmer" />
+          <div class="form-group">
+            <label class="block text-xs font-bold text-gray-700 mb-1">Email Address or Mobile Number *</label>
+            <div class="relative">
+              <input type="text" name="identity" id="identity-input" required placeholder="farmer@mandi.org or 9845011223" class="w-full bg-gray-50 border border-gray-200 rounded-xl pl-9 pr-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 transition" />
+              <i class="fa-solid fa-user-check absolute left-3 top-3 text-gray-400 text-sm"></i>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-xs font-bold text-gray-700">Password *</label>
+              <a href="#" onclick="showToast('Password Reset', 'For testing, click Quick Demo Presets below or reset password via your registered email.', 'info')" class="text-xs text-emerald-700 font-semibold hover:underline">Forgot Password?</a>
+            </div>
+            <div class="relative">
+              <input type="password" name="password" id="password-input" required placeholder="••••••••" class="w-full bg-gray-50 border border-gray-200 rounded-xl pl-9 pr-9 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 transition" />
+              <i class="fa-solid fa-lock absolute left-3 top-3 text-gray-400 text-sm"></i>
+              <button type="button" onclick="togglePasswordVisibility('password-input', 'pwd-toggle-icon')" class="absolute right-3 top-3 text-gray-400 hover:text-gray-600 text-sm">
+                <i class="fa-solid fa-eye" id="pwd-toggle-icon"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs">
+            <label class="flex items-center gap-2 font-medium text-gray-600 cursor-pointer">
+              <input type="checkbox" class="rounded border-gray-300 text-emerald-700 focus:ring-emerald-600" checked /> Remember Me
+            </label>
+            <span class="text-emerald-700 font-medium">Verified Session</span>
+          </div>
+
+          <button type="submit" id="login-submit-btn" class="w-full btn-agri-primary text-sm py-3 mt-2 shadow-lg flex items-center justify-center gap-2">
+            <i class="fa-solid fa-right-to-bracket"></i> Login as Farmer
+          </button>
+        </form>
+
+        <!-- Quick Demo Presets -->
+        <div class="mt-4 pt-3 border-t border-gray-100">
+          <div class="text-[11px] text-gray-400 font-bold uppercase text-center mb-2">Quick Demo Credentials Preset:</div>
+          <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+            <button type="button" onclick="loadDemoPreset('farmer')" class="py-1 px-2 bg-emerald-50 text-emerald-800 font-bold rounded-lg hover:bg-emerald-100 transition border border-emerald-200 text-center">
+              🌾 Farmer
+            </button>
+            <button type="button" onclick="loadDemoPreset('buyer')" class="py-1 px-2 bg-amber-50 text-amber-800 font-bold rounded-lg hover:bg-amber-100 transition border border-amber-200 text-center">
+              🛒 Buyer
+            </button>
+            <button type="button" onclick="loadDemoPreset('admin')" class="py-1 px-2 bg-purple-50 text-purple-800 font-bold rounded-lg hover:bg-purple-100 transition border border-purple-200 text-center">
+              🛡️ Admin
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-6 text-center text-xs text-gray-500 pt-4 border-t border-gray-100">
+          Don't have an account yet? 
+          <a href="register.html" class="font-bold text-emerald-800 hover:underline">Register New Account</a>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Dynamic Footer -->
+  <div id="app-footer"></div>
+
+  <!-- Scripts -->
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/modal.js"></script>
+  <script src="../js/validation.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/main.js"></script>
+
+  <script>
+    let activeRole = 'farmer';
+
+    function selectLoginRole(role, btn) {
+      activeRole = role;
+      document.querySelectorAll('.login-role-btn').forEach(b => {
+        b.className = "login-role-btn flex-1 py-2 text-xs font-extrabold rounded-xl text-gray-600 hover:text-gray-900 transition";
+      });
+      btn.className = "login-role-btn active flex-1 py-2 text-xs font-extrabold rounded-xl bg-emerald-800 text-white shadow-sm transition";
+      
+      const submitBtn = document.getElementById('login-submit-btn');
+      submitBtn.innerHTML = `<i class="fa-solid fa-right-to-bracket"></i> Login as ${role.charAt(0).toUpperCase() + role.slice(1)}`;
+
+      loadDemoPreset(role);
+    }
+
+    function loadDemoPreset(role) {
+      const identityInput = document.getElementById('identity-input');
+      const pwdInput = document.getElementById('password-input');
+      
+      if (role === 'farmer') { 
+        identityInput.value = 'farmer@mandi.org'; 
+        pwdInput.value = 'farmer123'; 
+      } else if (role === 'buyer') { 
+        identityInput.value = 'buyer@freshfoods.com'; 
+        pwdInput.value = 'buyer123'; 
+      } else { 
+        identityInput.value = 'admin@marketplace.gov.in'; 
+        pwdInput.value = 'admin123'; 
+      }
+    }
+
+    function togglePasswordVisibility(inputId, iconId) {
+      const pwdInput = document.getElementById(inputId);
+      const icon = document.getElementById(iconId);
+      if (pwdInput.type === 'password') {
+        pwdInput.type = 'text';
+        icon.className = 'fa-solid fa-eye-slash';
+      } else {
+        pwdInput.type = 'password';
+        icon.className = 'fa-solid fa-eye';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Set default initial role
+      selectLoginRole('farmer', document.querySelectorAll('.login-role-btn')[0]);
+
+      FormValidator.attach('login-form', (formDataObj) => {
+        const identity = formDataObj.identity;
+        const password = formDataObj.password;
+
+        const res = AuthManager.login(identity, password, activeRole);
+        if (!res.success) {
+          showToast('Login Failed', res.message, 'danger');
+          return;
+        }
+
+        showToast('Login Successful! 👋', `Welcome back, ${res.user.fullname}! Redirecting to ${activeRole} dashboard...`, 'success');
+
+        setTimeout(() => {
+          window.location.href = ComponentRenderer.getPath(`pages/${activeRole}/dashboard.html`);
+        }, 1000);
+      });
+    });
+  </script>
+</body>
+</html>

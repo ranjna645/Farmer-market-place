@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Crop Harvest & Inventory Manager | The Farmer Marketplace</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body class="bg-agri-bg text-gray-900 flex flex-col min-h-screen">
+
+  <div id="app-navbar"></div>
+
+  <div class="flex-1 flex max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 gap-6">
+    
+    <!-- Sidebar -->
+    <div id="app-sidebar"></div>
+
+    <!-- Main Content -->
+    <main class="flex-1 space-y-6">
+      
+      <!-- Top Action Bar -->
+      <div class="bg-gradient-to-r from-emerald-950 to-emerald-900 text-white p-6 rounded-3xl shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold text-amber-300 uppercase tracking-wider bg-emerald-800/80 px-3 py-1 rounded-full border border-emerald-700">Farmer Inventory Control</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold mt-1">My Crop Harvest Manager 🌱</h1>
+          <p class="text-xs text-emerald-200 mt-1">Add harvest details, edit price targets, track buyer bids, and publish to APMC mandis.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="add-crop-details.html" class="btn-agri-yellow text-xs py-2.5 px-4 shadow-md flex items-center gap-1.5 whitespace-nowrap">
+            <i class="fa-solid fa-plus-circle"></i> Add Crop Details
+          </a>
+          <button onclick="openAddCropModal(true)" class="btn-agri-secondary text-xs py-2.5 whitespace-nowrap">
+            <i class="fa-solid fa-bolt"></i> Quick Popup
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats Summary Grid -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="agri-card p-5 border-l-4 border-l-emerald-600">
+          <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block">Active Crop Listings</span>
+          <div id="stat-active-count" class="text-3xl font-extrabold text-emerald-950 mt-1">0</div>
+          <span class="text-xs text-emerald-700 font-bold mt-1 block">Live in APMC Mandis</span>
+        </div>
+
+        <div class="agri-card p-5 border-l-4 border-l-amber-500">
+          <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block">Total Volume Listed</span>
+          <div id="stat-total-volume" class="text-3xl font-extrabold text-gray-900 mt-1">0 kg</div>
+          <span class="text-xs text-gray-500 mt-1 block">Harvest Commodities</span>
+        </div>
+
+        <div class="agri-card p-5 border-l-4 border-l-emerald-400">
+          <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block">Est. Inventory Value</span>
+          <div id="stat-total-value" class="text-3xl font-extrabold text-emerald-900 mt-1">₹0</div>
+          <span class="text-xs text-gray-500 mt-1 block">Expected Gross Yield</span>
+        </div>
+
+        <div class="agri-card p-5 border-l-4 border-l-emerald-900">
+          <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block">Top Offered Mandi</span>
+          <div id="stat-top-mandi" class="text-3xl font-extrabold text-gray-900 mt-1">KR Market</div>
+          <span class="text-xs text-emerald-700 font-bold mt-1 block">Highest Price Hub</span>
+        </div>
+      </div>
+
+      <!-- Filter Controls & Table Card -->
+      <div class="bg-white rounded-3xl border border-gray-200 shadow-sm overflow-hidden p-6 space-y-4">
+        
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-gray-100 pb-4">
+          <div class="flex items-center gap-2 bg-gray-100 p-1 rounded-xl">
+            <button onclick="filterStatus('all', this)" class="crop-filter-btn px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-emerald-950 shadow-sm">All Crops</button>
+            <button onclick="filterStatus('Active', this)" class="crop-filter-btn px-3 py-1.5 text-xs font-bold rounded-lg text-gray-600 hover:text-gray-900">Active (Live)</button>
+            <button onclick="filterStatus('Pending', this)" class="crop-filter-btn px-3 py-1.5 text-xs font-bold rounded-lg text-gray-600 hover:text-gray-900">Pending</button>
+            <button onclick="filterStatus('Sold', this)" class="crop-filter-btn px-3 py-1.5 text-xs font-bold rounded-lg text-gray-600 hover:text-gray-900">Sold</button>
+          </div>
+
+          <a href="add-crop-details.html" class="btn-agri-primary text-xs py-2 px-4 flex items-center gap-1">
+            <i class="fa-solid fa-plus"></i> Add Crop Details
+          </a>
+        </div>
+
+        <div class="table-responsive">
+          <table class="agri-table">
+            <thead>
+              <tr>
+                <th>Listing ID</th>
+                <th>Crop Name</th>
+                <th>Quantity</th>
+                <th>Expected Price</th>
+                <th>Preferred APMC Mandi</th>
+                <th>Status</th>
+                <th>Harvest Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="my-crops-tbody">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <div id="app-footer"></div>
+
+  <!-- Scripts -->
+  <script src="../../js/mock-data.js"></script>
+  <script src="../../js/notifications.js"></script>
+  <script src="../../js/modal.js"></script>
+  <script src="../../js/transaction.js"></script>
+  <script src="../../js/components.js"></script>
+  <script src="../../js/main.js"></script>
+
+  <script>
+    let activeFilter = 'all';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderMyCrops();
+      fetchBackendCrops();
+    });
+
+    async function fetchBackendCrops() {
+      try {
+        const response = await fetch('../../api/dataset?type=crops', { headers: { 'Accept': 'application/json' } });
+        if (response.ok) {
+          const backendData = await response.json();
+          if (Array.isArray(backendData) && backendData.length > 0) {
+            const mappedListings = backendData.map(item => ({
+              id: item.batch_id || `BATCH-${item.id}`,
+              crop: item.crop_name,
+              category: item.category || 'Vegetables',
+              quantity: `${item.quantity} Qtl`,
+              expectedPrice: `₹${item.price}/Qtl`,
+              rawPrice: parseFloat(item.price),
+              market: item.market,
+              harvestDate: item.created_at ? item.created_at.split(' ')[0] : '2026-10-08',
+              status: item.status || 'Active'
+            }));
+            renderListings(mappedListings);
+          }
+        }
+      } catch (e) {
+        console.log('Using local dataset storage');
+      }
+    }
+
+    function filterStatus(status, btn) {
+      activeFilter = status;
+      document.querySelectorAll('.crop-filter-btn').forEach(b => {
+        b.className = "crop-filter-btn px-3 py-1.5 text-xs font-bold rounded-lg text-gray-600 hover:text-gray-900";
+      });
+      btn.className = "crop-filter-btn px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-emerald-950 shadow-sm";
+      renderMyCrops();
+    }
+
+    function renderMyCrops() {
+      let listings = TransactionEngine.getFarmerListings();
+      renderListings(listings);
+    }
+
+    function renderListings(listings) {
+      const tbody = document.getElementById('my-crops-tbody');
+
+      // Update Summary Stats
+      const activeCount = listings.filter(l => l.status === 'Active').length;
+      let totalKg = 0;
+      let totalValue = 0;
+
+      listings.forEach(l => {
+        const qty = parseFloat(l.quantity) || 0;
+        const rate = l.rawPrice || parseFloat((l.expectedPrice || '').replace(/[^0-9.]/g, '')) || 0;
+        totalKg += qty;
+        totalValue += (qty * rate);
+      });
+
+      document.getElementById('stat-active-count').innerText = activeCount;
+      document.getElementById('stat-total-volume').innerText = `${totalKg.toLocaleString('en-IN')} Quintals`;
+      document.getElementById('stat-total-value').innerText = `₹${Math.round(totalValue).toLocaleString('en-IN')}`;
+
+      // Filter listings by active status tab
+      if (activeFilter !== 'all') {
+        listings = listings.filter(l => l.status === activeFilter);
+      }
+
+      if (!listings || listings.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="text-center py-10 text-gray-500 font-medium">
+              <div class="max-w-sm mx-auto text-center space-y-2">
+                <div class="w-12 h-12 bg-emerald-50 text-emerald-800 rounded-full flex items-center justify-center mx-auto text-xl">🌱</div>
+                <h4 class="font-extrabold text-gray-900 text-sm">No Crop Listings Found</h4>
+                <p class="text-xs text-gray-500">Start listing your harvest details to connect with regional buyers.</p>
+                <a href="add-crop-details.html" class="btn-agri-yellow text-xs py-2 px-4 mt-2 inline-block">
+                  + Add Crop Details Now
+                </a>
+              </div>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = listings.map(lst => {
+        let badgeClass = 'agri-badge-success';
+        if (lst.status === 'Sold') badgeClass = 'agri-badge-warning';
+        if (lst.status === 'Pending') badgeClass = 'bg-gray-100 text-gray-700';
+
+        return `
+          <tr>
+            <td class="font-mono text-xs font-bold text-gray-500">${lst.id}</td>
+            <td>
+              <div class="font-extrabold text-emerald-950">${lst.crop}</div>
+              <span class="text-[10px] text-gray-400 font-semibold uppercase">${lst.category || 'Vegetables'}</span>
+            </td>
+            <td class="font-bold text-gray-800">${lst.quantity}</td>
+            <td class="font-extrabold text-emerald-900">${lst.expectedPrice}</td>
+            <td class="text-xs text-gray-600">${lst.market}</td>
+            <td><span class="agri-badge ${badgeClass}">${lst.status}</span></td>
+            <td class="text-xs text-gray-500">${lst.harvestDate || '2026-08-15'}</td>
+            <td>
+              <div class="flex items-center gap-1.5">
+                <button onclick="openFarmerCropDetailsModal('${lst.id}')" title="View Full Record" class="btn-agri-secondary text-[11px] px-2 py-1 flex items-center gap-1">
+                  <i class="fa-solid fa-eye"></i> Details
+                </button>
+                <button onclick="openEditCropModal('${lst.id}')" title="Edit Listing" class="text-xs text-blue-600 hover:text-blue-800 p-1 font-bold">
+                  <i class="fa-solid fa-pen-to-square"></i>
+                </button>
+                <button onclick="confirmDeleteListing('${lst.id}')" title="Delete Listing" class="text-xs text-red-500 hover:text-red-700 p-1 font-bold">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function confirmDeleteListing(id) {
+      Modal.confirm('Delete Harvest Listing?', 'Are you sure you want to remove this crop listing permanently?', () => {
+        TransactionEngine.deleteFarmerListing(id);
+        showToast('Listing Removed', `Crop listing ${id} has been deleted.`, 'warning');
+        renderMyCrops();
+      });
+    }
+  </script>
+</body>
+</html>
+

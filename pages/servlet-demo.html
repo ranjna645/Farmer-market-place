@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phase 2: Client-Server Data Flow & Servlets | The Farmer Marketplace</title>
+  <meta name="description" content="Phase 2: Client-Server Data Flow. HTTP GET/POST form submissions, Java Servlet request processing, dynamic server-generated responses, and Apache Tomcat execution.">
+  
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css?v=20261111">
+  <link rel="stylesheet" href="../css/components.css?v=20261111">
+  <link rel="stylesheet" href="../css/responsive.css?v=20261111">
+</head>
+<body class="bg-agri-bg text-gray-900 min-h-screen flex flex-col justify-between">
+
+  <!-- Persistent Course Phases Top Navigation Bar (High Visibility) -->
+  <header id="top-phases-bar" class="bg-slate-950 text-white border-b-2 border-emerald-500 shadow-2xl sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <a href="../index.html" class="flex items-center gap-2 text-white hover:text-amber-300 transition">
+          <div class="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center shadow">
+            <i class="fa-solid fa-wheat-awn text-white text-base"></i>
+          </div>
+          <span class="font-extrabold text-sm sm:text-base tracking-tight text-white">THE FARMER MARKETPLACE</span>
+        </a>
+        <span class="text-slate-600 font-bold hidden sm:inline">|</span>
+        <span class="text-[11px] font-black uppercase tracking-wider text-amber-300 bg-amber-400/15 px-2.5 py-1 rounded-lg border border-amber-400/40 flex items-center gap-1.5 shadow-sm">
+          <i class="fa-solid fa-layer-group text-amber-400"></i> Course Phases:
+        </span>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap text-xs font-bold">
+        <a href="phase1-demo.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white shadow-md transition transform hover:-translate-y-0.5 border border-emerald-400" title="Phase 1: Farmer Personal Registration & Validation (CLO1)">
+          <i class="fa-solid fa-user-check"></i>
+          <span class="bg-white/20 px-1.5 py-0.5 rounded text-[10px] font-black">PHASE 1</span>
+          <span>Farmer Registration</span>
+        </a>
+        <a href="servlet-demo.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-400 ring-2 ring-amber-200 text-slate-950 font-black shadow-md transition border border-amber-300" title="Phase 2: Client-Server Data Flow & Servlets (CLO2)">
+          <i class="fa-solid fa-bolt"></i>
+          <span>Phase 2</span>
+          <span class="opacity-95 font-bold hidden sm:inline">: Servlets (GET/POST) (Active)</span>
+        </a>
+        <a href="phase3-demo.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white shadow-md transition transform hover:-translate-y-0.5 border border-sky-400" title="Phase 3: Data Handling & State Management (CLO3)">
+          <i class="fa-solid fa-memory"></i>
+          <span>Phase 3</span>
+          <span class="opacity-90 font-medium hidden sm:inline">: State & Sessions</span>
+        </a>
+        <a href="phase4-demo.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white shadow-md transition transform hover:-translate-y-0.5 border border-purple-400" title="Phase 4: Data Processing & Final Integration (CLO3)">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Phase 4</span>
+          <span class="opacity-90 font-medium hidden sm:inline">: Data Analytics</span>
+        </a>
+      </div>
+      <div class="hidden lg:flex items-center gap-2 text-xs font-mono text-emerald-400">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        <span class="font-bold">Tomcat 8080 Live</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dynamic Navbar -->
+  <div id="app-navbar"></div>
+
+  <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-8">
+    
+    <!-- Hero Header -->
+    <div class="bg-gradient-to-r from-emerald-950 via-slate-900 to-amber-950 text-white p-6 sm:p-10 rounded-3xl shadow-2xl relative overflow-hidden border border-emerald-800">
+      <div class="relative z-10 max-w-3xl">
+        <div class="inline-flex items-center gap-2 bg-emerald-800/80 border border-emerald-700/80 rounded-full px-4 py-1.5 text-xs font-bold text-amber-300 mb-4 shadow-inner">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          APMC MANDI GATEWAY &bull; PHASE 2
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-3">
+          APMC Produce Submission & Server Gateway 🏛️
+        </h1>
+        <p class="text-sm text-emerald-100 leading-relaxed">
+          Submit crop harvest batches directly to the Apache Tomcat backend via HTTP GET or POST. The Java Servlets process requests dynamically and return instant server-generated responses.
+        </p>
+      </div>
+      
+      <div class="mt-6 flex flex-wrap gap-3 relative z-10 text-xs font-bold">
+        <span class="bg-emerald-900/90 text-emerald-300 px-3.5 py-1.5 rounded-xl border border-emerald-700/80 flex items-center gap-1.5 shadow-sm">
+          <i class="fa-solid fa-server text-emerald-400"></i> Apache Tomcat 8080 Active
+        </span>
+        <span class="bg-slate-900/90 text-amber-300 px-3.5 py-1.5 rounded-xl border border-slate-700/80 flex items-center gap-1.5 shadow-sm">
+          <i class="fa-solid fa-bolt text-amber-400"></i> Dynamic Servlet Response
+        </span>
+      </div>
+    </div>
+
+    <!-- Live Execution Status Bar -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      
+      <div class="agri-card p-5 border-l-4 border-l-amber-500 flex flex-col justify-between shadow-sm">
+        <div class="flex items-center justify-between text-gray-500 text-xs font-bold mb-1">
+          <span>HTTP METHOD</span>
+          <i class="fa-solid fa-arrow-right-arrow-left text-amber-600 text-base"></i>
+        </div>
+        <div id="stat-http-method" class="text-2xl font-extrabold text-amber-900 font-mono">POST</div>
+        <p class="text-[11px] text-gray-500 mt-2 pt-2 border-t border-gray-100">Switches dynamically per request</p>
+      </div>
+
+      <div class="agri-card p-5 border-l-4 border-l-emerald-600 flex flex-col justify-between shadow-sm">
+        <div class="flex items-center justify-between text-gray-500 text-xs font-bold mb-1">
+          <span>ACTIVE SERVLET</span>
+          <i class="fa-solid fa-gears text-emerald-600 text-base"></i>
+        </div>
+        <div id="stat-active-servlet" class="text-base font-extrabold text-emerald-900 font-mono truncate">AddCropServlet</div>
+        <p class="text-[11px] text-gray-500 mt-2 pt-2 border-t border-gray-100">Compiled Java Servlet Class</p>
+      </div>
+
+      <div class="agri-card p-5 border-l-4 border-l-sky-500 flex flex-col justify-between shadow-sm">
+        <div class="flex items-center justify-between text-gray-500 text-xs font-bold mb-1">
+          <span>SERVER STATUS</span>
+          <i class="fa-solid fa-circle-check text-sky-600 text-base"></i>
+        </div>
+        <div class="text-2xl font-extrabold text-sky-900 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span> 200 OK
+        </div>
+        <p class="text-[11px] text-gray-500 mt-2 pt-2 border-t border-gray-100">Tomcat container responding</p>
+      </div>
+
+      <div class="agri-card p-5 border-l-4 border-l-purple-600 flex flex-col justify-between shadow-sm">
+        <div class="flex items-center justify-between text-gray-500 text-xs font-bold mb-1">
+          <span>RESPONSE LATENCY</span>
+          <i class="fa-solid fa-stopwatch text-purple-600 text-base"></i>
+        </div>
+        <div id="stat-latency" class="text-2xl font-extrabold text-purple-900 font-mono">14 ms</div>
+        <p class="text-[11px] text-gray-500 mt-2 pt-2 border-t border-gray-100">Round-trip servlet execution</p>
+      </div>
+
+    </div>
+
+    <!-- Client-Server Interactive Studio -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Left Column: Interactive Form & Transmission Controls -->
+      <div class="lg:col-span-5 bg-white rounded-3xl border border-gray-200 shadow-lg p-6 sm:p-8 space-y-6">
+        <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-amber-100 text-amber-800 rounded-xl flex items-center justify-center font-extrabold text-lg">
+              <i class="fa-solid fa-paper-plane"></i>
+            </div>
+            <div>
+              <h2 class="font-extrabold text-gray-900 text-base">Produce Submission & Query Form</h2>
+              <p class="text-xs text-gray-500">Configure parameters, select HTTP method, and send to Mandi Servlets</p>
+            </div>
+          </div>
+          <span class="bg-amber-100 text-amber-900 text-xs font-bold px-2.5 py-1 rounded-full border border-amber-200">
+            Live Gateway
+          </span>
+        </div>
+
+        <!-- 1-Click Quick Fill Presets -->
+        <div class="bg-amber-50/70 p-3.5 rounded-2xl border border-amber-200/80 space-y-2">
+          <label class="block text-xs font-bold text-amber-950 flex items-center gap-1.5">
+            <i class="fa-solid fa-wand-magic-sparkles text-amber-600"></i> Quick Fill Presets:
+          </label>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button type="button" onclick="setPreset('Sharbati Wheat', 'Grains', 'Golden Grain', 150, 2850, 'Indore Mandi', 'farmer@mandi.org')" class="px-2.5 py-1 bg-white hover:bg-amber-100 border border-amber-300 rounded-lg font-bold text-gray-800 transition">
+              🌾 Sharbati Wheat
+            </button>
+            <button type="button" onclick="setPreset('Jyoti Potato', 'Vegetables', 'Grade 1 Fresh', 90, 1950, 'Koyambedu APMC', 'farmer@mandi.org')" class="px-2.5 py-1 bg-white hover:bg-amber-100 border border-amber-300 rounded-lg font-bold text-gray-800 transition">
+              🥔 Jyoti Potato
+            </button>
+            <button type="button" onclick="setPreset('Guntur Chilli', 'Spices', 'Teja Dry Red', 25, 18500, 'Guntur Mirchi Yard', 'farmer@mandi.org')" class="px-2.5 py-1 bg-white hover:bg-amber-100 border border-amber-300 rounded-lg font-bold text-gray-800 transition">
+              🌶️ Guntur Chilli
+            </button>
+          </div>
+        </div>
+
+        <!-- Request Dispatcher Form -->
+        <form id="servlet-dispatch-form" onsubmit="executeServletRequest(event)" class="space-y-4">
+          
+          <!-- Method & Endpoint Selector -->
+          <div class="grid grid-cols-2 gap-3 p-3 bg-gray-50 rounded-2xl border border-gray-200">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">HTTP Method</label>
+              <div class="flex items-center gap-2">
+                <label class="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2 bg-white border border-gray-300 rounded-xl cursor-pointer font-bold text-xs hover:border-emerald-500 has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50 has-[:checked]:text-emerald-800 transition">
+                  <input type="radio" name="httpMethod" value="POST" checked onchange="updateMethodDisplay('POST')" class="accent-emerald-600">
+                  POST
+                </label>
+                <label class="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2 bg-white border border-gray-300 rounded-xl cursor-pointer font-bold text-xs hover:border-amber-500 has-[:checked]:border-amber-600 has-[:checked]:bg-amber-50 has-[:checked]:text-amber-900 transition">
+                  <input type="radio" name="httpMethod" value="GET" onchange="updateMethodDisplay('GET')" class="accent-amber-600">
+                  GET
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Target Servlet</label>
+              <select id="sel-target-servlet" onchange="updateTargetServlet()" class="w-full bg-white border border-gray-300 rounded-xl px-2.5 py-1.5 text-xs font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                <option value="AddCropServlet">AddCropServlet (Crop Ingestion)</option>
+                <option value="SearchPricesServlet">SearchPricesServlet (Price Query)</option>
+                <option value="DynamicResponseServlet">DynamicResponseServlet (Inspector)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Commodity Name -->
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Crop Commodity Name *</label>
+            <input type="text" id="req-cropName" name="cropName" value="Sharbati Wheat" required class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+
+          <!-- Category & Variety -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Category</label>
+              <select id="req-category" name="category" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                <option value="Grains">🌾 Grains</option>
+                <option value="Vegetables">🍅 Vegetables</option>
+                <option value="Fruits">🍎 Fruits</option>
+                <option value="Spices">🌶️ Spices</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Variety / Grade</label>
+              <input type="text" id="req-variety" name="variety" value="Golden Grain" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+          </div>
+
+          <!-- Quantity & Price -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Quantity (Quintals) *</label>
+              <input type="number" id="req-quantity" name="quantity" value="150" step="0.5" min="0.1" required class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Asking Price (₹ / Qtl) *</label>
+              <input type="number" id="req-price" name="price" value="2850" step="10" min="1" required class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm font-extrabold text-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+          </div>
+
+          <!-- Mandi & Email -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">APMC Mandi Yard</label>
+              <select id="req-market" name="market" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                <option value="Indore Mandi">Indore Mandi (MP)</option>
+                <option value="Yeshwanthpur APMC">Yeshwanthpur (Bengaluru)</option>
+                <option value="Azadpur APMC">Azadpur (Delhi)</option>
+                <option value="Vashi APMC">Vashi APMC (Mumbai)</option>
+                <option value="Lasalgaon APMC">Lasalgaon APMC (Nashik)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Farmer Contact</label>
+              <input type="email" id="req-email" name="farmerEmail" value="farmer@mandi.org" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" id="btn-submit-request" class="w-full btn-agri-primary text-sm py-3 shadow-md flex items-center justify-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i> Submit Request to APMC Servlets
+          </button>
+        </form>
+
+        <!-- Quick 1-Click Additional Servlet Actions -->
+        <div class="pt-4 border-t border-gray-100 space-y-2">
+          <span class="text-[11px] font-bold text-gray-500 uppercase tracking-wide block">Quick Test Other Servlets:</span>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <button onclick="quickTestLogin()" class="p-2.5 bg-gray-50 hover:bg-emerald-50 text-gray-700 hover:text-emerald-800 rounded-xl border border-gray-200 font-bold transition flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-key text-amber-600"></i> Test LoginServlet (POST)
+            </button>
+            <button onclick="quickTestDiagnostic()" class="p-2.5 bg-gray-50 hover:bg-sky-50 text-gray-700 hover:text-sky-800 rounded-xl border border-gray-200 font-bold transition flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-radar text-sky-600"></i> Test Diagnostic (GET)
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Live Dynamic Server Response Viewer -->
+      <div class="lg:col-span-7 space-y-6">
+        
+        <div class="bg-white rounded-3xl border border-gray-200 shadow-lg p-6 space-y-4">
+          
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-gray-100 pb-3 gap-2">
+            <div>
+              <h3 class="font-extrabold text-gray-900 text-base flex items-center gap-2">
+                <i class="fa-solid fa-terminal text-emerald-700"></i> Live Dynamic Server Response
+              </h3>
+              <p class="text-xs text-gray-500">HTML and JSON streamed in real time from Apache Tomcat</p>
+            </div>
+
+            <!-- View Mode Switcher -->
+            <div class="flex items-center gap-1 bg-gray-100 p-1 rounded-xl text-xs font-bold">
+              <button id="tab-html" onclick="switchResponseView('html')" class="px-3 py-1.5 rounded-lg bg-white text-gray-900 shadow-sm transition">
+                HTML View
+              </button>
+              <button id="tab-json" onclick="switchResponseView('json')" class="px-3 py-1.5 rounded-lg text-gray-600 hover:text-gray-900 transition">
+                JSON Stream
+              </button>
+            </div>
+          </div>
+
+          <!-- Request Diagnostic Bar -->
+          <div class="p-3 bg-slate-950 text-white rounded-2xl border border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+            <div class="flex items-center gap-2">
+              <span id="res-badge-method" class="bg-amber-500 text-slate-950 px-2 py-0.5 rounded font-extrabold">POST</span>
+              <span id="res-badge-url" class="text-emerald-400">/AddCropServlet</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span id="res-badge-status" class="text-emerald-400 font-bold"><i class="fa-solid fa-circle-check"></i> 200 OK</span>
+              <span id="res-badge-time" class="text-slate-400">Time: 18ms</span>
+            </div>
+          </div>
+
+          <!-- Live HTML Frame Container -->
+          <div id="container-html-view" class="rounded-2xl overflow-hidden border border-gray-200 bg-slate-900 shadow-inner">
+            <iframe id="servlet-response-frame" name="servlet-response-frame" src="../AddCropServlet" class="w-full h-[450px] bg-slate-900 text-white border-0"></iframe>
+          </div>
+
+          <!-- Live JSON View Container (Hidden initially) -->
+          <div id="container-json-view" class="hidden rounded-2xl overflow-hidden border border-gray-200 bg-slate-950 p-4 text-xs font-mono text-emerald-400 h-[450px] overflow-y-auto">
+            <pre id="json-response-content">// Click Dispatch Request or switch view to inspect raw JSON output stream...</pre>
+          </div>
+
+          <div class="p-3 bg-gray-50 rounded-2xl border border-gray-200 text-xs text-gray-600 flex items-center justify-between">
+            <span>Server Response Rendered dynamically by Java Servlet</span>
+            <button onclick="refreshServletFrame()" class="text-emerald-700 hover:text-emerald-800 font-bold flex items-center gap-1">
+              <i class="fa-solid fa-rotate"></i> Refresh View
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Dynamic Footer -->
+  <div id="app-footer"></div>
+
+  <!-- Scripts -->
+  <script src="../js/auth.js"></script>
+  <script src="../js/components.js"></script>
+  <script>
+    let activeMethod = 'POST';
+    let activeServlet = 'AddCropServlet';
+    let currentResponseView = 'html';
+
+    function updateMethodDisplay(method) {
+      activeMethod = method;
+      document.getElementById('stat-http-method').innerText = method;
+      document.getElementById('res-badge-method').innerText = method;
+      document.getElementById('res-badge-method').className = method === 'POST' ? 'bg-amber-500 text-slate-950 px-2 py-0.5 rounded font-extrabold' : 'bg-sky-500 text-white px-2 py-0.5 rounded font-extrabold';
+    }
+
+    function updateTargetServlet() {
+      activeServlet = document.getElementById('sel-target-servlet').value;
+      document.getElementById('stat-active-servlet').innerText = activeServlet;
+      document.getElementById('res-badge-url').innerText = '/' + activeServlet;
+    }
+
+    function setPreset(name, cat, variety, qty, price, market, email) {
+      document.getElementById('req-cropName').value = name;
+      document.getElementById('req-category').value = cat;
+      document.getElementById('req-variety').value = variety;
+      document.getElementById('req-quantity').value = qty;
+      document.getElementById('req-price').value = price;
+      document.getElementById('req-market').value = market;
+      document.getElementById('req-email').value = email;
+    }
+
+    async function executeServletRequest(e) {
+      if (e) e.preventDefault();
+      const startTime = performance.now();
+
+      const cropName = document.getElementById('req-cropName').value.trim();
+      const category = document.getElementById('req-category').value;
+      const variety = document.getElementById('req-variety').value.trim();
+      const quantity = document.getElementById('req-quantity').value;
+      const price = document.getElementById('req-price').value;
+      const market = document.getElementById('req-market').value;
+      const email = document.getElementById('req-email').value.trim();
+
+      let targetUrl = `../${activeServlet}`;
+      
+      if (activeServlet === 'DynamicResponseServlet') {
+        targetUrl = `../dynamic-response`;
+      }
+
+      // If user is looking at HTML view, use iframe form submission
+      if (currentResponseView === 'html') {
+        const form = document.createElement('form');
+        form.method = activeMethod;
+        form.action = targetUrl;
+        form.target = 'servlet-response-frame';
+
+        const fields = { cropName, category, variety, quantity, price, market, farmerEmail: email, location: 'India' };
+        for (const [k, v] of Object.entries(fields)) {
+          const input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = k;
+          input.value = v;
+          form.appendChild(input);
+        }
+
+        document.body.appendChild(form);
+        form.submit();
+        document.body.removeChild(form);
+
+        const elapsed = (performance.now() - startTime).toFixed(1);
+        document.getElementById('stat-latency').innerText = `${elapsed} ms`;
+        document.getElementById('res-badge-time').innerText = `Time: ${elapsed}ms`;
+        document.getElementById('res-badge-status').innerHTML = `<i class="fa-solid fa-circle-check"></i> 200 OK`;
+      } else {
+        // JSON view
+        try {
+          const bodyData = new URLSearchParams({ cropName, category, variety, quantity, price, market, farmerEmail: email, location: 'India' });
+          let fetchUrl = targetUrl + (activeMethod === 'GET' ? '?' + bodyData.toString() : '');
+          let options = {
+            method: activeMethod,
+            headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }
+          };
+          if (activeMethod === 'POST') {
+            options.body = bodyData;
+          }
+
+          const res = await fetch(fetchUrl, options);
+          const elapsed = (performance.now() - startTime).toFixed(1);
+          document.getElementById('stat-latency').innerText = `${elapsed} ms`;
+          document.getElementById('res-badge-time').innerText = `Time: ${elapsed}ms`;
+          document.getElementById('res-badge-status').innerHTML = `<i class="fa-solid fa-circle-check"></i> ${res.status} ${res.statusText}`;
+
+          const json = await res.json();
+          document.getElementById('json-response-content').innerText = JSON.stringify(json, null, 2);
+        } catch (err) {
+          document.getElementById('json-response-content').innerText = `// Note: Target servlet returned dynamic HTML response. Switch to HTML view to view formatted page.`;
+        }
+      }
+    }
+
+    function switchResponseView(view) {
+      currentResponseView = view;
+      const htmlBtn = document.getElementById('tab-html');
+      const jsonBtn = document.getElementById('tab-json');
+      const htmlBox = document.getElementById('container-html-view');
+      const jsonBox = document.getElementById('container-json-view');
+
+      if (view === 'html') {
+        htmlBtn.className = 'px-3 py-1.5 rounded-lg bg-white text-gray-900 shadow-sm transition';
+        jsonBtn.className = 'px-3 py-1.5 rounded-lg text-gray-600 hover:text-gray-900 transition';
+        htmlBox.classList.remove('hidden');
+        jsonBox.classList.add('hidden');
+      } else {
+        jsonBtn.className = 'px-3 py-1.5 rounded-lg bg-white text-gray-900 shadow-sm transition';
+        htmlBtn.className = 'px-3 py-1.5 rounded-lg text-gray-600 hover:text-gray-900 transition';
+        jsonBox.classList.remove('hidden');
+        htmlBox.classList.add('hidden');
+        executeServletRequest();
+      }
+    }
+
+    function quickTestLogin() {
+      document.getElementById('sel-target-servlet').value = 'LoginServlet';
+      updateTargetServlet();
+      updateMethodDisplay('POST');
+      document.querySelector('input[name="httpMethod"][value="POST"]').checked = true;
+
+      const form = document.createElement('form');
+      form.method = 'POST';
+      form.action = '../LoginServlet';
+      form.target = 'servlet-response-frame';
+
+      const f1 = document.createElement('input');
+      f1.type = 'hidden'; f1.name = 'identity'; f1.value = 'farmer@mandi.org';
+      const f2 = document.createElement('input');
+      f2.type = 'hidden'; f2.name = 'password'; f2.value = 'farmer123';
+      const f3 = document.createElement('input');
+      f3.type = 'hidden'; f3.name = 'role'; f3.value = 'farmer';
+
+      form.appendChild(f1); form.appendChild(f2); form.appendChild(f3);
+      document.body.appendChild(form);
+      form.submit();
+      document.body.removeChild(form);
+
+      switchResponseView('html');
+    }
+
+    function quickTestDiagnostic() {
+      document.getElementById('sel-target-servlet').value = 'DynamicResponseServlet';
+      updateTargetServlet();
+      updateMethodDisplay('GET');
+      document.querySelector('input[name="httpMethod"][value="GET"]').checked = true;
+
+      document.getElementById('servlet-response-frame').src = '../dynamic-response?clientTest=Phase2Interactive&status=verified';
+      switchResponseView('html');
+    }
+
+    function refreshServletFrame() {
+      document.getElementById('servlet-response-frame').contentWindow.location.reload();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      ComponentRenderer.renderNavbar('app-navbar');
+      ComponentRenderer.renderFooter('app-footer');
+      updateTargetServlet();
+    });
+  </script>
+</body>
+</html>

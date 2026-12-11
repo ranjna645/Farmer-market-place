@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Market Prices | The Farmer Marketplace</title>
+  <meta name="description" content="Explore real-time agricultural crop prices across different markets with interactive filtering and sorting.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="bg-agri-bg text-gray-900 flex flex-col min-h-screen">
+
+  <div id="app-navbar"></div>
+
+  <div class="flex-1 flex max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 gap-6">
+    
+    <!-- Sidebar -->
+    <div id="app-sidebar"></div>
+
+    <!-- Main Content & Filters -->
+    <main class="flex-1 space-y-6">
+
+      <!-- Top Action Bar Header -->
+      <div class="bg-gradient-to-r from-emerald-950 to-emerald-900 text-white p-6 rounded-3xl shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold text-amber-300 uppercase tracking-widest bg-emerald-800/80 px-3 py-1 rounded-full border border-emerald-700">Real-Time Mandi Intelligence</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold mt-1">Live Market Prices 🌾</h1>
+          <p class="text-xs text-emerald-200 mt-1">Explore current agricultural prices, compare APMC markets, and track live trends.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="phase4-demo.html" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs py-2.5 px-4 rounded-xl shadow-md flex items-center gap-1.5 whitespace-nowrap transition">
+            <i class="fa-solid fa-chart-pie"></i> Phase 4 Analytics &rarr;
+          </a>
+          <button onclick="openModal('alert-modal')" class="btn-agri-yellow text-xs py-2.5 px-4 shadow-md flex items-center gap-1.5 whitespace-nowrap">
+            <i class="fa-solid fa-bell"></i> Set Target Alert
+          </button>
+        </div>
+      </div>
+
+      <!-- Phase 4 Live Integrated Mandi Aggregations Banner (CLO3) -->
+      <div class="bg-gradient-to-r from-amber-950 via-slate-900 to-emerald-950 text-white p-4 rounded-2xl shadow-lg border border-amber-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 bg-amber-400 text-slate-950 rounded-xl flex items-center justify-center font-bold text-base shrink-0">
+            📊
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-amber-300">Phase 4 Real-Time Aggregated Analytics Engine (Tomcat 8080)</span>
+              <span class="bg-emerald-900/80 text-emerald-300 px-2 py-0.5 rounded-full text-[10px] font-bold border border-emerald-700">Live Servlet Feed</span>
+            </div>
+            <div id="phase4-live-summary-text" class="text-slate-300 mt-0.5">
+              Loading live harvest aggregations...
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="phase4-demo.html" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition flex items-center gap-1.5 whitespace-nowrap shadow-md">
+            <i class="fa-solid fa-play"></i> Open Pipeline & Form
+          </a>
+        </div>
+      </div>
+    
+    <!-- Filter & Controls Toolbar -->
+    <div class="bg-white p-5 rounded-2xl shadow-sm border border-emerald-900/10 mb-6 space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        
+        <!-- Search Input -->
+        <div class="md:col-span-2 relative">
+          <label class="block text-xs font-bold text-gray-700 mb-1">Search Crop / Commodity</label>
+          <div class="relative">
+            <input type="text" id="price-search" placeholder="Type crop name (e.g. Tomato, Rice)..." class="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-gray-400 text-sm"></i>
+          </div>
+        </div>
+
+        <!-- Category Dropdown -->
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Category</label>
+          <select id="filter-category" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+            <option value="">All Categories</option>
+            <option value="Vegetables">Vegetables</option>
+            <option value="Fruits">Fruits</option>
+            <option value="Grains">Grains</option>
+            <option value="Pulses">Pulses</option>
+            <option value="Spices">Spices</option>
+            <option value="Oilseeds">Oilseeds</option>
+          </select>
+        </div>
+
+        <!-- Market Dropdown -->
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">APMC Market</label>
+          <select id="filter-market" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+            <option value="">All Markets</option>
+            <option value="KR Market">KR Market (Bengaluru)</option>
+            <option value="Yeshwanthpur APMC Yard">Yeshwanthpur APMC</option>
+            <option value="Bandipalya APMC Market">Bandipalya (Mysuru)</option>
+            <option value="Hassan APMC Yard">Hassan APMC</option>
+            <option value="Tumakuru Grain Market">Tumakuru Market</option>
+            <option value="Hubballi APMC Market">Hubballi APMC</option>
+          </select>
+        </div>
+
+      </div>
+
+      <!-- Secondary Toolbar: Sorting & View Options -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-gray-100">
+        <div class="flex items-center gap-3 w-full sm:w-auto">
+          <span class="text-xs font-bold text-gray-500 whitespace-nowrap">Sort By:</span>
+          <select id="sort-by" class="bg-gray-50 border border-gray-200 rounded-lg px-3 py-1.5 text-xs font-semibold focus:outline-none">
+            <option value="latest">Latest Updated</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="name-az">Crop Name (A-Z)</option>
+            <option value="name-za">Crop Name (Z-A)</option>
+          </select>
+
+          <button id="clear-filters-btn" class="text-xs text-red-600 hover:underline font-semibold ml-2">
+            Clear Filters
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between sm:justify-end gap-4 w-full sm:w-auto">
+          <span id="results-count-text" class="text-xs font-bold text-emerald-800">Showing 12 results</span>
+
+          <div class="flex items-center bg-gray-100 p-1 rounded-lg">
+            <button id="view-grid-btn" class="px-3 py-1 text-xs font-bold rounded-md bg-white text-emerald-950 shadow-sm transition">
+              <i class="fa-solid fa-border-all mr-1"></i> Grid
+            </button>
+            <button id="view-table-btn" class="px-3 py-1 text-xs font-bold rounded-md text-gray-600 hover:text-gray-900 transition">
+              <i class="fa-solid fa-list mr-1"></i> Table
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Display Area -->
+    <div id="grid-view-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      <!-- Grid items rendered dynamically -->
+    </div>
+
+    <div id="table-view-container" class="hidden bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm">
+      <div class="table-responsive">
+        <table class="agri-table">
+          <thead>
+            <tr>
+              <th>Crop & Grade</th>
+              <th>Category</th>
+              <th>APMC Market</th>
+              <th>Current Price</th>
+              <th>24h Change</th>
+              <th>Updated</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="crop-table-body">
+            <!-- Table rows rendered dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden bg-white p-12 rounded-2xl text-center border border-gray-200 my-8">
+      <div class="w-16 h-16 bg-amber-100 text-amber-700 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+        🌾
+      </div>
+      <h3 class="text-xl font-bold text-gray-900 mb-1">No agricultural crops match your search</h3>
+      <p class="text-xs text-gray-500 mb-4">Try clearing filters or searching for another commodity.</p>
+      <button onclick="resetFilters()" class="btn-agri-primary text-xs py-2 px-4">
+        Reset Search & Filters
+      </button>
+    </div>
+
+    <!-- Pagination Controls -->
+    <div id="pagination-wrapper" class="flex items-center justify-between mt-8 pt-4 border-t border-gray-200">
+      <span class="text-xs text-gray-500 font-medium">Page <span id="current-page-num">1</span> of <span id="total-pages-num">2</span></span>
+      <div class="flex items-center gap-2">
+        <button id="prev-page-btn" class="px-3 py-1.5 bg-white border border-gray-300 rounded-lg text-xs font-semibold hover:bg-gray-50 disabled:opacity-50">
+          <i class="fa-solid fa-chevron-left mr-1"></i> Previous
+        </button>
+        <button id="next-page-btn" class="px-3 py-1.5 bg-white border border-gray-300 rounded-lg text-xs font-semibold hover:bg-gray-50 disabled:opacity-50">
+          Next <i class="fa-solid fa-chevron-right ml-1"></i>
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  </div>
+
+  <!-- Price Alert Modal -->
+  <div id="alert-modal" class="modal-overlay">
+    <div class="modal-content p-6">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-4 mb-4">
+        <h3 class="text-lg font-bold text-gray-900 flex items-center gap-2">
+          <i class="fa-solid fa-bell text-amber-500"></i> Create Target Price Alert
+        </h3>
+        <button onclick="closeModal('alert-modal')" class="text-gray-400 hover:text-gray-600">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <form id="price-alert-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Select Crop</label>
+          <select name="crop" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none">
+            ${MOCK_DATA.crops.map(c => `<option value="${c.name}">${c.name} (Current: ₹${c.price}/${c.unit})</option>`).join('')}
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Target Price (₹/unit)</label>
+          <input type="number" name="targetPrice" required placeholder="e.g. 45" min="1" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Condition</label>
+          <select name="condition" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none">
+            <option>Price reaches or exceeds target</option>
+            <option>Price drops below target</option>
+          </select>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-3 border-t border-gray-100">
+          <button type="button" onclick="closeModal('alert-modal')" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-xl text-xs font-semibold">Cancel</button>
+          <button type="submit" class="btn-agri-primary text-xs py-2 px-5">Save Alert</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="app-footer"></div>
+
+  <!-- Scripts -->
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/modal.js"></script>
+  <script src="../js/transaction.js"></script>
+  <script src="../js/validation.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/search-filters.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/main.js"></script>
+
+  <script>
+    let filterEngine = new SearchFilterEngine();
+    let currentView = 'grid';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Check query params
+      const urlParams = new URLSearchParams(window.location.search);
+      const query = urlParams.get('q') || '';
+      if (query) {
+        document.getElementById('price-search').value = query;
+      }
+
+      // Initial filter update
+      applyFilters();
+      fetchPhase4LiveSummary();
+
+      // Bind search & filter events
+      document.getElementById('price-search').addEventListener('input', applyFilters);
+      document.getElementById('filter-category').addEventListener('change', applyFilters);
+      document.getElementById('filter-market').addEventListener('change', applyFilters);
+      document.getElementById('sort-by').addEventListener('change', applyFilters);
+      document.getElementById('clear-filters-btn').addEventListener('click', resetFilters);
+
+      // View toggle events
+      document.getElementById('view-grid-btn').addEventListener('click', () => setView('grid'));
+      document.getElementById('view-table-btn').addEventListener('click', () => setView('table'));
+
+      // Form validation for Alert Modal
+      FormValidator.attach('price-alert-form', (formData) => {
+        closeModal('alert-modal');
+        showToast('Price Alert Created!', `Alert set for ${formData.get('crop')} at target ₹${formData.get('targetPrice')}`, 'success');
+      });
+    });
+
+    function applyFilters() {
+      const query = document.getElementById('price-search').value;
+      const category = document.getElementById('filter-category').value;
+      const market = document.getElementById('filter-market').value;
+      const sortBy = document.getElementById('sort-by').value;
+
+      const res = filterEngine.filter({ query, category, market, sortBy });
+      renderResults(res);
+    }
+
+    function renderResults(res) {
+      document.getElementById('results-count-text').innerText = `Showing ${res.total} results`;
+      document.getElementById('current-page-num').innerText = res.currentPage;
+      document.getElementById('total-pages-num').innerText = Math.max(1, res.totalPages);
+
+      const gridContainer = document.getElementById('grid-view-container');
+      const tableBody = document.getElementById('crop-table-body');
+      const emptyState = document.getElementById('empty-state');
+
+      if (res.items.length === 0) {
+        gridContainer.classList.add('hidden');
+        document.getElementById('table-view-container').classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      if (currentView === 'grid') {
+        gridContainer.classList.remove('hidden');
+        document.getElementById('table-view-container').classList.add('hidden');
+        gridContainer.innerHTML = res.items.map(crop => filterEngine.renderCropCard(crop)).join('');
+      } else {
+        gridContainer.classList.add('hidden');
+        document.getElementById('table-view-container').classList.remove('hidden');
+        tableBody.innerHTML = res.items.map(crop => filterEngine.renderCropTableRow(crop)).join('');
+      }
+    }
+
+    function setView(view) {
+      currentView = view;
+      const gridBtn = document.getElementById('view-grid-btn');
+      const tableBtn = document.getElementById('view-table-btn');
+
+      if (view === 'grid') {
+        gridBtn.className = "px-3 py-1 text-xs font-bold rounded-md bg-white text-emerald-950 shadow-sm transition";
+        tableBtn.className = "px-3 py-1 text-xs font-bold rounded-md text-gray-600 hover:text-gray-900 transition";
+      } else {
+        tableBtn.className = "px-3 py-1 text-xs font-bold rounded-md bg-white text-emerald-950 shadow-sm transition";
+        gridBtn.className = "px-3 py-1 text-xs font-bold rounded-md text-gray-600 hover:text-gray-900 transition";
+      }
+      applyFilters();
+    }
+
+    function resetFilters() {
+      document.getElementById('price-search').value = '';
+      document.getElementById('filter-category').value = '';
+      document.getElementById('filter-market').value = '';
+      document.getElementById('sort-by').value = 'latest';
+      applyFilters();
+    }
+
+    async function fetchPhase4LiveSummary() {
+      try {
+        const res = await fetch('../Phase4AnalyticsServlet?format=json');
+        if (res.ok) {
+          const data = await res.json();
+          const an = data.analytics;
+          const el = document.getElementById('phase4-live-summary-text');
+          if (el && an) {
+            el.innerHTML = `Active Inventory: <strong class="text-white">${Number(an.totalQuantity).toFixed(1)} Qtl</strong> across <strong class="text-white">${an.totalRecordCount} batches</strong> &bull; Gross Valuation: <strong class="text-emerald-400 font-mono font-bold">₹${Number(an.totalValuation).toLocaleString('en-IN', {minimumFractionDigits: 2})}</strong> &bull; Volume-Weighted Avg: <strong class="text-amber-300 font-mono font-bold">₹${Number(an.weightedAveragePrice).toLocaleString('en-IN', {minimumFractionDigits: 2})}/Qtl</strong>`;
+          }
+        }
+      } catch (e) {
+        console.log('Phase 4 analytics summary notice:', e);
+      }
+    }
+  </script>
+</body>
+</html>

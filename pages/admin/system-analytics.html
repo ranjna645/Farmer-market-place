@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADBMS Query Visualizer | Admin | The Farmer Marketplace</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body class="bg-agri-bg text-gray-900 flex flex-col min-h-screen">
+
+  <div id="app-navbar"></div>
+
+  <div class="flex-1 flex max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 gap-6">
+    
+    <!-- Sidebar -->
+    <div id="app-sidebar"></div>
+
+    <!-- Main Content -->
+    <main class="flex-1 space-y-6">
+      
+      <div class="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm">
+        <div class="flex items-center gap-3 mb-2">
+          <div class="w-10 h-10 bg-emerald-800 text-amber-400 rounded-xl flex items-center justify-center font-bold text-xl shadow">
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+          <div>
+            <h1 class="text-2xl font-extrabold text-gray-900">Database & ADBMS Query Operations 🗄️</h1>
+            <p class="text-xs text-gray-500">Demonstration UI for relational Joins, Aggregates, Subqueries, Materialized Views & Stored Procedures</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabbed Operations Container -->
+      <div class="agri-card p-6 tab-wrapper">
+        
+        <!-- Navigation Tabs -->
+        <div class="flex flex-wrap border-b border-gray-200 gap-1 mb-6">
+          <button class="tab-btn active" data-tab="tab-join">
+            <i class="fa-solid fa-link mr-1"></i> INNER JOIN Query
+          </button>
+          <button class="tab-btn" data-tab="tab-aggregate">
+            <i class="fa-solid fa-calculator mr-1"></i> AGGREGATE (GROUP BY)
+          </button>
+          <button class="tab-btn" data-tab="tab-subquery">
+            <i class="fa-solid fa-code-fork mr-1"></i> SUBQUERY Result
+          </button>
+          <button class="tab-btn" data-tab="tab-views">
+            <i class="fa-solid fa-table-cells mr-1"></i> VIEW (vw_LiveHighValue)
+          </button>
+          <button class="tab-btn" data-tab="tab-procedure">
+            <i class="fa-solid fa-gear mr-1"></i> STORED PROCEDURE
+          </button>
+        </div>
+
+        <!-- Tab 1: JOIN Result -->
+        <div id="tab-join" class="tab-content space-y-4">
+          <div class="bg-gray-900 text-emerald-300 p-4 rounded-xl font-mono text-xs overflow-x-auto">
+            SELECT c.crop_name, m.market_name, p.price, p.updated_by<br>
+            FROM crops c<br>
+            INNER JOIN prices p ON c.crop_id = p.crop_id<br>
+            INNER JOIN markets m ON p.market_id = m.market_id;
+          </div>
+
+          <div class="table-responsive">
+            <table class="agri-table">
+              <thead>
+                <tr>
+                  <th>Commodity (c.crop_name)</th>
+                  <th>Mandi Yard (m.market_name)</th>
+                  <th>Joined Rate (p.price)</th>
+                  <th>Inspector (p.updated_by)</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${MOCK_DATA.adbmsQueries.join.map(r => `
+                  <tr>
+                    <td class="font-bold text-gray-900">${r.cropName}</td>
+                    <td class="text-xs text-gray-700">${r.marketName}</td>
+                    <td class="font-extrabold text-emerald-950">${r.price}</td>
+                    <td class="text-xs font-mono text-gray-600">${r.updatedBy} (${r.timestamp})</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: AGGREGATE Result -->
+        <div id="tab-aggregate" class="tab-content hidden space-y-4">
+          <div class="bg-gray-900 text-amber-300 p-4 rounded-xl font-mono text-xs overflow-x-auto">
+            SELECT category, COUNT(crop_id) AS total_crops, AVG(price) AS avg_price, MAX(price), MIN(price)<br>
+            FROM crops<br>
+            GROUP BY category;
+          </div>
+
+          <div class="table-responsive">
+            <table class="agri-table">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>COUNT(crop_id)</th>
+                  <th>AVG(price)</th>
+                  <th>MAX(price)</th>
+                  <th>MIN(price)</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${MOCK_DATA.adbmsQueries.aggregate.map(r => `
+                  <tr>
+                    <td class="font-extrabold text-gray-900">${r.category}</td>
+                    <td class="font-bold text-gray-700">${r.totalCrops} Commodities</td>
+                    <td class="font-extrabold text-emerald-950">${r.avgPrice}</td>
+                    <td class="text-xs text-emerald-700 font-bold">${r.maxPrice}</td>
+                    <td class="text-xs text-red-600 font-bold">${r.minPrice}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 3: SUBQUERY Result -->
+        <div id="tab-subquery" class="tab-content hidden space-y-4">
+          <div class="bg-gray-900 text-sky-300 p-4 rounded-xl font-mono text-xs overflow-x-auto">
+            SELECT crop_name, market, price<br>
+            FROM crops<br>
+            WHERE price > (SELECT AVG(price) FROM crops);
+          </div>
+
+          <div class="table-responsive">
+            <table class="agri-table">
+              <thead>
+                <tr>
+                  <th>Crop Name</th>
+                  <th>Mandi Market</th>
+                  <th>Price</th>
+                  <th>Diff from Global Avg</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${MOCK_DATA.adbmsQueries.subquery.map(r => `
+                  <tr>
+                    <td class="font-bold text-gray-900">${r.cropName}</td>
+                    <td class="text-xs text-gray-700">${r.market}</td>
+                    <td class="font-extrabold text-emerald-950">${r.price}</td>
+                    <td class="text-xs font-bold text-emerald-700">${r.diffFromAvg}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 4: VIEW Result -->
+        <div id="tab-views" class="tab-content hidden space-y-4">
+          <div class="bg-gray-900 text-emerald-300 p-4 rounded-xl font-mono text-xs overflow-x-auto">
+            CREATE VIEW vw_LiveHighValueCrops AS<br>
+            SELECT crop_name, market, price FROM crops WHERE price >= 40;
+          </div>
+
+          <div class="table-responsive">
+            <table class="agri-table">
+              <thead>
+                <tr>
+                  <th>Database View Name</th>
+                  <th>Cached Rows</th>
+                  <th>Index Optimization Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${MOCK_DATA.adbmsQueries.view.map(r => `
+                  <tr>
+                    <td class="font-mono font-bold text-emerald-950">${r.viewName}</td>
+                    <td class="font-bold text-gray-700">${r.rows} Cached Rows</td>
+                    <td><span class="agri-badge agri-badge-success">${r.status}</span></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 5: STORED PROCEDURE -->
+        <div id="tab-procedure" class="tab-content hidden space-y-4">
+          <div class="bg-gray-900 text-purple-300 p-4 rounded-xl font-mono text-xs overflow-x-auto">
+            CALL sp_UpdatePriceAndNotifyAlerts(P_CropID := 1, P_NewPrice := 42);
+          </div>
+
+          <div class="table-responsive">
+            <table class="agri-table">
+              <thead>
+                <tr>
+                  <th>Procedure Name</th>
+                  <th>Invoked Parameters</th>
+                  <th>Execution Latency</th>
+                  <th>Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${MOCK_DATA.adbmsQueries.procedure.map(r => `
+                  <tr>
+                    <td class="font-mono font-bold text-gray-900">${r.procedureName}</td>
+                    <td class="text-xs font-mono text-gray-600">${r.params}</td>
+                    <td class="text-xs font-bold text-emerald-700">${r.executionTime}</td>
+                    <td><span class="agri-badge agri-badge-warning">${r.result}</span></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <div id="app-footer"></div>
+
+  <!-- Scripts -->
+  <script src="../../js/mock-data.js"></script>
+  <script src="../../js/notifications.js"></script>
+  <script src="../../js/modal.js"></script>
+  <script src="../../js/components.js"></script>
+  <script src="../../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Profile | The Farmer Marketplace</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body class="bg-agri-bg text-gray-900 flex flex-col min-h-screen">
+
+  <div id="app-navbar"></div>
+
+  <div class="flex-1 flex max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 gap-6">
+    
+    <!-- Sidebar -->
+    <div id="app-sidebar"></div>
+
+    <!-- Main Content -->
+    <main class="flex-1 space-y-6">
+      
+      <div class="bg-white p-8 rounded-3xl border border-gray-200 shadow-sm max-w-2xl">
+        <div class="flex items-center gap-4 mb-6 border-b border-gray-100 pb-4">
+          <div class="w-16 h-16 bg-emerald-800 text-amber-400 rounded-2xl flex items-center justify-center font-extrabold text-2xl shadow-md">
+            🌱
+          </div>
+          <div>
+            <h1 class="text-2xl font-extrabold text-gray-900">Ramesh Gowda</h1>
+            <p class="text-xs text-gray-500">Verified Farmer • Mandya, Karnataka</p>
+          </div>
+        </div>
+
+        <form id="farmer-profile-form" class="space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Full Name</label>
+              <input type="text" value="Ramesh Gowda" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Mobile Number</label>
+              <input type="tel" value="+91 98450 11223" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2 text-sm" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">District</label>
+              <input type="text" value="Mandya" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Main Crop Harvest</label>
+              <input type="text" value="Hybrid Tomato & Sugarcane" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2 text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Primary Mandi Yard</label>
+            <input type="text" value="KR Market (Kalasipalyam, Bengaluru)" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2 text-sm" />
+          </div>
+
+          <div class="pt-4 border-t border-gray-100 flex justify-end">
+            <button type="button" onclick="showToast('Profile Updated', 'Farmer profile details saved successfully.', 'success')" class="btn-agri-primary text-xs py-2.5 px-6">
+              Save Profile Changes
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </main>
+
+  </div>
+
+  <div id="app-footer"></div>
+
+  <!-- Scripts -->
+  <script src="../../js/mock-data.js"></script>
+  <script src="../../js/notifications.js"></script>
+  <script src="../../js/modal.js"></script>
+  <script src="../../js/validation.js"></script>
+  <script src="../../js/auth.js"></script>
+  <script src="../../js/components.js"></script>
+  <script src="../../js/main.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof AuthManager !== 'undefined') {
+        if (!AuthManager.requireAuth('farmer')) return;
+        const user = AuthManager.getActiveUser();
+        if (user) {
+          const nameInputs = document.querySelectorAll('input[value="Ramesh Gowda"]');
+          nameInputs.forEach(i => i.value = user.fullname);
+          const emailInput = document.querySelector('input[type="email"]');
+          if (emailInput) emailInput.value = user.email;
+          const phoneInput = document.querySelector('input[type="tel"]');
+          if (phoneInput) phoneInput.value = user.phone;
+        }
+      }
+    });
+  </script>
+</body>
+</html>

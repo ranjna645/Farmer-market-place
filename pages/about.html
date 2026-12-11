@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | The Farmer Marketplace</title>
+  <meta name="description" content="Learn about our mission to empower farmers with transparent real-time APMC price intelligence and direct buyer connectivity.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="bg-agri-bg text-gray-900 flex flex-col min-h-screen">
+
+  <div id="app-navbar"></div>
+
+  <!-- Hero Header -->
+  <section class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-850 text-white py-16 text-center relative overflow-hidden">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-4">
+      <span class="text-xs font-bold text-amber-300 uppercase tracking-widest bg-emerald-800/80 px-4 py-1.5 rounded-full border border-emerald-700">Platform Mission</span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-white">Know the Market. Know Your Price.</h1>
+      <p class="text-base text-emerald-200 font-normal max-w-2xl mx-auto">
+        THE FARMER MARKETPLACE is a modern digital platform designed to bridge the information gap for farmers, bringing real-time APMC mandi price transparency, multi-market comparison tools, and buyer connectivity.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16 flex-1">
+    
+    <!-- Impact Stats -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      <div class="agri-card p-6">
+        <div class="text-4xl font-extrabold text-emerald-900">32+</div>
+        <span class="text-xs text-gray-500 font-bold uppercase mt-1 block">APMC Market Yards</span>
+      </div>
+
+      <div class="agri-card p-6">
+        <div class="text-4xl font-extrabold text-emerald-900">78+</div>
+        <span class="text-xs text-gray-500 font-bold uppercase mt-1 block">Commodities Monitored</span>
+      </div>
+
+      <div class="agri-card p-6">
+        <div class="text-4xl font-extrabold text-amber-600">1,200+</div>
+        <span class="text-xs text-gray-500 font-bold uppercase mt-1 block">Registered Farmers</span>
+      </div>
+
+      <div class="agri-card p-6">
+        <div class="text-4xl font-extrabold text-emerald-900">100%</div>
+        <span class="text-xs text-gray-500 font-bold uppercase mt-1 block">Price Transparency</span>
+      </div>
+    </div>
+
+    <!-- Core Features Section -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="agri-card p-8 text-center space-y-3">
+        <div class="w-14 h-14 bg-emerald-100 text-emerald-800 rounded-2xl flex items-center justify-center text-2xl mx-auto font-bold">
+          <i class="fa-solid fa-scale-balanced"></i>
+        </div>
+        <h3 class="font-extrabold text-xl text-gray-900">Market Yield Optimizer</h3>
+        <p class="text-xs text-gray-600 leading-relaxed">
+          Farmers can input harvest quantity and instantly compare expected revenues across neighboring APMC yards to choose the highest paying market.
+        </p>
+      </div>
+
+      <div class="agri-card p-8 text-center space-y-3">
+        <div class="w-14 h-14 bg-amber-100 text-amber-800 rounded-2xl flex items-center justify-center text-2xl mx-auto font-bold">
+          <i class="fa-solid fa-bell"></i>
+        </div>
+        <h3 class="font-extrabold text-xl text-gray-900">Target Price Thresholds</h3>
+        <p class="text-xs text-gray-600 leading-relaxed">
+          Set custom price alert thresholds for your commodities. Receive instant notifications when mandi rates reach your desired selling point.
+        </p>
+      </div>
+
+      <div class="agri-card p-8 text-center space-y-3">
+        <div class="w-14 h-14 bg-emerald-100 text-emerald-800 rounded-2xl flex items-center justify-center text-2xl mx-auto font-bold">
+          <i class="fa-solid fa-database"></i>
+        </div>
+        <h3 class="font-extrabold text-xl text-gray-900">Robust ADBMS Backend Ready</h3>
+        <p class="text-xs text-gray-600 leading-relaxed">
+          Architected with relational schemas, materialized views, stored procedures, and ACID transaction safety specs for future database integration.
+        </p>
+      </div>
+    </div>
+
+  </main>
+
+  <div id="app-footer"></div>
+
+  <!-- Scripts -->
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/modal.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

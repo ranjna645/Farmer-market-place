@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Crops Catalog | Admin | The Farmer Marketplace</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body class="bg-agri-bg text-gray-900 flex flex-col min-h-screen">
+
+  <div id="app-navbar"></div>
+
+  <div class="flex-1 flex max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 gap-6">
+    
+    <!-- Sidebar -->
+    <div id="app-sidebar"></div>
+
+    <!-- Main Content -->
+    <main class="flex-1 space-y-6">
+      
+      <div class="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm flex items-center justify-between">
+        <div>
+          <h1 class="text-2xl font-extrabold text-gray-900">Manage Commodities Catalog 🌾</h1>
+          <p class="text-xs text-gray-500 mt-1">Add new agricultural crops, update categories and standard units</p>
+        </div>
+        <button onclick="openModal('add-crop-modal')" class="btn-agri-primary text-xs py-2.5">
+          <i class="fa-solid fa-plus-circle"></i> Add New Commodity
+        </button>
+      </div>
+
+      <!-- Crops Management Table -->
+      <div class="bg-white rounded-3xl border border-gray-200 shadow-sm overflow-hidden">
+        <div class="table-responsive">
+          <table class="agri-table">
+            <thead>
+              <tr>
+                <th>Crop ID</th>
+                <th>Commodity Name</th>
+                <th>Category</th>
+                <th>Standard Unit</th>
+                <th>Current Price</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${MOCK_DATA.crops.map(c => `
+                <tr>
+                  <td class="font-mono text-xs font-bold text-gray-500">${c.id}</td>
+                  <td class="font-extrabold text-gray-900 flex items-center gap-3">
+                    <img src="${c.image}" class="w-8 h-8 rounded-lg object-cover" />
+                    <span>${c.name}</span>
+                  </td>
+                  <td><span class="agri-badge bg-gray-100 text-gray-700">${c.category}</span></td>
+                  <td class="text-xs font-bold text-gray-600">${c.unit}</td>
+                  <td class="font-extrabold text-emerald-950">₹${c.price}/${c.unit}</td>
+                  <td><span class="agri-badge agri-badge-success">Active</span></td>
+                  <td>
+                    <div class="flex items-center gap-2">
+                      <button onclick="showToast('Edit Crop', 'Opened edit modal for ${c.name}', 'info')" class="text-xs text-blue-600 font-bold hover:underline">Edit</button>
+                      <button onclick="Modal.confirm('Delete Crop?', 'Delete ${c.name} from global catalog?', () => { showToast('Deleted', 'Commodity removed.', 'warning'); })" class="text-xs text-red-600 font-bold hover:underline">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Add Crop Modal -->
+  <div id="add-crop-modal" class="modal-overlay">
+    <div class="modal-content p-6">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-3 mb-4">
+        <h3 class="font-extrabold text-lg text-gray-900">Add New Agricultural Commodity</h3>
+        <button onclick="closeModal('add-crop-modal')" class="text-gray-400 hover:text-gray-600"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <form id="add-crop-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Commodity Name</label>
+          <input type="text" name="name" required placeholder="e.g. Green Peas" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Category</label>
+          <select name="category" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none">
+            <option value="Vegetables">Vegetables</option>
+            <option value="Fruits">Fruits</option>
+            <option value="Grains">Grains</option>
+            <option value="Pulses">Pulses</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Standard Unit</label>
+            <input type="text" name="unit" required placeholder="kg" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Initial Price (₹)</label>
+            <input type="number" name="price" required placeholder="40" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-3 border-t border-gray-100">
+          <button type="button" onclick="closeModal('add-crop-modal')" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-xl text-xs font-semibold">Cancel</button>
+          <button type="submit" class="btn-agri-primary text-xs py-2 px-5">Add Commodity</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="app-footer"></div>
+
+  <!-- Scripts -->
+  <script src="../../js/mock-data.js"></script>
+  <script src="../../js/notifications.js"></script>
+  <script src="../../js/modal.js"></script>
+  <script src="../../js/validation.js"></script>
+  <script src="../../js/components.js"></script>
+  <script src="../../js/main.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      FormValidator.attach('add-crop-form', (formData) => {
+        closeModal('add-crop-modal');
+        showToast('Commodity Added', `${formData.get('name')} added to global catalog.`, 'success');
+      });
+    });
+  </script>
+</body>
+</html>

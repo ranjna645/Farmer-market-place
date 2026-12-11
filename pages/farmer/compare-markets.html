@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APMC Market Price & Profit Comparison Engine | The Farmer Marketplace</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome & Chart.js CDNs -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body class="bg-agri-bg text-gray-900 flex flex-col min-h-screen">
+
+  <div id="app-navbar"></div>
+
+  <div class="flex-1 flex max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 gap-6">
+    
+    <!-- Sidebar -->
+    <div id="app-sidebar"></div>
+
+    <!-- Main Content -->
+    <main class="flex-1 space-y-6">
+      
+      <!-- Top Action Bar Header -->
+      <div class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-800 text-white p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden">
+        <div class="z-10">
+          <span class="text-xs font-bold text-amber-300 uppercase tracking-widest bg-emerald-900/90 px-3 py-1 rounded-full border border-emerald-700/80">
+            <i class="fa-solid fa-chart-line mr-1"></i> APMC Market Profit Intelligence
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold mt-2 tracking-tight">Market Price & Net Profit Comparator 🏆</h1>
+          <p class="text-xs sm:text-sm text-emerald-200 mt-1 max-w-2xl">
+            Compare live APMC rates, 7-day price trends, transport freight costs, and mandi fees to calculate your exact net take-home earnings and discover the single best market for your harvest.
+          </p>
+        </div>
+        <div class="z-10 flex flex-wrap items-center gap-2">
+          <button onclick="window.print()" class="btn-agri-secondary text-xs py-2.5 px-4 whitespace-nowrap shadow-sm">
+            <i class="fa-solid fa-print"></i> Print Report
+          </button>
+          <a href="sell-crop.html" class="btn-agri-yellow text-xs py-2.5 px-4 shadow-md flex items-center gap-1.5 whitespace-nowrap">
+            <i class="fa-solid fa-plus-circle"></i> List Crop Now
+          </a>
+        </div>
+      </div>
+
+      <!-- Controls & Calculation Panel -->
+      <div class="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm space-y-4">
+        <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-sliders text-emerald-700"></i>
+            <h2 class="text-base font-extrabold text-gray-900">Farmer Harvest & Logistics Parameters</h2>
+          </div>
+          <span class="text-xs text-gray-500">Live prices auto-synced with Mandi APMCs</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Select Crop -->
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1.5">Select Commodity / Crop</label>
+            <select id="compare-crop-select" class="w-full bg-white border border-gray-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 font-bold text-emerald-950">
+              <!-- Dynamically populated -->
+            </select>
+          </div>
+
+          <!-- Harvest Quantity -->
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1.5">Harvest Quantity (kg)</label>
+            <div class="relative">
+              <input type="number" id="compare-qty-input" value="1000" min="10" step="50" class="w-full bg-white border border-gray-300 rounded-xl pl-3 pr-12 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 font-bold" />
+              <span class="absolute right-3 top-2.5 text-xs text-gray-400 font-bold">KG</span>
+            </div>
+          </div>
+
+          <!-- Farmer Base Location -->
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1.5">Your Farm Origin District</label>
+            <select id="compare-origin-select" class="w-full bg-white border border-gray-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 font-semibold text-gray-800">
+              <option value="bengaluru">Bengaluru Urban (Central Hub)</option>
+              <option value="kolar">Kolar District (Tomato Belt)</option>
+              <option value="ramanagara">Ramanagara District</option>
+              <option value="mandya">Mandya District</option>
+              <option value="mysuru">Mysuru District</option>
+              <option value="hassan">Hassan District</option>
+              <option value="tumakuru">Tumakuru District</option>
+              <option value="hubballi">Hubballi / Dharwad</option>
+            </select>
+          </div>
+
+          <!-- Vehicle Choice -->
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1.5">Transport Freight Type</label>
+            <select id="compare-vehicle-select" class="w-full bg-white border border-gray-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 font-semibold text-gray-800">
+              <option value="mini">Mini Truck (Small Harvest ≤ 1.5T)</option>
+              <option value="medium" selected>Medium Truck (3T - 7T Load)</option>
+              <option value="heavy">Heavy Multi-Axle (> 10T Bulk)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optimal Recommended Market Highlight Card -->
+      <div id="recommended-market-banner" class="bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-400 text-emerald-950 p-6 rounded-3xl shadow-lg border-2 border-amber-300 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <!-- Rendered via JS -->
+      </div>
+
+      <!-- Live APMC Market Comparison Grid -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-extrabold text-gray-900">Regional APMC Market Comparison Matrix</h2>
+            <p class="text-xs text-gray-500">Real-time breakdown of prices, estimated transport overheads, and net farmer profit</p>
+          </div>
+          <span class="text-xs bg-emerald-100 text-emerald-950 px-3 py-1 rounded-full font-bold">
+            <i class="fa-solid fa-sync fa-spin mr-1"></i> Live Mandi Data
+          </span>
+        </div>
+
+        <div id="comparison-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+
+      <!-- 7-Day Market Price Trends Chart -->
+      <div class="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-extrabold text-gray-900">7-Day APMC Market Price Trends & Forecast</h3>
+            <p class="text-xs text-gray-500">Compare price trajectories across top mandis to time your harvest sale</p>
+          </div>
+          <span id="trend-crop-name" class="text-xs font-bold text-amber-700 bg-amber-50 px-3 py-1 rounded-lg border border-amber-200">
+            Hybrid Tomato
+          </span>
+        </div>
+        <div class="relative h-72 w-full">
+          <canvas id="marketTrendChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Market Selection Delivery Modal -->
+      <div id="delivery-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-emerald-100 overflow-hidden transform transition-all">
+          <div class="bg-emerald-950 text-white px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-truck-ramp-box text-amber-400"></i>
+              <h3 class="font-extrabold text-base">Book Market Dispatch</h3>
+            </div>
+            <button onclick="closeDeliveryModal()" class="text-gray-300 hover:text-white text-lg font-bold">&times;</button>
+          </div>
+          <div class="p-6 space-y-4 text-sm" id="delivery-modal-body">
+            <!-- Modal Content via JS -->
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <div id="app-footer"></div>
+
+  <!-- Scripts -->
+  <script src="../../js/mock-data.js"></script>
+  <script src="../../js/notifications.js"></script>
+  <script src="../../js/modal.js"></script>
+  <script src="../../js/transaction.js"></script>
+  <script src="../../js/components.js"></script>
+  <script src="../../js/main.js"></script>
+
+  <script>
+    let trendChartInstance = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      populateCropsDropdown();
+      runComparison();
+
+      document.getElementById('compare-crop-select').addEventListener('change', runComparison);
+      document.getElementById('compare-qty-input').addEventListener('input', runComparison);
+      document.getElementById('compare-origin-select').addEventListener('change', runComparison);
+      document.getElementById('compare-vehicle-select').addEventListener('change', runComparison);
+    });
+
+    function populateCropsDropdown() {
+      const select = document.getElementById('compare-crop-select');
+      if (!MOCK_DATA || !MOCK_DATA.crops) return;
+      select.innerHTML = MOCK_DATA.crops.map(c => `
+        <option value="${c.id}">${c.name} (${c.category}) - Base ₹${c.price}/${c.unit}</option>
+      `).join('');
+    }
+
+    function runComparison() {
+      const cropId = document.getElementById('compare-crop-select').value;
+      const qty = parseFloat(document.getElementById('compare-qty-input').value) || 1000;
+      const origin = document.getElementById('compare-origin-select').value;
+      const vehicle = document.getElementById('compare-vehicle-select').value;
+
+      const crop = MOCK_DATA.crops.find(c => c.id === cropId) || MOCK_DATA.crops[0];
+      document.getElementById('trend-crop-name').innerText = `${crop.name} (${crop.unit})`;
+
+      // Base multiplier per vehicle type (cost per km per tonne equivalent)
+      const vehicleCostMultiplier = vehicle === 'mini' ? 12 : (vehicle === 'medium' ? 18 : 28);
+
+      // Distance offsets matrix from origin to market
+      const distances = {
+        bengaluru: { 'mkt-1': 12, 'mkt-2': 15, 'mkt-3': 145, 'mkt-4': 180, 'mkt-5': 70, 'mkt-6': 410 },
+        kolar:     { 'mkt-1': 65, 'mkt-2': 75, 'mkt-3': 200, 'mkt-4': 240, 'mkt-5': 130, 'mkt-6': 460 },
+        ramanagara:{ 'mkt-1': 48, 'mkt-2': 55, 'mkt-3': 95,  'mkt-4': 140, 'mkt-5': 90,  'mkt-6': 430 },
+        mandya:    { 'mkt-1': 100,'mkt-2': 105,'mkt-3': 45,  'mkt-4': 85,  'mkt-5': 110, 'mkt-6': 370 },
+        mysuru:    { 'mkt-1': 145,'mkt-2': 150,'mkt-3': 10,  'mkt-4': 115, 'mkt-5': 160, 'mkt-6': 330 },
+        hassan:    { 'mkt-1': 180,'mkt-2': 175,'mkt-3': 115, 'mkt-4': 12,  'mkt-5': 125, 'mkt-6': 290 },
+        tumakuru:  { 'mkt-1': 70, 'mkt-2': 65, 'mkt-3': 160, 'mkt-4': 125, 'mkt-5': 10,  'mkt-6': 340 },
+        hubballi:  { 'mkt-1': 410,'mkt-2': 405,'mkt-3': 330, 'mkt-4': 290, 'mkt-5': 340, 'mkt-6': 15 }
+      };
+
+      // Base price variations across 6 regional APMC markets
+      const priceVariations = {
+        'mkt-1': crop.price, // KR Market (central)
+        'mkt-2': Math.max(10, Math.round(crop.price * 0.94)), // Yeshwanthpur
+        'mkt-3': Math.max(10, Math.round(crop.price * 0.90)), // Mysuru Bandipalya
+        'mkt-4': Math.max(10, Math.round(crop.price * 0.87)), // Hassan
+        'mkt-5': Math.max(10, Math.round(crop.price * 0.92)), // Tumakuru
+        'mkt-6': Math.max(10, Math.round(crop.price * 0.96))  // Hubballi
+      };
+
+      const trendList = {
+        'mkt-1': { label: '↑ +8.2% Rising', color: 'text-emerald-700 bg-emerald-100', icon: 'fa-arrow-trend-up', dir: 'up' },
+        'mkt-2': { label: '→ Stable Demand', color: 'text-blue-700 bg-blue-100', icon: 'fa-arrow-right', dir: 'flat' },
+        'mkt-3': { label: '↓ -2.5% High Supply', color: 'text-red-700 bg-red-100', icon: 'fa-arrow-trend-down', dir: 'down' },
+        'mkt-4': { label: '↑ +4.1% Steady', color: 'text-emerald-700 bg-emerald-100', icon: 'fa-arrow-trend-up', dir: 'up' },
+        'mkt-5': { label: '→ Stable', color: 'text-gray-700 bg-gray-100', icon: 'fa-arrow-right', dir: 'flat' },
+        'mkt-6': { label: '↑ +9.5% High Demand 🔥', color: 'text-amber-800 bg-amber-100', icon: 'fa-fire', dir: 'up' }
+      };
+
+      const originDistances = distances[origin] || distances['bengaluru'];
+
+      // Build market analysis objects
+      const marketAnalysis = MOCK_DATA.markets.map(mkt => {
+        const distKm = originDistances[mkt.id] || 50;
+        const pricePerKg = priceVariations[mkt.id] || crop.price;
+        const grossRevenue = Math.round(qty * pricePerKg);
+        
+        // Transport freight formula
+        const transportCost = Math.round(distKm * vehicleCostMultiplier + (qty * 0.25));
+        const apmcCess = Math.round(grossRevenue * 0.015); // 1.5% APMC fee
+        const netProfit = grossRevenue - transportCost - apmcCess;
+
+        return {
+          ...mkt,
+          distKm,
+          pricePerKg,
+          grossRevenue,
+          transportCost,
+          apmcCess,
+          netProfit,
+          trend: trendList[mkt.id] || trendList['mkt-1']
+        };
+      });
+
+      // Sort markets by Net Profit descending
+      marketAnalysis.sort((a, b) => b.netProfit - a.netProfit);
+
+      const bestMarket = marketAnalysis[0];
+      const lowestMarket = marketAnalysis[marketAnalysis.length - 1];
+      const extraProfit = bestMarket.netProfit - lowestMarket.netProfit;
+
+      // Render Recommended Market Top Banner
+      const banner = document.getElementById('recommended-market-banner');
+      banner.innerHTML = `
+        <div class="flex items-start gap-4">
+          <div class="w-14 h-14 bg-emerald-950 text-amber-400 rounded-2xl flex items-center justify-center font-extrabold text-2xl shadow-md shrink-0">
+            🏆
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="bg-emerald-950 text-amber-300 font-extrabold text-[11px] uppercase tracking-wider px-3 py-1 rounded-full">
+                #1 Recommended Selling Market
+              </span>
+              <span class="bg-emerald-900/20 text-emerald-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full">
+                Distance: ${bestMarket.distKm} km
+              </span>
+            </div>
+            <h2 class="text-2xl font-black text-emerald-950 mt-1">${bestMarket.name}</h2>
+            <p class="text-xs text-emerald-950/80 font-semibold mt-1">
+              Selling ${qty.toLocaleString('en-IN')} kg of <strong>${crop.name}</strong> here yields maximum net earnings after freight & APMC charges.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 border-t md:border-t-0 md:border-l border-amber-950/20 pt-4 md:pt-0 md:pl-6 shrink-0">
+          <div class="text-left md:text-right">
+            <span class="text-xs font-extrabold uppercase text-emerald-900/80 block">Net Take-Home Earnings</span>
+            <div class="text-3xl font-black text-emerald-950">₹${bestMarket.netProfit.toLocaleString('en-IN')}</div>
+            <span class="text-xs font-extrabold text-emerald-900 block mt-0.5">
+              +₹${extraProfit.toLocaleString('en-IN')} extra profit vs lowest mandi
+            </span>
+          </div>
+
+          <button onclick="openDeliveryModal('${bestMarket.id}', '${bestMarket.name.replace(/'/g, "\\'")}', ${bestMarket.netProfit}, ${bestMarket.pricePerKg}, ${bestMarket.distKm})" class="btn-agri-primary text-xs py-3 px-5 shadow-lg whitespace-nowrap">
+            <i class="fa-solid fa-truck-fast mr-1"></i> Select & Dispatch
+          </button>
+        </div>
+      `;
+
+      // Render Comparison Cards Grid
+      const grid = document.getElementById('comparison-cards-grid');
+      grid.innerHTML = marketAnalysis.map((mkt, idx) => {
+        const isBest = idx === 0;
+        const profitDiff = mkt.netProfit - lowestMarket.netProfit;
+
+        return `
+          <div class="agri-card p-6 relative flex flex-col justify-between ${isBest ? 'border-2 border-amber-400 bg-amber-50/40 shadow-lg' : ''}">
+            ${isBest ? `
+              <div class="absolute -top-3 left-4 bg-gradient-to-r from-amber-500 to-yellow-400 text-emerald-950 font-black text-[11px] uppercase tracking-wider px-3 py-1 rounded-full shadow-md flex items-center gap-1">
+                <i class="fa-solid fa-crown"></i> Optimal Net Profit
+              </div>
+            ` : ''}
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-bold text-gray-500 uppercase tracking-wider">${mkt.city}, ${mkt.state}</span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${mkt.trend.color} flex items-center gap-1">
+                  <i class="fa-solid ${mkt.trend.icon}"></i> ${mkt.trend.label}
+                </span>
+              </div>
+
+              <h3 class="font-extrabold text-lg text-emerald-950 mb-1 leading-snug">${mkt.name}</h3>
+              <div class="text-xs text-gray-500 mb-3 flex items-center gap-2">
+                <span><i class="fa-solid fa-route text-emerald-700"></i> ${mkt.distKm} km away</span>
+                <span>•</span>
+                <span><i class="fa-solid fa-boxes-packing text-gray-400"></i> ${mkt.cropCount} crops listed</span>
+              </div>
+
+              <div class="bg-white rounded-2xl p-4 border border-gray-200/80 shadow-inner space-y-2 mb-4">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-gray-500 font-medium">APMC Mandi Rate:</span>
+                  <span class="font-extrabold text-gray-900 text-base">₹${mkt.pricePerKg} <span class="text-xs font-semibold text-gray-500">/${crop.unit}</span></span>
+                </div>
+                <div class="flex items-center justify-between text-xs text-gray-600">
+                  <span>Gross Sales Revenue:</span>
+                  <span class="font-bold">₹${mkt.grossRevenue.toLocaleString('en-IN')}</span>
+                </div>
+                <div class="flex items-center justify-between text-xs text-red-600">
+                  <span>Freight & Mandi Fee:</span>
+                  <span class="font-semibold">-₹${(mkt.transportCost + mkt.apmcCess).toLocaleString('en-IN')}</span>
+                </div>
+                <div class="pt-2 border-t border-gray-100 flex items-center justify-between">
+                  <span class="text-xs font-bold text-emerald-950 uppercase">Estimated Net Profit:</span>
+                  <span class="text-xl font-black text-emerald-800">₹${mkt.netProfit.toLocaleString('en-IN')}</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-[11px] text-gray-500 font-semibold text-center mb-3">
+                ${profitDiff > 0 ? `<span class="text-emerald-700 font-extrabold">+₹${profitDiff.toLocaleString('en-IN')}</span> more profit than lowest market` : '<span class="text-gray-400">Baseline lowest rate market</span>'}
+              </div>
+
+              <button onclick="openDeliveryModal('${mkt.id}', '${mkt.name.replace(/'/g, "\\'")}', ${mkt.netProfit}, ${mkt.pricePerKg}, ${mkt.distKm})" class="w-full ${isBest ? 'btn-agri-yellow' : 'btn-agri-secondary'} text-xs py-2.5 font-bold shadow-sm">
+                ${isBest ? '🏆 Select Best Mandi' : 'Select This Market'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Update Chart.js 7-Day Trend Chart
+      renderTrendChart(marketAnalysis.slice(0, 3), crop);
+    }
+
+    function renderTrendChart(topMarkets, crop) {
+      const ctx = document.getElementById('marketTrendChart').getContext('2d');
+      if (trendChartInstance) {
+        trendChartInstance.destroy();
+      }
+
+      const days = ['Day -6', 'Day -5', 'Day -4', 'Day -3', 'Day -2', 'Yesterday', 'Today (Live)'];
+      const colors = ['#047857', '#d97706', '#2563eb'];
+
+      const datasets = topMarkets.map((mkt, i) => {
+        const base = mkt.pricePerKg;
+        // Historical trend points
+        const dataPoints = [
+          Math.round(base * 0.91),
+          Math.round(base * 0.93),
+          Math.round(base * 0.95),
+          Math.round(base * 0.94),
+          Math.round(base * 0.97),
+          Math.round(base * 0.99),
+          base
+        ];
+
+        return {
+          label: `${mkt.name} (₹/${crop.unit})`,
+          data: dataPoints,
+          borderColor: colors[i % colors.length],
+          backgroundColor: colors[i % colors.length] + '20',
+          borderWidth: 3,
+          tension: 0.3,
+          fill: true
+        };
+      });
+
+      trendChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: days,
+          datasets: datasets
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: { font: { weight: 'bold', size: 12 } }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  return ` ${context.dataset.label}: ₹${context.raw}/${crop.unit}`;
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: false,
+              ticks: {
+                callback: function(val) { return '₹' + val; }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function openDeliveryModal(mktId, mktName, netProfit, rate, dist) {
+      const modal = document.getElementById('delivery-modal');
+      const body = document.getElementById('delivery-modal-body');
+      const qty = document.getElementById('compare-qty-input').value || 1000;
+      const cropSelect = document.getElementById('compare-crop-select');
+      const cropName = cropSelect.options[cropSelect.selectedIndex].text.split('-')[0].trim();
+
+      body.innerHTML = `
+        <div class="space-y-4">
+          <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-200">
+            <span class="text-xs font-bold text-emerald-800 uppercase block mb-1">Target Delivery Mandi</span>
+            <h4 class="text-lg font-extrabold text-emerald-950">${mktName}</h4>
+            <div class="text-xs text-emerald-700 font-semibold mt-1">Distance: ${dist} km • Mandi Price: ₹${rate}/kg</div>
+          </div>
+
+          <div class="space-y-2 text-xs">
+            <div class="flex justify-between py-1 border-b border-gray-100">
+              <span class="text-gray-600">Commodity:</span>
+              <span class="font-bold text-gray-900">${cropName}</span>
+            </div>
+            <div class="flex justify-between py-1 border-b border-gray-100">
+              <span class="text-gray-600">Total Quantity:</span>
+              <span class="font-bold text-gray-900">${qty} kg</span>
+            </div>
+            <div class="flex justify-between py-1 border-b border-gray-100">
+              <span class="text-gray-600">Estimated Net Profit:</span>
+              <span class="font-extrabold text-emerald-800 text-sm">₹${netProfit.toLocaleString('en-IN')}</span>
+            </div>
+            <div class="flex justify-between py-1 border-b border-gray-100">
+              <span class="text-gray-600">Recommended Arrival Time:</span>
+              <span class="font-bold text-amber-700">04:30 AM - 07:00 AM (Peak Auction)</span>
+            </div>
+          </div>
+
+          <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs text-amber-900 flex items-start gap-2">
+            <i class="fa-solid fa-circle-info text-amber-600 mt-0.5"></i>
+            <span>Logistics vehicle and APMC trader gate pass will be automatically reserved for your account upon confirmation.</span>
+          </div>
+
+          <div class="flex items-center gap-3 pt-2">
+            <button onclick="confirmMarketBooking('${mktName.replace(/'/g, "\\'")}')" class="w-full btn-agri-yellow text-xs py-3 font-extrabold shadow-md">
+              <i class="fa-solid fa-circle-check mr-1"></i> Confirm Dispatch & Reserve Slot
+            </button>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeDeliveryModal() {
+      document.getElementById('delivery-modal').classList.add('hidden');
+    }
+
+    function confirmMarketBooking(mktName) {
+      closeDeliveryModal();
+      showToast('Dispatch Confirmed! 🚚', `Target Mandi set to ${mktName}. APMC gate pass code #AGRI-${Math.floor(1000 + Math.random() * 9000)} issued.`, 'success');
+    }
+  </script>
+</body>
+</html>

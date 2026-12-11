@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register Account | The Farmer Marketplace</title>
+  <meta name="description" content="Create a new farmer, buyer, or admin account on The Farmer Marketplace for real-time APMC price monitoring and market intelligence.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="bg-agri-bg text-gray-900 min-h-screen flex flex-col justify-between">
+
+  <!-- Dynamic Navbar -->
+  <div id="app-navbar"></div>
+
+  <main class="flex-1 max-w-4xl mx-auto px-4 py-8 w-full">
+    
+    <!-- Breadcrumb & Header -->
+    <div class="mb-6 text-center max-w-xl mx-auto">
+      <div class="w-14 h-14 bg-gradient-to-tr from-emerald-700 to-amber-400 text-white rounded-2xl flex items-center justify-center text-2xl mx-auto mb-3 shadow-lg font-bold">
+        🌾
+      </div>
+      <h1 class="text-3xl font-extrabold text-gray-900 tracking-tight">Create User Account</h1>
+      <p class="text-xs text-gray-600 mt-1">Collect your profile details to access live APMC price intelligence & market trading.</p>
+      
+      <!-- Role Selection Tabs -->
+      <div class="flex justify-center gap-2 mt-6 bg-gray-100 p-1.5 rounded-2xl border border-gray-200 shadow-inner">
+        <button type="button" onclick="setRegisterRole('farmer', this)" class="reg-role-tab active flex-1 py-2 px-3 text-xs font-extrabold rounded-xl bg-emerald-800 text-white shadow-sm transition flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-wheat-awn"></i> Farmer Account
+        </button>
+        <button type="button" onclick="setRegisterRole('buyer', this)" class="reg-role-tab flex-1 py-2 px-3 text-xs font-extrabold rounded-xl text-gray-600 hover:text-gray-900 transition flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-cart-shopping"></i> Buyer Account
+        </button>
+        <button type="button" onclick="setRegisterRole('admin', this)" class="reg-role-tab flex-1 py-2 px-3 text-xs font-extrabold rounded-xl text-gray-600 hover:text-gray-900 transition flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-user-shield"></i> Admin Board
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Registration Card -->
+    <div class="bg-white rounded-3xl shadow-xl border border-gray-200 overflow-hidden p-6 sm:p-10">
+      
+      <form id="registration-form" action="../RegisterServlet" method="POST" class="space-y-8">
+        
+        <!-- SECTION 1: PERSONAL & ACCOUNT DETAILS -->
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-gray-100 pb-2">
+            <h3 class="text-sm font-extrabold text-emerald-950 uppercase tracking-wider flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 text-xs flex items-center justify-center font-bold">1</span>
+              Personal & Account Identification
+            </h3>
+            <span class="text-[11px] text-gray-400">* Required Fields</span>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="form-group">
+              <label class="block text-xs font-bold text-gray-700 mb-1">Full Name *</label>
+              <div class="relative">
+                <input type="text" name="fullname" required placeholder="e.g. Ramesh Gowda" class="w-full bg-gray-50 border border-gray-200 rounded-xl pl-9 pr-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 transition" />
+                <i class="fa-solid fa-user absolute left-3 top-3 text-gray-400 text-sm"></i>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="block text-xs font-bold text-gray-700 mb-1">Mobile Phone Number *</label>
+              <div class="relative">
+                <input type="tel" name="phone" required placeholder="9845011223" class="w-full bg-gray-50 border border-gray-200 rounded-xl pl-9 pr-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 transition" />
+                <i class="fa-solid fa-phone absolute left-3 top-3 text-gray-400 text-sm"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="block text-xs font-bold text-gray-700 mb-1">Email Address *</label>
+            <div class="relative">
+              <input type="email" name="email" required placeholder="farmer@mandi.org" class="w-full bg-gray-50 border border-gray-200 rounded-xl pl-9 pr-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 transition" />
+              <i class="fa-solid fa-envelope absolute left-3 top-3 text-gray-400 text-sm"></i>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Password Input + Strength Indicator -->
+            <div class="form-group">
+              <label class="block text-xs font-bold text-gray-700 mb-1">Account Password *</label>
+              <div class="relative">
+                <input type="password" name="password" id="reg-pwd" required placeholder="••••••••" oninput="handlePasswordInput(this.value)" class="w-full bg-gray-50 border border-gray-200 rounded-xl pl-9 pr-9 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 transition" />
+                <i class="fa-solid fa-lock absolute left-3 top-3 text-gray-400 text-sm"></i>
+                <button type="button" onclick="togglePasswordVisibility('reg-pwd', 'pwd-toggle-icon-1')" class="absolute right-3 top-3 text-gray-400 hover:text-gray-600 text-sm">
+                  <i class="fa-solid fa-eye" id="pwd-toggle-icon-1"></i>
+                </button>
+              </div>
+              
+              <!-- Dynamic Password Strength Bar -->
+              <div class="mt-2 space-y-1">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="text-gray-500">Strength:</span>
+                  <span id="pwd-strength-label" class="font-bold text-gray-400">Not set</span>
+                </div>
+                <div class="w-full bg-gray-200 h-1.5 rounded-full overflow-hidden">
+                  <div id="pwd-strength-bar" class="h-full w-0 bg-red-500 transition-all duration-300"></div>
+                </div>
+                <p id="pwd-strength-help" class="text-[10px] text-gray-400">Use 8+ chars with uppercase, number & symbol (@$!%)</p>
+              </div>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="form-group">
+              <label class="block text-xs font-bold text-gray-700 mb-1">Confirm Password *</label>
+              <div class="relative">
+                <input type="password" name="confirmPassword" id="reg-confirm-pwd" required placeholder="••••••••" class="w-full bg-gray-50 border border-gray-200 rounded-xl pl-9 pr-9 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 transition" />
+                <i class="fa-solid fa-shield-halved absolute left-3 top-3 text-gray-400 text-sm"></i>
+                <button type="button" onclick="togglePasswordVisibility('reg-confirm-pwd', 'pwd-toggle-icon-2')" class="absolute right-3 top-3 text-gray-400 hover:text-gray-600 text-sm">
+                  <i class="fa-solid fa-eye" id="pwd-toggle-icon-2"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 2: GEOGRAPHIC & LOCATION DETAILS -->
+        <div class="space-y-4 pt-2">
+          <div class="border-b border-gray-100 pb-2">
+            <h3 class="text-sm font-extrabold text-emerald-950 uppercase tracking-wider flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 text-xs flex items-center justify-center font-bold">2</span>
+              Geographic & Address Information
+            </h3>
+          </div>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="form-group">
+              <label class="block text-xs font-bold text-gray-700 mb-1">State *</label>
+              <select name="state" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                <option value="Karnataka" selected>Karnataka</option>
+                <option value="Tamil Nadu">Tamil Nadu</option>
+                <option value="Andhra Pradesh">Andhra Pradesh</option>
+                <option value="Maharashtra">Maharashtra</option>
+                <option value="Kerala">Kerala</option>
+                <option value="Telangana">Telangana</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="block text-xs font-bold text-gray-700 mb-1">District *</label>
+              <input type="text" name="district" required placeholder="e.g. Mandya" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+
+            <div class="form-group">
+              <label class="block text-xs font-bold text-gray-700 mb-1">City / Taluk *</label>
+              <input type="text" name="city" required placeholder="e.g. Maddur" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+
+            <div class="form-group">
+              <label class="block text-xs font-bold text-gray-700 mb-1">Pincode *</label>
+              <input type="text" name="pincode" required placeholder="571428" maxlength="6" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 3: ROLE SPECIFIC DATA COLLECTION -->
+        
+        <!-- FARMER SPECIFIC FIELDS -->
+        <div id="farmer-fields" class="space-y-4 pt-2">
+          <div class="border-b border-emerald-200 bg-emerald-50/60 p-3 rounded-xl flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-emerald-950 uppercase tracking-wider flex items-center gap-2">
+              <i class="fa-solid fa-wheat-awn text-emerald-700"></i>
+              3. Farmer Land & Produce Profile
+            </h3>
+            <span class="agri-badge agri-badge-success text-[10px]">Farmer Mode</span>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="form-group">
+              <label class="block text-xs font-bold text-gray-700 mb-1">Farm Land Size (in Acres) *</label>
+              <input type="number" step="0.1" name="landArea" required placeholder="5.5" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+
+            <div class="form-group">
+              <label class="block text-xs font-bold text-gray-700 mb-1">Primary Harvest Crop *</label>
+              <select name="mainCrop" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                <option value="Hybrid Tomato">Hybrid Tomato</option>
+                <option value="Red Onion">Red Onion</option>
+                <option value="Kufri Potato">Kufri Potato</option>
+                <option value="Sona Masoori Rice">Sona Masoori Rice</option>
+                <option value="Byadgi Chilli">Byadgi Red Chilli</option>
+                <option value="Sugarcane">Sugarcane</option>
+                <option value="Cotton">Cotton</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="block text-xs font-bold text-gray-700 mb-1">Preferred APMC Market *</label>
+              <select name="prefMarket" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                <option value="KR Market">KR Market (Bengaluru)</option>
+                <option value="Yeshwanthpur APMC">Yeshwanthpur APMC Yard</option>
+                <option value="Bandipalya APMC">Bandipalya APMC (Mysuru)</option>
+                <option value="Hassan APMC">Hassan APMC Yard</option>
+                <option value="Hubballi APMC">Hubballi APMC Yard</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="form-group">
+              <label class="block text-xs font-bold text-gray-700 mb-1">Irrigation Source</label>
+              <select name="irrigation" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none">
+                <option value="Canal">Canal Irrigation</option>
+                <option value="Borewell">Borewell / Groundwater</option>
+                <option value="Rainfed">Rainfed Farming</option>
+                <option value="Drip">Drip Irrigation</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="block text-xs font-bold text-gray-700 mb-1">Bank UPI ID for Direct Trade Payouts</label>
+              <input type="text" name="upiId" placeholder="farmer@upi (optional)" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+          </div>
+        </div>
+
+        <!-- BUYER SPECIFIC FIELDS -->
+        <div id="buyer-fields" class="space-y-4 pt-2 hidden">
+          <div class="border-b border-amber-200 bg-amber-50/60 p-3 rounded-xl flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-amber-950 uppercase tracking-wider flex items-center gap-2">
+              <i class="fa-solid fa-cart-shopping text-amber-700"></i>
+              3. Buyer Business & Procurement Profile
+            </h3>
+            <span class="agri-badge agri-badge-warning text-[10px]">Buyer Mode</span>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="form-group">
+              <label class="block text-xs font-bold text-gray-700 mb-1">Business / Enterprise Name *</label>
+              <input type="text" name="businessName" placeholder="e.g. Fresh Foods Pvt Ltd" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+
+            <div class="form-group">
+              <label class="block text-xs font-bold text-gray-700 mb-1">Buyer Category *</label>
+              <select name="buyerType" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none">
+                <option value="Wholesale Distributor">Wholesale Distributor</option>
+                <option value="Retail Supermarket Chain">Retail Supermarket Chain</option>
+                <option value="Food Processor">Food Processor</option>
+                <option value="Exporter">Exporter</option>
+                <option value="Commission Agent">Commission Agent</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="form-group">
+              <label class="block text-xs font-bold text-gray-700 mb-1">GSTIN Number / Mandi Trade License</label>
+              <input type="text" name="gstin" placeholder="29ABCDE1234F1Z5" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 uppercase" />
+            </div>
+
+            <div class="form-group">
+              <label class="block text-xs font-bold text-gray-700 mb-1">Monthly Procurement Volume (Tonnes)</label>
+              <input type="number" name="procurementQty" placeholder="e.g. 25" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <!-- ADMIN SPECIFIC FIELDS -->
+        <div id="admin-fields" class="space-y-4 pt-2 hidden">
+          <div class="border-b border-purple-200 bg-purple-50/60 p-3 rounded-xl flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-purple-950 uppercase tracking-wider flex items-center gap-2">
+              <i class="fa-solid fa-user-shield text-purple-700"></i>
+              3. APMC Board Authorization Details
+            </h3>
+            <span class="agri-badge bg-purple-100 text-purple-800 text-[10px]">Admin Mode</span>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="form-group">
+              <label class="block text-xs font-bold text-gray-700 mb-1">APMC Department / Mandi Board *</label>
+              <input type="text" name="department" placeholder="e.g. Karnataka Mandi Board" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none" />
+            </div>
+
+            <div class="form-group">
+              <label class="block text-xs font-bold text-gray-700 mb-1">Official Employee Code *</label>
+              <input type="text" name="employeeId" placeholder="e.g. ADM-2026-99" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none uppercase" />
+            </div>
+
+            <div class="form-group">
+              <label class="block text-xs font-bold text-gray-700 mb-1">Admin Verification Code *</label>
+              <input type="password" name="adminCode" placeholder="Enter ADMIN2026" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 4: DECLARATION & CONSENT -->
+        <div class="pt-4 border-t border-gray-100 space-y-4">
+          <div class="form-group">
+            <label class="flex items-start gap-3 cursor-pointer text-xs text-gray-600">
+              <input type="checkbox" name="agreeTerms" required class="mt-0.5 rounded border-gray-300 text-emerald-700 focus:ring-emerald-600" />
+              <span>
+                I agree to the <a href="#" onclick="showToast('Market Terms', 'Registered users gain real-time price monitoring and verified APMC mandi trade rights.', 'info')" class="text-emerald-700 font-bold hover:underline">Terms of Service</a> and confirm that all submitted agricultural & personal details are accurate.
+              </span>
+            </label>
+          </div>
+
+          <button type="submit" id="reg-submit-btn" class="w-full btn-agri-primary text-base py-3.5 shadow-xl flex items-center justify-center gap-2">
+            <i class="fa-solid fa-user-plus"></i> Complete Farmer Account Registration
+          </button>
+        </div>
+      </form>
+      
+      <div class="mt-6 text-center text-xs text-gray-500 pt-4 border-t border-gray-100">
+        Already registered an account? 
+        <a href="login.html" class="font-bold text-emerald-800 hover:underline">Sign In to Account</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Dynamic Footer -->
+  <div id="app-footer"></div>
+
+  <!-- Scripts -->
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/modal.js"></script>
+  <script src="../js/validation.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/main.js"></script>
+
+  <script>
+    let currentRegRole = 'farmer';
+
+    function setRegisterRole(role, btn) {
+      currentRegRole = role;
+      document.querySelectorAll('.reg-role-tab').forEach(b => {
+        b.className = "reg-role-tab flex-1 py-2 px-3 text-xs font-extrabold rounded-xl text-gray-600 hover:text-gray-900 transition flex items-center justify-center gap-1.5";
+      });
+      btn.className = "reg-role-tab active flex-1 py-2 px-3 text-xs font-extrabold rounded-xl bg-emerald-800 text-white shadow-sm transition flex items-center justify-center gap-1.5";
+
+      const farmerFields = document.getElementById('farmer-fields');
+      const buyerFields = document.getElementById('buyer-fields');
+      const adminFields = document.getElementById('admin-fields');
+      const submitBtn = document.getElementById('reg-submit-btn');
+
+      farmerFields.classList.add('hidden');
+      buyerFields.classList.add('hidden');
+      adminFields.classList.add('hidden');
+
+      if (role === 'farmer') {
+        farmerFields.classList.remove('hidden');
+        submitBtn.innerHTML = '<i class="fa-solid fa-wheat-awn"></i> Complete Farmer Account Registration';
+      } else if (role === 'buyer') {
+        buyerFields.classList.remove('hidden');
+        submitBtn.innerHTML = '<i class="fa-solid fa-cart-shopping"></i> Complete Buyer Account Registration';
+      } else {
+        adminFields.classList.remove('hidden');
+        submitBtn.innerHTML = '<i class="fa-solid fa-user-shield"></i> Complete Admin Authorization Registration';
+      }
+    }
+
+    function handlePasswordInput(val) {
+      const strength = FormValidator.getPasswordStrength(val);
+      const bar = document.getElementById('pwd-strength-bar');
+      const label = document.getElementById('pwd-strength-label');
+      const help = document.getElementById('pwd-strength-help');
+
+      bar.style.width = strength.score + '%';
+      bar.className = `h-full transition-all duration-300 ${strength.score >= 100 ? 'bg-emerald-600' : strength.score >= 50 ? 'bg-amber-500' : 'bg-red-500'}`;
+      
+      label.innerText = strength.label;
+      label.className = `font-bold ${strength.score >= 100 ? 'text-emerald-600' : strength.score >= 50 ? 'text-amber-600' : 'text-red-500'}`;
+
+      if (strength.feedback) {
+        help.innerText = 'Required: ' + strength.feedback;
+      } else {
+        help.innerText = '✓ Password meets strength criteria';
+      }
+    }
+
+    function togglePasswordVisibility(inputId, iconId) {
+      const pwdInput = document.getElementById(inputId);
+      const icon = document.getElementById(iconId);
+      if (pwdInput.type === 'password') {
+        pwdInput.type = 'text';
+        icon.className = 'fa-solid fa-eye-slash';
+      } else {
+        pwdInput.type = 'password';
+        icon.className = 'fa-solid fa-eye';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      FormValidator.attach('registration-form', (formDataObj) => {
+        // Collect full form data
+        formDataObj.role = currentRegRole;
+
+        // Custom validation check for admin code
+        if (currentRegRole === 'admin') {
+          if (formDataObj.adminCode !== 'ADMIN2026') {
+            showToast('Authorization Error', 'Invalid Admin Verification Code. Use ADMIN2026 for demo testing.', 'danger');
+            return;
+          }
+        }
+
+        const res = AuthManager.register(formDataObj);
+        if (!res.success) {
+          showToast('Registration Error', res.message, 'danger');
+          return;
+        }
+
+        showToast('Registration Successful! 🎉', `Welcome ${formDataObj.fullname}! Your ${currentRegRole.toUpperCase()} account is created. Redirecting...`, 'success');
+        
+        setTimeout(() => {
+          window.location.href = ComponentRenderer.getPath(`pages/${currentRegRole}/dashboard.html`);
+        }, 1200);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buyer Dashboard | The Farmer Marketplace</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body class="bg-agri-bg text-gray-900 flex flex-col min-h-screen">
+
+  <div id="app-navbar"></div>
+
+  <div class="flex-1 flex max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 gap-6">
+    
+    <!-- Sidebar -->
+    <div id="app-sidebar"></div>
+
+    <!-- Main Content -->
+    <main class="flex-1 space-y-6">
+      
+      <div class="bg-gradient-to-r from-emerald-950 to-emerald-850 p-8 rounded-3xl text-white shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold text-amber-300 uppercase tracking-widest bg-emerald-800/80 px-3 py-1 rounded-full border border-emerald-700">Verified Wholesale Buyer</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold mt-2">Welcome Back, FreshFoods 👋</h1>
+          <p class="text-xs text-emerald-200 mt-1">Source fresh commodities directly from farmer listings & APMC mandis.</p>
+        </div>
+        <a href="browse-crops.html" class="btn-agri-yellow text-xs py-2.5">
+          <i class="fa-solid fa-store"></i> Browse Wholesale Catalog
+        </a>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="agri-card p-5 border-l-4 border-l-emerald-600">
+          <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block">Saved Requirements</span>
+          <div class="text-3xl font-extrabold text-emerald-950 mt-1">2 <span class="text-xs text-emerald-700 font-bold">Open</span></div>
+          <span class="text-xs text-gray-500 mt-1 block">Tomato & Rice RFQs</span>
+        </div>
+
+        <div class="agri-card p-5 border-l-4 border-l-amber-500">
+          <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block">Cheapest Mandi Today</span>
+          <div class="text-3xl font-extrabold text-amber-600 mt-1">Hassan <span class="text-xs font-normal text-gray-600">APMC</span></div>
+          <span class="text-xs text-gray-500 mt-1 block">Kufri Potato @ ₹24/kg</span>
+        </div>
+
+        <div class="agri-card p-5 border-l-4 border-l-emerald-400">
+          <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block">Completed Purchases</span>
+          <div class="text-3xl font-extrabold text-gray-900 mt-1">14 <span class="text-xs text-emerald-700 font-bold">Orders</span></div>
+          <span class="text-xs text-gray-500 mt-1 block">₹98,300 Total Volume</span>
+        </div>
+
+        <div class="agri-card p-5 border-l-4 border-l-emerald-900">
+          <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block">Live Price Updates</span>
+          <div class="text-3xl font-extrabold text-gray-900 mt-1">48 <span class="text-xs text-emerald-700 font-bold">Crops</span></div>
+          <span class="text-xs text-gray-500 mt-1 block">Available for Bidding</span>
+        </div>
+      </div>
+
+      <!-- Quick Search & Browse -->
+      <div class="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-extrabold text-lg text-gray-900">Quick Crop Procurement Search</h3>
+          <a href="compare-prices.html" class="text-xs font-bold text-emerald-700 hover:underline">Compare Prices Tool →</a>
+        </div>
+
+        <div class="relative">
+          <input type="text" placeholder="Search crops (Tomato, Onion, Rice)..." onkeyup="if(event.key === 'Enter') window.location.href='browse-crops.html?q=' + encodeURIComponent(this.value)" class="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-gray-400"></i>
+        </div>
+      </div>
+
+      <!-- Recommended Best Prices Today -->
+      <div class="agri-card p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="font-extrabold text-lg text-gray-900">Cheapest Mandi Deals Today 🏷️</h3>
+            <p class="text-xs text-gray-500">Lowest wholesale rates recorded across regional APMC yards</p>
+          </div>
+          <a href="browse-crops.html" class="btn-agri-secondary text-xs">View Catalog</a>
+        </div>
+
+        <div id="buyer-best-deals-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <div id="app-footer"></div>
+
+  <!-- Scripts -->
+  <script src="../../js/mock-data.js"></script>
+  <script src="../../js/notifications.js"></script>
+  <script src="../../js/modal.js"></script>
+  <script src="../../js/transaction.js"></script>
+  <script src="../../js/validation.js"></script>
+  <script src="../../js/auth.js"></script>
+  <script src="../../js/search-filters.js"></script>
+  <script src="../../js/components.js"></script>
+  <script src="../../js/main.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Gateway Auth Guard
+      if (typeof AuthManager !== 'undefined') {
+        if (!AuthManager.requireAuth('buyer')) return;
+      }
+
+      const grid = document.getElementById('buyer-best-deals-grid');
+      const cheapest = [...MOCK_DATA.crops].sort((a, b) => a.price - b.price).slice(0, 3);
+      
+      grid.innerHTML = cheapest.map(c => `
+        <div class="border border-emerald-200 bg-emerald-50/60 rounded-2xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-extrabold text-sm text-gray-900">${c.name}</span>
+              <span class="agri-badge agri-badge-success">LOWEST RATE</span>
+            </div>
+            <p class="text-xs text-gray-500 mb-2">${c.market}</p>
+            <div class="text-2xl font-extrabold text-emerald-950">₹${c.price}<span class="text-xs font-semibold text-gray-500">/${c.unit}</span></div>
+          </div>
+          <div class="flex items-center gap-2 mt-3">
+            <a href="../crop-details.html?id=${c.id}" class="w-1/2 btn-agri-secondary text-xs py-2">
+              Details
+            </a>
+            <button onclick="openOrderModal('${c.id}')" class="w-1/2 btn-agri-yellow text-xs py-2 flex items-center justify-center gap-1">
+              <i class="fa-solid fa-cart-shopping"></i> Buy Now
+            </button>
+          </div>
+        </div>
+      `).join('');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Market Explorer Map | The Farmer Marketplace</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome & Leaflet.js CDNs -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="bg-agri-bg text-gray-900 flex flex-col min-h-screen">
+
+  <div id="app-navbar"></div>
+
+  <section class="bg-gradient-to-r from-emerald-950 to-emerald-850 text-white py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold text-amber-300 uppercase tracking-wider bg-emerald-800/80 px-3 py-1 rounded-full">Geographic Mandi Finder</span>
+          <h1 class="text-3xl font-extrabold text-white mt-2">Explore Markets 🗺️</h1>
+          <p class="text-xs text-emerald-200 mt-1">Locate APMC yards on interactive map and explore live crop price averages.</p>
+        </div>
+        <div class="w-full md:w-80">
+          <input type="text" id="map-market-search" placeholder="Search market or city..." class="w-full bg-emerald-900 border border-emerald-700 text-white placeholder-emerald-300 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Split View: Left Map, Right Cards -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Interactive Leaflet Map Container -->
+      <div class="lg:col-span-7 bg-white p-3 rounded-2xl border border-gray-200 shadow-md sticky top-24">
+        <div id="leaflet-map-container" class="w-full h-[550px] rounded-xl overflow-hidden"></div>
+      </div>
+
+      <!-- Market Cards List -->
+      <div class="lg:col-span-5 space-y-4" id="markets-list-container">
+        <!-- Rendered dynamically -->
+      </div>
+
+    </div>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <!-- Scripts -->
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/modal.js"></script>
+  <script src="../js/map.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/main.js"></script>
+
+  <script>
+    let mapInstance = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initialize map
+      mapInstance = MarketMapEngine.initMap('leaflet-map-container');
+
+      // Render cards
+      renderMarketCards(MOCK_DATA.markets);
+
+      // Bind search
+      document.getElementById('map-market-search').addEventListener('input', (e) => {
+        const q = e.target.value.toLowerCase();
+        const filtered = MOCK_DATA.markets.filter(m => m.name.toLowerCase().includes(q) || m.city.toLowerCase().includes(q));
+        renderMarketCards(filtered);
+      });
+    });
+
+    function renderMarketCards(markets) {
+      const container = document.getElementById('markets-list-container');
+      if (!container) return;
+
+      if (markets.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white p-8 rounded-2xl text-center border border-gray-200">
+            <h4 class="font-bold text-gray-800">No markets found</h4>
+            <p class="text-xs text-gray-500 mt-1">Try another search location.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = markets.map(m => `
+        <div class="agri-card p-4 flex gap-4 items-center">
+          <img src="${m.image}" class="w-24 h-24 rounded-xl object-cover" />
+          <div class="flex-1">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-emerald-800 uppercase tracking-wider">${m.city}, ${m.state}</span>
+              <span class="agri-badge agri-badge-success">${m.status}</span>
+            </div>
+            <h3 class="font-extrabold text-base text-gray-900 leading-snug">${m.name}</h3>
+            <p class="text-xs text-gray-500 mt-1 mb-2">${m.cropCount} Commodities Listed • Avg Price: <strong>${m.avgPrice}</strong></p>
+            
+            <a href="market-details.html?id=${m.id}" class="btn-agri-primary text-xs py-1.5 px-3">
+              View Market <i class="fa-solid fa-arrow-right ml-1 text-[10px]"></i>
+            </a>
+          </div>
+        </div>
+      `).join('');
+    }
+  </script>
+</body>
+</html>

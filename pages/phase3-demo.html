@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phase 3: Data Handling & State Management | The Farmer Marketplace</title>
+  <meta name="description" content="Phase 3: Data Handling and State Management. Thread-safe in-memory collections, HTTP session tracking, multi-step flow wizard, and structured tabular presentation.">
+  
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css?v=20261111">
+  <link rel="stylesheet" href="../css/components.css?v=20261111">
+  <link rel="stylesheet" href="../css/responsive.css?v=20261111">
+</head>
+<body class="bg-agri-bg text-gray-900 min-h-screen flex flex-col justify-between">
+
+  <!-- Persistent Course Phases Top Navigation Bar (High Visibility) -->
+  <header id="top-phases-bar" class="bg-slate-950 text-white border-b-2 border-emerald-500 shadow-2xl sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <a href="../index.html" class="flex items-center gap-2 text-white hover:text-amber-300 transition">
+          <div class="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center shadow">
+            <i class="fa-solid fa-wheat-awn text-white text-base"></i>
+          </div>
+          <span class="font-extrabold text-sm sm:text-base tracking-tight text-white">THE FARMER MARKETPLACE</span>
+        </a>
+        <span class="text-slate-600 font-bold hidden sm:inline">|</span>
+        <span class="text-[11px] font-black uppercase tracking-wider text-amber-300 bg-amber-400/15 px-2.5 py-1 rounded-lg border border-amber-400/40 flex items-center gap-1.5 shadow-sm">
+          <i class="fa-solid fa-layer-group text-amber-400"></i> Course Phases:
+        </span>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap text-xs font-bold">
+        <a href="phase1-demo.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white shadow-md transition transform hover:-translate-y-0.5 border border-emerald-400" title="Phase 1: Farmer Personal Registration & Validation (CLO1)">
+          <i class="fa-solid fa-user-check"></i>
+          <span class="bg-white/20 px-1.5 py-0.5 rounded text-[10px] font-black">PHASE 1</span>
+          <span>Farmer Registration</span>
+        </a>
+        <a href="servlet-demo.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md transition transform hover:-translate-y-0.5 border border-amber-300" title="Phase 2: Client-Server Data Flow & Servlets (CLO2)">
+          <i class="fa-solid fa-bolt"></i>
+          <span>Phase 2</span>
+          <span class="opacity-90 font-bold hidden sm:inline">: Servlets (GET/POST)</span>
+        </a>
+        <a href="phase3-demo.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-500 ring-2 ring-sky-200 text-white shadow-md transition border border-sky-300" title="Phase 3: Data Handling & State Management (CLO3)">
+          <i class="fa-solid fa-memory"></i>
+          <span>Phase 3</span>
+          <span class="opacity-95 font-bold hidden sm:inline">: State & Sessions (Active)</span>
+        </a>
+        <a href="phase4-demo.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white shadow-md transition transform hover:-translate-y-0.5 border border-purple-400" title="Phase 4: Data Processing & Final Integration (CLO3)">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Phase 4</span>
+          <span class="opacity-90 font-medium hidden sm:inline">: Data Analytics</span>
+        </a>
+      </div>
+      <div class="hidden lg:flex items-center gap-2 text-xs font-mono text-emerald-400">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        <span class="font-bold">Tomcat 8080 Live</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dynamic Navbar -->
+  <div id="app-navbar"></div>
+
+  <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-8">
+    
+    <!-- Hero Header -->
+    <div class="bg-gradient-to-r from-sky-950 via-slate-900 to-emerald-950 text-white p-6 sm:p-10 rounded-3xl shadow-2xl relative overflow-hidden border border-sky-800">
+      <div class="relative z-10 max-w-3xl">
+        <div class="inline-flex items-center gap-2 bg-sky-800/80 border border-sky-700/80 rounded-full px-4 py-1.5 text-xs font-bold text-sky-200 mb-4 shadow-inner">
+          <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+          INVENTORY & SESSIONS &bull; PHASE 3
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-3">
+          Marketplace Inventory & Session Management 📦
+        </h1>
+        <p class="text-sm text-sky-100 leading-relaxed">
+          Manage crop batches stored safely in server memory, track user interaction flow across active HTTP sessions, and view live inventory in structured tables.
+        </p>
+      </div>
+      
+      <div class="mt-6 flex flex-wrap gap-3 relative z-10 text-xs font-bold">
+        <span class="bg-emerald-900/90 text-emerald-300 px-3.5 py-1.5 rounded-xl border border-emerald-700/80 flex items-center gap-1.5 shadow-sm">
+          <i class="fa-solid fa-database text-emerald-400"></i> Server Memory Storage
+        </span>
+        <span class="bg-slate-900/90 text-amber-300 px-3.5 py-1.5 rounded-xl border border-slate-700/80 flex items-center gap-1.5 shadow-sm">
+          <i class="fa-solid fa-user-check text-amber-400"></i> Active Session Tracking
+        </span>
+      </div>
+    </div>
+
+
+    <!-- Interactive Grid: In-Memory Storage Form + Multi-Step Session Flow Wizard -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Module 1 (Left 6 cols): Direct In-Memory Storage Input Form -->
+      <div class="lg:col-span-6 bg-white rounded-3xl border border-gray-200 shadow-lg p-6 sm:p-8 space-y-6">
+        <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-emerald-100 text-emerald-800 rounded-xl flex items-center justify-center font-extrabold text-lg">
+              <i class="fa-solid fa-box-archive"></i>
+            </div>
+            <div>
+              <h3 class="font-extrabold text-gray-900 text-base">In-Memory Data Store Entry</h3>
+              <p class="text-xs text-gray-500">Add produce directly to the thread-safe application store</p>
+            </div>
+          </div>
+          <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-full border border-emerald-200">
+            Memory Store
+          </span>
+        </div>
+
+        <!-- 1-Click Quick Presets -->
+        <div class="bg-amber-50/70 p-3.5 rounded-2xl border border-amber-200/80 space-y-2">
+          <label class="block text-xs font-bold text-amber-950 flex items-center gap-1.5">
+            <i class="fa-solid fa-wand-magic-sparkles text-amber-600"></i> Quick Fill Presets:
+          </label>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button type="button" onclick="loadStorePreset('Ratnagiri Alphonso', 'Fruits', 'Grade 1 GI', 45, 12000, 'Vashi APMC', 'Ratnagiri, Maharashtra')" class="px-2.5 py-1 bg-white hover:bg-amber-100 border border-amber-300 rounded-lg font-bold text-gray-800 transition">
+              🥭 Alphonso Mango
+            </button>
+            <button type="button" onclick="loadStorePreset('Shimla Royal Apple', 'Fruits', 'Box A', 70, 7500, 'Azadpur APMC', 'Shimla, HP')" class="px-2.5 py-1 bg-white hover:bg-amber-100 border border-amber-300 rounded-lg font-bold text-gray-800 transition">
+              🍎 Royal Apple
+            </button>
+            <button type="button" onclick="loadStorePreset('Kashmiri Walnut', 'Spices', 'Giri Shell', 30, 24000, 'Yeshwanthpur APMC', 'Srinagar, Kashmir')" class="px-2.5 py-1 bg-white hover:bg-amber-100 border border-amber-300 rounded-lg font-bold text-gray-800 transition">
+              🌰 Walnut
+            </button>
+          </div>
+        </div>
+
+        <!-- Direct In-Memory Form -->
+        <form action="../Phase3SessionServlet" method="POST" target="phase3-preview-frame" class="space-y-4">
+          <input type="hidden" name="action" value="add_store">
+          
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Crop Commodity Name *</label>
+            <input type="text" id="store-crop-name" name="cropName" value="Ratnagiri Alphonso" required class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Category</label>
+              <select id="store-category" name="category" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                <option value="Fruits">🍎 Fruits</option>
+                <option value="Grains">🌾 Grains</option>
+                <option value="Vegetables">🍅 Vegetables</option>
+                <option value="Spices">🌶️ Spices</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Variety / Grade</label>
+              <input type="text" id="store-variety" name="variety" value="Grade 1 GI" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Quantity (Quintals) *</label>
+              <input type="number" id="store-qty" name="quantity" value="45" step="0.5" min="0.1" required class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Asking Price (₹ / Qtl) *</label>
+              <input type="number" id="store-price" name="price" value="12000" step="10" min="1" required class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm font-extrabold text-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Target APMC Yard</label>
+              <select id="store-market" name="market" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                <option value="Vashi APMC">Vashi APMC (Mumbai)</option>
+                <option value="Yeshwanthpur APMC">Yeshwanthpur (Bengaluru)</option>
+                <option value="Azadpur APMC">Azadpur (Delhi)</option>
+                <option value="Indore Mandi">Indore Mandi (MP)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Location Origin</label>
+              <input type="text" id="store-location" name="location" value="Ratnagiri, Maharashtra" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+          </div>
+
+          <button type="submit" class="w-full btn-agri-primary text-sm py-3 shadow-md flex items-center justify-center gap-2">
+            <i class="fa-solid fa-cloud-arrow-up"></i> Save Batch to In-Memory Store
+          </button>
+        </form>
+
+        <!-- Store Management Actions -->
+        <div class="pt-4 border-t border-gray-100 flex items-center justify-between gap-3 text-xs">
+          <a href="../Phase3SessionServlet?action=clear_store" target="phase3-preview-frame" class="text-rose-600 hover:text-rose-700 font-bold px-3 py-2 rounded-xl border border-rose-200 hover:bg-rose-50 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-trash-can"></i> Clear Store (0 records)
+          </a>
+          <a href="../Phase3SessionServlet?action=load_samples" target="phase3-preview-frame" class="text-emerald-700 hover:text-emerald-800 font-bold px-3 py-2 rounded-xl border border-emerald-200 hover:bg-emerald-50 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-rotate-left"></i> Reload Sample Produce
+          </a>
+        </div>
+      </div>
+
+      <!-- Module 2 (Right 6 cols): Multi-Step User Interaction Flow Wizard (HttpSession) -->
+      <div class="lg:col-span-6 bg-white rounded-3xl border border-gray-200 shadow-lg p-6 sm:p-8 space-y-6">
+        <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-amber-100 text-amber-900 rounded-xl flex items-center justify-center font-bold text-lg">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+            <div>
+              <h3 class="font-extrabold text-gray-900 text-base">Multi-Step Session Flow Wizard</h3>
+              <p class="text-xs text-gray-500">Maintains user interaction state sequentially in `HttpSession`</p>
+            </div>
+          </div>
+          <span class="bg-amber-100 text-amber-900 text-xs font-bold px-2.5 py-1 rounded-full border border-amber-200">
+            Stateful Flow
+          </span>
+        </div>
+
+        <!-- Wizard Step Navigator -->
+        <div class="flex items-center justify-between text-xs font-bold border border-gray-200 rounded-2xl p-2 bg-gray-50">
+          <div id="wiz-step-pill-1" class="flex-1 text-center py-2 rounded-xl bg-amber-500 text-slate-950 font-bold transition">1. Produce Details</div>
+          <i class="fa-solid fa-chevron-right text-gray-400 text-xs px-2"></i>
+          <div id="wiz-step-pill-2" class="flex-1 text-center py-2 rounded-xl text-gray-500 transition">2. Mandi Pricing</div>
+          <i class="fa-solid fa-chevron-right text-gray-400 text-xs px-2"></i>
+          <div id="wiz-step-pill-3" class="flex-1 text-center py-2 rounded-xl text-gray-500 transition">3. Confirm & Commit</div>
+        </div>
+
+        <!-- Step 1 Form -->
+        <form id="wiz-form-1" action="../Phase3SessionServlet" method="POST" target="phase3-preview-frame" class="space-y-4">
+          <input type="hidden" name="action" value="wizard_step">
+          <input type="hidden" name="step" value="1">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Crop Commodity Name *</label>
+            <input type="text" id="wiz-crop-name" name="cropName" value="Shimla Green Apple" required class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Category</label>
+              <select id="wiz-category" name="category" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <option value="Fruits">🍎 Fruits</option>
+                <option value="Vegetables">🍅 Vegetables</option>
+                <option value="Grains">🌾 Grains</option>
+                <option value="Spices">🌶️ Spices</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Quantity (Quintals)</label>
+              <input type="number" id="wiz-qty" name="quantity" value="40" step="0.5" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            </div>
+          </div>
+          <button type="button" onclick="advanceWizardToStep2()" class="w-full btn-agri-yellow text-sm py-2.5 shadow-md flex items-center justify-center gap-2">
+            Save in Session & Continue to Step 2 &rarr;
+          </button>
+        </form>
+
+        <!-- Step 2 Form (Hidden initially) -->
+        <form id="wiz-form-2" action="../Phase3SessionServlet" method="POST" target="phase3-preview-frame" class="space-y-4 hidden">
+          <input type="hidden" name="action" value="wizard_step">
+          <input type="hidden" name="step" value="2">
+          <input type="hidden" id="wiz-pass-cropName" name="cropName">
+          <input type="hidden" id="wiz-pass-category" name="category">
+          <input type="hidden" id="wiz-pass-quantity" name="quantity">
+          
+          <div class="p-3 bg-amber-50 rounded-2xl border border-amber-200 text-xs">
+            <span class="text-gray-500">State Saved in Session:</span>
+            <strong id="wiz-summary-1" class="text-amber-900 block font-bold mt-0.5">Shimla Green Apple (40 Quintals)</strong>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Target APMC Yard</label>
+              <select id="wiz-market" name="market" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3 py-2 text-sm font-medium">
+                <option value="Azadpur APMC">Azadpur APMC (Delhi)</option>
+                <option value="Yeshwanthpur APMC">Yeshwanthpur (Bengaluru)</option>
+                <option value="Vashi APMC">Vashi APMC (Mumbai)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Asking Price (₹/Qtl)</label>
+              <input type="number" id="wiz-price" name="price" value="8500" step="50" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3 py-2 text-sm font-extrabold text-emerald-700" />
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="backWizardToStep1()" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2.5 rounded-xl text-xs font-bold transition">
+              &larr; Back
+            </button>
+            <button type="button" onclick="advanceWizardToStep3()" class="flex-1 btn-agri-yellow text-sm py-2.5 shadow-md flex items-center justify-center gap-2">
+              Save Pricing in Session & Continue &rarr;
+            </button>
+          </div>
+        </form>
+
+        <!-- Step 3 Form (Hidden initially) -->
+        <form id="wiz-form-3" action="../Phase3SessionServlet" method="POST" target="phase3-preview-frame" class="space-y-4 hidden">
+          <input type="hidden" name="action" value="commit_wizard">
+          <input type="hidden" id="wiz-pass3-cropName" name="cropName">
+          <input type="hidden" id="wiz-pass3-category" name="category">
+          <input type="hidden" id="wiz-pass3-quantity" name="quantity">
+          <input type="hidden" id="wiz-pass3-market" name="market">
+          <input type="hidden" id="wiz-pass3-price" name="price">
+
+          <div class="p-4 bg-emerald-50 rounded-2xl border border-emerald-200 text-xs space-y-1">
+            <span class="text-emerald-800 font-bold block uppercase text-[10px]">Session Flow Ready for Commit:</span>
+            <div id="wiz-summary-final" class="font-medium text-gray-800">
+              Shimla Green Apple &bull; 40 Qtl @ ₹8,500/Qtl &bull; Azadpur APMC
+            </div>
+            <strong id="wiz-summary-revenue" class="text-sm font-extrabold text-emerald-700 block font-mono mt-1">Total Valuation: ₹340,000.00</strong>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="backWizardToStep2()" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2.5 rounded-xl text-xs font-bold transition">
+              &larr; Back
+            </button>
+            <button type="submit" onclick="finishWizard()" class="flex-1 btn-agri-primary text-sm py-2.5 shadow-md flex items-center justify-center gap-2">
+              <i class="fa-solid fa-check-double"></i> Commit Session Produce into Data Store
+            </button>
+          </div>
+        </form>
+
+        <!-- Session Reset -->
+        <div class="pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+          <span>Interaction Flow: <strong id="wiz-interaction-note" class="text-gray-800">Tracking sequentially</strong></span>
+          <a href="../Phase3SessionServlet?action=clear_session" target="phase3-preview-frame" class="text-rose-600 hover:underline font-bold">
+            Reset Flow
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Live Dynamic Server Output Viewport -->
+    <div class="bg-white rounded-3xl border border-gray-200 shadow-lg p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-gray-100 pb-3 gap-2">
+        <div>
+          <h3 class="font-extrabold text-gray-900 text-base flex items-center gap-2">
+            <i class="fa-solid fa-table-list text-sky-700"></i> Structured In-Memory & Session Output View
+          </h3>
+          <p class="text-xs text-gray-500">Dynamic HTML response stream generated directly by `Phase3SessionServlet`</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="refreshLiveSessionData()" class="text-xs text-sky-700 hover:text-sky-800 font-bold px-3 py-1.5 rounded-lg border border-sky-200 hover:bg-sky-50 transition">
+            <i class="fa-solid fa-rotate mr-1"></i> Refresh Output
+          </button>
+        </div>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden border border-gray-200 bg-slate-900 shadow-inner">
+        <iframe id="phase3-preview-frame" name="phase3-preview-frame" src="../Phase3SessionServlet" class="w-full h-[520px] bg-slate-900 text-white border-0"></iframe>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Dynamic Footer -->
+  <div id="app-footer"></div>
+
+  <!-- Scripts -->
+  <script src="../js/auth.js"></script>
+  <script src="../js/components.js"></script>
+  <script>
+    function loadStorePreset(name, cat, variety, qty, price, market, loc) {
+      document.getElementById('store-crop-name').value = name;
+      document.getElementById('store-category').value = cat;
+      document.getElementById('store-variety').value = variety;
+      document.getElementById('store-qty').value = qty;
+      document.getElementById('store-price').value = price;
+      document.getElementById('store-market').value = market;
+      document.getElementById('store-location').value = loc;
+    }
+
+    // Wizard Navigation Logic
+    function advanceWizardToStep2() {
+      const name = document.getElementById('wiz-crop-name').value.trim();
+      const cat = document.getElementById('wiz-category').value;
+      const qty = document.getElementById('wiz-qty').value;
+
+      if (!name || !qty || parseFloat(qty) <= 0) {
+        alert('Please enter valid crop name and quantity greater than zero.');
+        return;
+      }
+
+      document.getElementById('wiz-pass-cropName').value = name;
+      document.getElementById('wiz-pass-category').value = cat;
+      document.getElementById('wiz-pass-quantity').value = qty;
+
+      document.getElementById('wiz-summary-1').innerText = `${name} (${qty} Quintals - ${cat})`;
+
+      document.getElementById('wiz-form-1').classList.add('hidden');
+      document.getElementById('wiz-form-2').classList.remove('hidden');
+
+      document.getElementById('wiz-step-pill-1').className = 'flex-1 text-center py-2 rounded-xl text-emerald-800 bg-emerald-100 font-bold transition';
+      document.getElementById('wiz-step-pill-2').className = 'flex-1 text-center py-2 rounded-xl bg-amber-500 text-slate-950 font-bold transition';
+
+      // Submit step 1 to session
+      document.getElementById('wiz-form-1').submit();
+    }
+
+    function backWizardToStep1() {
+      document.getElementById('wiz-form-2').classList.add('hidden');
+      document.getElementById('wiz-form-1').classList.remove('hidden');
+
+      document.getElementById('wiz-step-pill-2').className = 'flex-1 text-center py-2 rounded-xl text-gray-500 transition';
+      document.getElementById('wiz-step-pill-1').className = 'flex-1 text-center py-2 rounded-xl bg-amber-500 text-slate-950 font-bold transition';
+    }
+
+    function advanceWizardToStep3() {
+      const name = document.getElementById('wiz-pass-cropName').value;
+      const cat = document.getElementById('wiz-pass-category').value;
+      const qty = parseFloat(document.getElementById('wiz-pass-quantity').value);
+      const market = document.getElementById('wiz-market').value;
+      const price = parseFloat(document.getElementById('wiz-price').value);
+
+      if (isNaN(price) || price <= 0) {
+        alert('Please enter a valid asking price greater than zero.');
+        return;
+      }
+
+      document.getElementById('wiz-pass3-cropName').value = name;
+      document.getElementById('wiz-pass3-category').value = cat;
+      document.getElementById('wiz-pass3-quantity').value = qty;
+      document.getElementById('wiz-pass3-market').value = market;
+      document.getElementById('wiz-pass3-price').value = price;
+
+      const totalRevenue = qty * price;
+
+      document.getElementById('wiz-summary-final').innerText = `${name} (${cat}) • ${qty} Qtl @ ₹${price.toLocaleString('en-IN')}/Qtl • Target: ${market}`;
+      document.getElementById('wiz-summary-revenue').innerText = `Total Valuation: ₹${totalRevenue.toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
+
+      document.getElementById('wiz-form-2').classList.add('hidden');
+      document.getElementById('wiz-form-3').classList.remove('hidden');
+
+      document.getElementById('wiz-step-pill-2').className = 'flex-1 text-center py-2 rounded-xl text-emerald-800 bg-emerald-100 font-bold transition';
+      document.getElementById('wiz-step-pill-3').className = 'flex-1 text-center py-2 rounded-xl bg-amber-500 text-slate-950 font-bold transition';
+
+      // Submit step 2 to session
+      document.getElementById('wiz-form-2').submit();
+    }
+
+    function backWizardToStep2() {
+      document.getElementById('wiz-form-3').classList.add('hidden');
+      document.getElementById('wiz-form-2').classList.remove('hidden');
+
+      document.getElementById('wiz-step-pill-3').className = 'flex-1 text-center py-2 rounded-xl text-gray-500 transition';
+      document.getElementById('wiz-step-pill-2').className = 'flex-1 text-center py-2 rounded-xl bg-amber-500 text-slate-950 font-bold transition';
+    }
+
+    function finishWizard() {
+      setTimeout(() => {
+        document.getElementById('wiz-form-3').classList.add('hidden');
+        document.getElementById('wiz-form-1').classList.remove('hidden');
+
+        document.getElementById('wiz-step-pill-1').className = 'flex-1 text-center py-2 rounded-xl bg-amber-500 text-slate-950 font-bold transition';
+        document.getElementById('wiz-step-pill-2').className = 'flex-1 text-center py-2 rounded-xl text-gray-500 transition';
+        document.getElementById('wiz-step-pill-3').className = 'flex-1 text-center py-2 rounded-xl text-gray-500 transition';
+      }, 500);
+    }
+
+    // Live Session Sync with Servlet JSON API (safely guarded)
+    async function refreshLiveSessionData() {
+      try {
+        const res = await fetch('../Phase3SessionServlet?format=json');
+        if (res.ok) {
+          const data = await res.json();
+          const sid = document.getElementById('disp-session-id');
+          if (sid) sid.innerText = data.sessionId || 'Active';
+          const vis = document.getElementById('disp-visits');
+          if (vis) vis.innerText = data.interactionVisits || 0;
+          const sItems = document.getElementById('disp-session-items');
+          if (sItems) sItems.innerText = `${data.sessionItemsCount || 0} Batches`;
+          const mItems = document.getElementById('disp-store-items');
+          if (mItems) mItems.innerText = `${data.inMemoryStoreCount || 0} Batches`;
+        }
+      } catch (e) {
+        console.warn('Session sync warning:', e);
+      }
+    }
+
+    // Refresh when preview iframe loads
+    document.getElementById('phase3-preview-frame').addEventListener('load', () => {
+      refreshLiveSessionData();
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      ComponentRenderer.renderNavbar('app-navbar');
+      ComponentRenderer.renderFooter('app-footer');
+      refreshLiveSessionData();
+    });
+  </script>
+</body>
+</html>

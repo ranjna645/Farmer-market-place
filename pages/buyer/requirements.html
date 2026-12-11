@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Requirements | The Farmer Marketplace</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body class="bg-agri-bg text-gray-900 flex flex-col min-h-screen">
+
+  <div id="app-navbar"></div>
+
+  <div class="flex-1 flex max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 gap-6">
+    
+    <!-- Sidebar -->
+    <div id="app-sidebar"></div>
+
+    <!-- Main Content -->
+    <main class="flex-1 space-y-6">
+      
+      <div class="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm flex items-center justify-between">
+        <div>
+          <h1 class="text-2xl font-extrabold text-gray-900">Procurement Requirements (RFQ) 📋</h1>
+          <p class="text-xs text-gray-500 mt-1">Post bulk buy requirements to regional farmer co-ops and mandi suppliers</p>
+        </div>
+        <button onclick="openModal('create-req-modal')" class="btn-agri-primary text-xs py-2.5">
+          <i class="fa-solid fa-plus-circle"></i> Post New Requirement
+        </button>
+      </div>
+
+      <!-- Saved Requirements Cards -->
+      <div id="req-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Rendered dynamically -->
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Create Requirement Modal -->
+  <div id="create-req-modal" class="modal-overlay">
+    <div class="modal-content p-6">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-3 mb-4">
+        <h3 class="font-extrabold text-lg text-gray-900">Post Buying Requirement RFQ</h3>
+        <button onclick="closeModal('create-req-modal')" class="text-gray-400 hover:text-gray-600"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <form id="new-req-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Crop Commodity</label>
+          <select name="crop" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none">
+            ${MOCK_DATA.crops.map(c => `<option value="${c.name}">${c.name}</option>`).join('')}
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Required Quantity</label>
+            <input type="text" name="quantity" required placeholder="e.g. 2,000 kg" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Max Ceiling Price (₹/kg)</label>
+            <input type="number" name="maxPrice" required placeholder="e.g. 40" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Preferred APMC Market</label>
+          <select name="market" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none">
+            <option value="KR Market (Kalasipalyam)">KR Market (Bengaluru)</option>
+            <option value="Yeshwanthpur APMC Yard">Yeshwanthpur APMC</option>
+          </select>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-3 border-t border-gray-100">
+          <button type="button" onclick="closeModal('create-req-modal')" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-xl text-xs font-semibold">Cancel</button>
+          <button type="submit" class="btn-agri-primary text-xs py-2 px-5">Save Requirement</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="app-footer"></div>
+
+  <!-- Scripts -->
+  <script src="../../js/mock-data.js"></script>
+  <script src="../../js/notifications.js"></script>
+  <script src="../../js/modal.js"></script>
+  <script src="../../js/validation.js"></script>
+  <script src="../../js/components.js"></script>
+  <script src="../../js/main.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderRequirements();
+
+      FormValidator.attach('new-req-form', (formData) => {
+        closeModal('create-req-modal');
+        MOCK_DATA.buyerRequirements.push({
+          id: 'req-' + (MOCK_DATA.buyerRequirements.length + 1),
+          crop: formData.get('crop'),
+          quantity: formData.get('quantity'),
+          maxPrice: `₹${formData.get('maxPrice')}/kg`,
+          market: formData.get('market'),
+          date: '2026-08-13',
+          status: 'Open'
+        });
+        renderRequirements();
+        showToast('RFQ Created', 'Bulk buying requirement published.', 'success');
+      });
+    });
+
+    function renderRequirements() {
+      const grid = document.getElementById('req-cards-grid');
+      grid.innerHTML = MOCK_DATA.buyerRequirements.map(req => `
+        <div class="agri-card p-5 border-l-4 ${req.status === 'Open' ? 'border-l-emerald-600' : 'border-l-gray-400'}">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-extrabold text-base text-gray-900">${req.crop}</h3>
+            <span class="agri-badge ${req.status === 'Open' ? 'agri-badge-success' : 'bg-gray-100 text-gray-700'}">${req.status}</span>
+          </div>
+
+          <div class="text-xs text-gray-600 space-y-1 mb-4">
+            <div>Quantity Needed: <strong class="text-gray-900">${req.quantity}</strong></div>
+            <div>Max Price Cap: <strong class="text-emerald-800">${req.maxPrice}</strong></div>
+            <div>Target Yard: <strong class="text-gray-900">${req.market}</strong></div>
+          </div>
+
+          <div class="flex items-center justify-between pt-3 border-t border-gray-100 text-xs">
+            <span class="text-gray-400">Posted: ${req.date}</span>
+            <button onclick="showToast('RFQ Details', 'Quotes received from 4 farmers.', 'info')" class="btn-agri-secondary text-xs py-1 px-3">
+              View Bids
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | The Farmer Marketplace</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome & Chart.js CDNs -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body class="bg-agri-bg text-gray-900 flex flex-col min-h-screen">
+
+  <div id="app-navbar"></div>
+
+  <div class="flex-1 flex max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 gap-6">
+    
+    <!-- Sidebar -->
+    <div id="app-sidebar"></div>
+
+    <!-- Main Content -->
+    <main class="flex-1 space-y-6">
+      
+      <div class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 p-8 rounded-3xl text-white shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold text-amber-300 uppercase tracking-widest bg-emerald-800/80 px-3 py-1 rounded-full border border-emerald-700">Central Control Desk</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold mt-2">Admin Dashboard 🛡️</h1>
+          <p class="text-xs text-emerald-200 mt-1">Platform analytics, user management & live APMC price control desk.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="transactions.html" class="btn-agri-yellow text-xs py-2.5">
+            <i class="fa-solid fa-database"></i> ADBMS Transaction Demo
+          </a>
+        </div>
+      </div>
+
+      <!-- KPI Statistics Grid -->
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="agri-card p-5 border-l-4 border-l-emerald-600">
+          <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block">Total Registered Farmers</span>
+          <div class="text-3xl font-extrabold text-emerald-950 mt-1">1,240</div>
+          <span class="text-xs text-emerald-700 font-semibold mt-1 block">+45 registered this week</span>
+        </div>
+
+        <div class="agri-card p-5 border-l-4 border-l-amber-500">
+          <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block">Total Wholesale Buyers</span>
+          <div class="text-3xl font-extrabold text-gray-900 mt-1">856</div>
+          <span class="text-xs text-amber-700 font-semibold mt-1 block">+18 active buyers</span>
+        </div>
+
+        <div class="agri-card p-5 border-l-4 border-l-emerald-400">
+          <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block">Connected APMC Markets</span>
+          <div class="text-3xl font-extrabold text-gray-900 mt-1">32</div>
+          <span class="text-xs text-gray-500 mt-1 block">Karnataka Mandi Network</span>
+        </div>
+
+        <div class="agri-card p-5 border-l-4 border-l-emerald-900">
+          <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block">Monitored Commodities</span>
+          <div class="text-3xl font-extrabold text-gray-900 mt-1">78</div>
+          <span class="text-xs text-gray-500 mt-1 block">Vegetables, Grains & Spices</span>
+        </div>
+
+        <div class="agri-card p-5 border-l-4 border-l-amber-400">
+          <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block">Today's Price Updates</span>
+          <div class="text-3xl font-extrabold text-amber-600 mt-1">245</div>
+          <span class="text-xs text-gray-500 mt-1 block">Inspector Feed Ingested</span>
+        </div>
+
+        <div class="agri-card p-5 border-l-4 border-l-emerald-700">
+          <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block">Active Price Alerts</span>
+          <div class="text-3xl font-extrabold text-emerald-900 mt-1">138</div>
+          <span class="text-xs text-emerald-700 font-semibold mt-1 block">Target threshold rules</span>
+        </div>
+      </div>
+
+      <!-- Charts Section -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 agri-card p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-extrabold text-base text-gray-900">Platform Price Index Trend</h3>
+            <span class="agri-badge agri-badge-success">Real-Time</span>
+          </div>
+          <div class="h-72 w-full">
+            <canvas id="adminTrendChart"></canvas>
+          </div>
+        </div>
+
+        <div class="agri-card p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-extrabold text-base text-gray-900">Crop Distribution</h3>
+            <span class="text-xs text-gray-500">Categories</span>
+          </div>
+          <div class="h-72 w-full">
+            <canvas id="adminCategoryChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Audit Log Activity -->
+      <div class="agri-card p-6">
+        <h3 class="font-extrabold text-lg text-gray-900 mb-4">Recent System Activity Log</h3>
+        
+        <div class="space-y-3">
+          <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl border border-gray-100 text-xs">
+            <div class="flex items-center gap-3">
+              <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+              <span class="font-bold text-gray-900">Price Updated:</span>
+              <span class="text-gray-600">Hybrid Tomato updated to ₹42/kg in KR Market</span>
+            </div>
+            <span class="text-gray-400">2 min ago</span>
+          </div>
+
+          <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl border border-gray-100 text-xs">
+            <div class="flex items-center gap-3">
+              <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+              <span class="font-bold text-gray-900">Alert Triggered:</span>
+              <span class="text-gray-600">Byadgi Red Chilli crossed ₹200/kg threshold</span>
+            </div>
+            <span class="text-gray-400">15 min ago</span>
+          </div>
+
+          <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl border border-gray-100 text-xs">
+            <div class="flex items-center gap-3">
+              <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+              <span class="font-bold text-gray-900">New Farmer Registered:</span>
+              <span class="text-gray-600">Siddappa Kuruba from Tumakuru</span>
+            </div>
+            <span class="text-gray-400">1 hour ago</span>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <div id="app-footer"></div>
+
+  <!-- Scripts -->
+  <script src="../../js/mock-data.js"></script>
+  <script src="../../js/notifications.js"></script>
+  <script src="../../js/modal.js"></script>
+  <script src="../../js/validation.js"></script>
+  <script src="../../js/auth.js"></script>
+  <script src="../../js/charts.js"></script>
+  <script src="../../js/components.js"></script>
+  <script src="../../js/main.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Gateway Auth Guard
+      if (typeof AuthManager !== 'undefined') {
+        if (!AuthManager.requireAuth('admin')) return;
+      }
+
+      ChartEngine.renderPriceTrendChart('adminTrendChart', 7);
+      ChartEngine.renderCategoryShareChart('adminCategoryChart');
+    });
+  </script>
+</body>
+</html>

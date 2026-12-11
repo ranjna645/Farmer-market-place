@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purchase History | The Farmer Marketplace</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body class="bg-agri-bg text-gray-900 flex flex-col min-h-screen">
+
+  <div id="app-navbar"></div>
+
+  <div class="flex-1 flex max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 gap-6">
+    
+    <!-- Sidebar -->
+    <div id="app-sidebar"></div>
+
+    <!-- Main Content -->
+    <main class="flex-1 space-y-6">
+      
+      <div class="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm">
+        <h1 class="text-2xl font-extrabold text-gray-900">Procurement & Order History 📦</h1>
+        <p class="text-xs text-gray-500 mt-1">Review past wholesale transactions and invoice receipts</p>
+      </div>
+
+      <!-- History Table -->
+      <div class="bg-white rounded-3xl border border-gray-200 shadow-sm overflow-hidden">
+        <div class="table-responsive">
+          <table class="agri-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Crop Name</th>
+                <th>APMC Market</th>
+                <th>Quantity</th>
+                <th>Unit Rate</th>
+                <th>Total Bill</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="buyer-orders-tbody">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <div id="app-footer"></div>
+
+  <!-- Scripts -->
+  <script src="../../js/mock-data.js"></script>
+  <script src="../../js/notifications.js"></script>
+  <script src="../../js/modal.js"></script>
+  <script src="../../js/transaction.js"></script>
+  <script src="../../js/components.js"></script>
+  <script src="../../js/main.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderBuyerOrders();
+    });
+
+    function renderBuyerOrders() {
+      const tbody = document.getElementById('buyer-orders-tbody');
+      const orders = TransactionEngine.getOrders();
+
+      if (!orders || orders.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" class="text-center py-8 text-gray-500 font-medium">No purchase history found. Start buying crops from the catalog!</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = orders.map(ord => `
+        <tr>
+          <td class="font-mono text-xs font-bold text-gray-500">${ord.id}</td>
+          <td class="font-extrabold text-emerald-950">${ord.crop}</td>
+          <td class="text-xs text-gray-600">${ord.market}</td>
+          <td class="font-bold text-gray-800">${ord.quantity}</td>
+          <td class="font-semibold text-gray-700">${ord.price}</td>
+          <td class="font-extrabold text-emerald-900">${ord.total}</td>
+          <td class="text-xs text-gray-500">${ord.date}</td>
+          <td><span class="agri-badge agri-badge-success">${ord.status}</span></td>
+          <td>
+            <button onclick="openInvoiceModal('${ord.id}')" class="btn-agri-secondary text-xs px-2.5 py-1 flex items-center gap-1">
+              <i class="fa-solid fa-file-invoice"></i> Invoice
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+  </script>
+</body>
+</html>

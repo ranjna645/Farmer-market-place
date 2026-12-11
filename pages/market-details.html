@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Market Details Overview | The Farmer Marketplace</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome & Chart.js CDNs -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="bg-agri-bg text-gray-900 flex flex-col min-h-screen">
+
+  <div id="app-navbar"></div>
+
+  <!-- Market Banner Header -->
+  <section class="bg-gradient-to-r from-emerald-950 to-emerald-850 text-white py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="flex items-center gap-5">
+          <div class="w-20 h-20 bg-amber-400 text-emerald-950 rounded-2xl flex items-center justify-center font-extrabold text-3xl shadow-lg shrink-0">
+            <i class="fa-solid fa-store"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 id="mkt-detail-title" class="text-2xl sm:text-3xl font-extrabold text-white">KR Market (Kalasipalyam)</h1>
+              <span id="mkt-detail-status" class="agri-badge agri-badge-success">Active</span>
+            </div>
+            <p id="mkt-detail-subtitle" class="text-xs text-emerald-200 mt-1">
+              <i class="fa-solid fa-location-dot text-amber-400 mr-1"></i> Bengaluru, Karnataka • Central Wholesale Mandi • <i class="fa-solid fa-phone text-amber-400 ml-2 mr-1"></i> +91 80 2670 1122
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="prices.html" class="btn-agri-yellow text-xs">
+            <i class="fa-solid fa-chart-line"></i> View All Live Prices
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Market Highlights Cards -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full space-y-8">
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="agri-card p-5">
+        <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block">Available Commodities</span>
+        <div class="text-3xl font-extrabold text-emerald-950 mt-1" id="mkt-stat-crops">64</div>
+        <span class="text-xs text-gray-500 mt-1 block">Active APMC Auctions</span>
+      </div>
+
+      <div class="agri-card p-5">
+        <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block">Average Market Price</span>
+        <div class="text-3xl font-extrabold text-gray-900 mt-1" id="mkt-stat-avg">₹38.50/kg</div>
+        <span class="text-xs text-emerald-700 font-semibold mt-1 block">+2.4% vs regional avg</span>
+      </div>
+
+      <div class="agri-card p-5">
+        <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block">Highest Priced Crop</span>
+        <div class="text-2xl font-extrabold text-emerald-900 mt-1">Byadgi Red Chilli</div>
+        <span class="text-xs text-amber-600 font-bold mt-1 block">₹210/kg</span>
+      </div>
+
+      <div class="agri-card p-5">
+        <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block">Lowest Priced Crop</span>
+        <div class="text-2xl font-extrabold text-gray-900 mt-1">Green Cabbage</div>
+        <span class="text-xs text-emerald-700 font-bold mt-1 block">₹18/kg</span>
+      </div>
+    </div>
+
+    <!-- Today's Market Prices Table -->
+    <div class="agri-card p-6">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h3 class="text-lg font-extrabold text-gray-900">Today's Market Prices</h3>
+          <p class="text-xs text-gray-500">Live auction prices recorded in this APMC mandi today</p>
+        </div>
+        <a href="prices.html" class="btn-agri-secondary text-xs">Full Price Board</a>
+      </div>
+
+      <div class="table-responsive">
+        <table class="agri-table">
+          <thead>
+            <tr>
+              <th>Commodity</th>
+              <th>Category</th>
+              <th>Today Price</th>
+              <th>24h Change</th>
+              <th>Updated Time</th>
+            </tr>
+          </thead>
+          <tbody id="mkt-prices-tbody">
+            <!-- Dynamic rows -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Market Price Overview Chart -->
+    <div class="agri-card p-6">
+      <div class="mb-6">
+        <h3 class="text-lg font-extrabold text-gray-900">Market Price Overview</h3>
+        <p class="text-xs text-gray-500">Comparing average prices across major regional APMC markets</p>
+      </div>
+      <div class="h-72 w-full">
+        <canvas id="mktOverviewChart"></canvas>
+      </div>
+    </div>
+
+  </main>
+
+  <div id="app-footer"></div>
+
+  <!-- Scripts -->
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/modal.js"></script>
+  <script src="../js/charts.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/main.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const mktId = urlParams.get('id') || 'mkt-1';
+      const mkt = MOCK_DATA.markets.find(m => m.id === mktId) || MOCK_DATA.markets[0];
+
+      document.getElementById('mkt-detail-title').innerText = mkt.name;
+      document.getElementById('mkt-detail-subtitle').innerHTML = `<i class="fa-solid fa-location-dot text-amber-400 mr-1"></i> ${mkt.city}, ${mkt.state} • ${mkt.description} • Phone: ${mkt.phone}`;
+      document.getElementById('mkt-stat-crops').innerText = mkt.cropCount;
+      document.getElementById('mkt-stat-avg').innerText = mkt.avgPrice;
+
+      // Populate table
+      const tbody = document.getElementById('mkt-prices-tbody');
+      tbody.innerHTML = MOCK_DATA.crops.slice(0, 6).map(c => `
+        <tr>
+          <td class="font-bold text-gray-900 flex items-center gap-3">
+            <img src="${c.image}" class="w-8 h-8 rounded-lg object-cover" />
+            <span>${c.name}</span>
+          </td>
+          <td><span class="agri-badge bg-gray-100 text-gray-700">${c.category}</span></td>
+          <td class="font-extrabold text-emerald-950">₹${c.price}/${c.unit}</td>
+          <td><span class="font-semibold text-xs ${c.change >= 0 ? 'text-emerald-700' : 'text-red-600'}">${c.change > 0 ? '+' : ''}${c.change}%</span></td>
+          <td class="text-xs text-gray-500">${c.updated}</td>
+        </tr>
+      `).join('');
+
+      ChartEngine.renderMarketComparisonChart('mktOverviewChart');
+    });
+  </script>
+</body>
+</html>

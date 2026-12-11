@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Farmers | Admin | The Farmer Marketplace</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body class="bg-agri-bg text-gray-900 flex flex-col min-h-screen">
+
+  <div id="app-navbar"></div>
+
+  <div class="flex-1 flex max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 gap-6">
+    
+    <!-- Sidebar -->
+    <div id="app-sidebar"></div>
+
+    <!-- Main Content -->
+    <main class="flex-1 space-y-6">
+      
+      <div class="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm flex items-center justify-between">
+        <div>
+          <h1 class="text-2xl font-extrabold text-gray-900">Manage Farmers Directory 👨‍🌾</h1>
+          <p class="text-xs text-gray-500 mt-1">Review registered farmer accounts, verify locations and update status</p>
+        </div>
+        <button onclick="showToast('Add Farmer', 'Opening farmer account modal.', 'info')" class="btn-agri-primary text-xs py-2.5">
+          <i class="fa-solid fa-plus"></i> Add Farmer
+        </button>
+      </div>
+
+      <!-- Farmers Table -->
+      <div class="bg-white rounded-3xl border border-gray-200 shadow-sm overflow-hidden">
+        <div class="table-responsive">
+          <table class="agri-table">
+            <thead>
+              <tr>
+                <th>Farmer ID</th>
+                <th>Name</th>
+                <th>Phone Number</th>
+                <th>Location</th>
+                <th>Main Crops</th>
+                <th>Status</th>
+                <th>Reg Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${MOCK_DATA.farmers.map(f => `
+                <tr>
+                  <td class="font-mono text-xs font-bold text-gray-500">${f.id}</td>
+                  <td class="font-extrabold text-emerald-950">${f.name}</td>
+                  <td class="text-xs text-gray-700">${f.phone}</td>
+                  <td class="text-xs text-gray-600">${f.location}</td>
+                  <td class="text-xs text-gray-800 font-semibold">${f.mainCrop}</td>
+                  <td><span class="agri-badge ${f.status === 'Active' ? 'agri-badge-success' : 'bg-gray-100 text-gray-600'}">${f.status}</span></td>
+                  <td class="text-xs text-gray-500">${f.date}</td>
+                  <td>
+                    <div class="flex items-center gap-2">
+                      <button onclick="showToast('Edit Farmer', 'Opened profile for ${f.name}', 'info')" class="text-xs text-blue-600 font-bold hover:underline">Edit</button>
+                      <button onclick="Modal.confirm('Deactivate Farmer?', 'Toggle active status for ${f.name}?', () => { showToast('Status Changed', 'Farmer status updated.', 'warning'); })" class="text-xs text-red-600 font-bold hover:underline">Toggle</button>
+                    </div>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <div id="app-footer"></div>
+
+  <!-- Scripts -->
+  <script src="../../js/mock-data.js"></script>
+  <script src="../../js/notifications.js"></script>
+  <script src="../../js/modal.js"></script>
+  <script src="../../js/components.js"></script>
+  <script src="../../js/main.js"></script>
+</body>
+</html>

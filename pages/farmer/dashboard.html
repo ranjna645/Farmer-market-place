@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Dashboard | The Farmer Marketplace</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome & Chart.js CDNs -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body class="bg-agri-bg text-gray-900 flex flex-col min-h-screen">
+
+  <div id="app-navbar"></div>
+
+  <div class="flex-1 flex max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 gap-6">
+    
+    <!-- Sidebar -->
+    <div id="app-sidebar"></div>
+
+    <!-- Main Dashboard Area -->
+    <main class="flex-1 space-y-8">
+      
+      <!-- Greeting Header -->
+      <div class="bg-gradient-to-r from-emerald-900 to-emerald-800 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold text-amber-300 uppercase tracking-widest bg-emerald-950/60 px-3 py-1 rounded-full border border-emerald-700">Verified Farmer Account</span>
+          <h1 id="farmer-greeting-name" class="text-2xl sm:text-3xl font-extrabold mt-2">Good Morning, Farmer Ramesh 🌱</h1>
+          <p class="text-xs text-emerald-200 mt-1">Here is your live Mandi price digest and market yield summary for today.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="add-crop-details.html" class="btn-agri-yellow text-xs py-2.5 px-4 shadow-md flex items-center gap-1.5 whitespace-nowrap">
+            <i class="fa-solid fa-plus-circle"></i> Add Crop Details
+          </a>
+          <a href="sell-crop.html" class="btn-agri-secondary text-xs py-2.5 whitespace-nowrap">
+            <i class="fa-solid fa-wheat-awn"></i> Sell Crop
+          </a>
+        </div>
+      </div>
+
+      <!-- Top Statistics Grid -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="agri-card p-5 border-l-4 border-l-emerald-600">
+          <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block">Today's Best Price</span>
+          <div class="text-3xl font-extrabold text-emerald-950 mt-1">₹42<span class="text-sm font-semibold text-gray-500">/kg</span></div>
+          <span class="text-xs font-bold text-emerald-700 mt-1 block">Hybrid Tomato • KR Market</span>
+        </div>
+
+        <div class="agri-card p-5 border-l-4 border-l-amber-500">
+          <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block">Active Price Alerts</span>
+          <div class="text-3xl font-extrabold text-gray-900 mt-1">3 <span class="text-xs text-amber-600 font-bold">Active</span></div>
+          <span class="text-xs text-gray-500 mt-1 block">Monitoring Target Thresholds</span>
+        </div>
+
+        <a href="my-crops.html" class="agri-card p-5 border-l-4 border-l-emerald-400 hover:shadow-md transition block cursor-pointer group">
+          <span class="text-xs font-bold text-gray-500 uppercase tracking-wider flex items-center justify-between">
+            My Crop Listings
+            <i class="fa-solid fa-chevron-right text-[10px] text-emerald-600 group-hover:translate-x-1 transition-transform"></i>
+          </span>
+          <div class="text-3xl font-extrabold text-gray-900 mt-1">5 <span class="text-xs text-emerald-700 font-bold">Active</span></div>
+          <span class="text-xs text-emerald-700 font-bold mt-1 block hover:underline">Manage Inventory & Bids →</span>
+        </a>
+
+        <div class="agri-card p-5 border-l-4 border-l-emerald-900">
+          <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block">Mandi Updates</span>
+          <div class="text-3xl font-extrabold text-gray-900 mt-1">12 <span class="text-xs text-emerald-700 font-bold">Today</span></div>
+          <span class="text-xs text-gray-500 mt-1 block">Regional APMC Bids</span>
+        </div>
+      </div>
+
+      <!-- Price & Revenue Calculator Widget -->
+      <div id="farmer-dash-calc"></div>
+
+      <!-- Best Markets for Your Crops -->
+      <div class="agri-card p-6">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h3 class="text-lg font-extrabold text-gray-900">Best Recommended Markets</h3>
+            <p class="text-xs text-gray-500">Highest offered prices for your active harvested commodities</p>
+          </div>
+          <a href="compare-markets.html" class="btn-agri-secondary text-xs">
+            <i class="fa-solid fa-scale-balanced"></i> Full Comparison Tool
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="border border-emerald-200 bg-emerald-50/60 rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold text-sm text-gray-900">Hybrid Tomato</span>
+              <span class="agri-badge agri-badge-success">🏆 Best Market</span>
+            </div>
+            <div class="text-xs text-gray-600 mb-1">Recommended: <strong>KR Market (Bengaluru)</strong></div>
+            <div class="text-xl font-extrabold text-emerald-950">₹42/kg <span class="text-xs text-emerald-700 font-normal">(Yield: ₹21,000 for 500kg)</span></div>
+          </div>
+
+          <div class="border border-gray-200 bg-white rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold text-sm text-gray-900">Red Onion</span>
+              <span class="agri-badge bg-gray-100 text-gray-700">Yeshwanthpur</span>
+            </div>
+            <div class="text-xs text-gray-600 mb-1">Recommended: <strong>Yeshwanthpur APMC</strong></div>
+            <div class="text-xl font-extrabold text-gray-900">₹28/kg <span class="text-xs text-gray-500 font-normal">(Yield: ₹33,600 for 1200kg)</span></div>
+          </div>
+
+          <div class="border border-gray-200 bg-white rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold text-sm text-gray-900">Byadgi Chilli</span>
+              <span class="agri-badge agri-badge-warning">🔥 Price Surge</span>
+            </div>
+            <div class="text-xs text-gray-600 mb-1">Recommended: <strong>Hubballi APMC</strong></div>
+            <div class="text-xl font-extrabold text-amber-600">₹210/kg <span class="text-xs text-gray-500 font-normal">(Yield: ₹42,000 for 200kg)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Incoming Buyer Orders Section -->
+      <div class="agri-card p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-lg font-extrabold text-gray-900">Incoming Buyer Orders & Escrows 📦</h3>
+            <p class="text-xs text-gray-500">Real-time orders placed by verified buyers for your listed commodities</p>
+          </div>
+          <span class="agri-badge agri-badge-success">Live Escrow Feed</span>
+        </div>
+
+        <div id="farmer-incoming-orders-container" class="overflow-hidden rounded-2xl border border-gray-200">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <!-- Price Trend Analytics & Recent Notifications -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 agri-card p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-base font-extrabold text-gray-900">7-Day Price Movement</h3>
+            <span class="text-xs text-emerald-700 font-bold">Live Graph</span>
+          </div>
+          <div class="h-64 w-full">
+            <canvas id="farmerTrendChart"></canvas>
+          </div>
+        </div>
+
+        <div class="agri-card p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="text-base font-extrabold text-gray-900 mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-bell text-amber-500"></i> Recent Price Alerts
+            </h3>
+            
+            <div class="space-y-3">
+              <div class="p-3 bg-amber-50 rounded-xl border border-amber-200">
+                <span class="text-[10px] text-amber-800 font-bold uppercase block">Target Price Met 🔥</span>
+                <h4 class="font-bold text-xs text-gray-900 mt-0.5">Byadgi Red Chilli</h4>
+                <p class="text-[11px] text-gray-600">Crossed target ₹200/kg → Current: <strong>₹210/kg</strong> in Hubballi APMC.</p>
+              </div>
+
+              <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-200">
+                <span class="text-[10px] text-emerald-800 font-bold uppercase block">Market Trend Rise</span>
+                <h4 class="font-bold text-xs text-gray-900 mt-0.5">Hybrid Tomato</h4>
+                <p class="text-[11px] text-gray-600">Up +8.2% in KR Market. Best time to sell harvest.</p>
+              </div>
+            </div>
+          </div>
+
+          <a href="price-alerts.html" class="w-full btn-agri-secondary text-xs mt-4 py-2">
+            Manage All Alerts <i class="fa-solid fa-arrow-right ml-1"></i>
+          </a>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <div id="app-footer"></div>
+
+  <!-- Scripts -->
+  <script src="../../js/mock-data.js"></script>
+  <script src="../../js/notifications.js"></script>
+  <script src="../../js/modal.js"></script>
+  <script src="../../js/transaction.js"></script>
+  <script src="../../js/validation.js"></script>
+  <script src="../../js/auth.js"></script>
+  <script src="../../js/calculator.js"></script>
+  <script src="../../js/charts.js"></script>
+  <script src="../../js/components.js"></script>
+  <script src="../../js/main.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Gateway Auth Guard
+      if (typeof AuthManager !== 'undefined') {
+        if (!AuthManager.requireAuth('farmer')) return;
+        const user = AuthManager.getActiveUser();
+        if (user) {
+          const greetingEl = document.getElementById('farmer-greeting-name');
+          if (greetingEl) greetingEl.innerText = `Good Morning, ${user.fullname} 🌱`;
+        }
+      }
+
+      renderFarmerIncomingOrders();
+      PriceCalculator.renderCalculatorWidget('farmer-dash-calc');
+      ChartEngine.renderPriceTrendChart('farmerTrendChart', 7);
+    });
+
+    function renderFarmerIncomingOrders() {
+      const container = document.getElementById('farmer-incoming-orders-container');
+      const orders = TransactionEngine.getOrders();
+
+      if (!orders || orders.length === 0) {
+        container.innerHTML = `<div class="p-6 text-center text-xs text-gray-500 font-medium">No incoming buyer orders yet. List your crop harvest to receive buyer offers!</div>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <table class="agri-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Crop Name</th>
+              <th>Buyer Name</th>
+              <th>Quantity</th>
+              <th>Total Bill</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${orders.slice(0, 5).map(o => `
+              <tr>
+                <td class="font-mono text-xs font-bold text-gray-500">${o.id}</td>
+                <td class="font-extrabold text-emerald-950">${o.crop}</td>
+                <td class="text-xs font-medium text-gray-700">${o.buyerName || 'GreenCart Logistics'}</td>
+                <td class="font-bold text-gray-800">${o.quantity}</td>
+                <td class="font-extrabold text-emerald-900">${o.total}</td>
+                <td><span class="agri-badge agri-badge-success">${o.status}</span></td>
+                <td>
+                  <button onclick="openInvoiceModal('${o.id}')" class="btn-agri-secondary text-xs px-2.5 py-1">
+                    Invoice & Escrow
+                  </button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+  </script>
+</body>
+</html>

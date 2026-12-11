@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Price History Analytics | The Farmer Marketplace</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome & Chart.js CDNs -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body class="bg-agri-bg text-gray-900 flex flex-col min-h-screen">
+
+  <div id="app-navbar"></div>
+
+  <div class="flex-1 flex max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 gap-6">
+    
+    <!-- Sidebar -->
+    <div id="app-sidebar"></div>
+
+    <!-- Main Content -->
+    <main class="flex-1 space-y-6">
+      
+      <div class="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm">
+        <h1 class="text-2xl font-extrabold text-gray-900">Historical Mandi Price Records 📈</h1>
+        <p class="text-xs text-gray-500 mt-1">Audit past APMC commodity transactions and seasonal trend shifts</p>
+      </div>
+
+      <!-- Chart Card -->
+      <div class="agri-card p-6">
+        <div class="mb-4 flex items-center justify-between">
+          <h3 class="font-extrabold text-lg text-gray-900">30-Day Historical Trend</h3>
+          <span class="agri-badge agri-badge-success">Verified APMC Logs</span>
+        </div>
+        <div class="h-72 w-full">
+          <canvas id="farmerHistoryChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Historical Data Table -->
+      <div class="bg-white rounded-3xl border border-gray-200 shadow-sm overflow-hidden">
+        <div class="table-responsive">
+          <table class="agri-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Crop</th>
+                <th>APMC Market</th>
+                <th>Closing Price</th>
+                <th>Price Change</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-semibold text-xs text-gray-600">2026-08-12</td>
+                <td class="font-extrabold text-gray-900">Hybrid Tomato</td>
+                <td class="text-xs text-gray-700">KR Market (Bengaluru)</td>
+                <td class="font-extrabold text-emerald-950">₹42/kg</td>
+                <td><span class="text-xs font-bold text-emerald-700">+₹2.50 (↑ 8.2%)</span></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-xs text-gray-600">2026-08-11</td>
+                <td class="font-extrabold text-gray-900">Hybrid Tomato</td>
+                <td class="text-xs text-gray-700">KR Market (Bengaluru)</td>
+                <td class="font-extrabold text-emerald-950">₹39.50/kg</td>
+                <td><span class="text-xs font-bold text-emerald-700">+₹1.00 (↑ 2.5%)</span></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-xs text-gray-600">2026-08-10</td>
+                <td class="font-extrabold text-gray-900">Red Onion (Nasik)</td>
+                <td class="text-xs text-gray-700">Yeshwanthpur APMC Yard</td>
+                <td class="font-extrabold text-gray-900">₹28/kg</td>
+                <td><span class="text-xs font-bold text-red-600">-₹1.00 (↓ 3.2%)</span></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-xs text-gray-600">2026-08-09</td>
+                <td class="font-extrabold text-gray-900">Byadgi Red Chilli</td>
+                <td class="text-xs text-gray-700">Hubballi APMC Market</td>
+                <td class="font-extrabold text-amber-600">₹210/kg</td>
+                <td><span class="text-xs font-bold text-emerald-700">+₹20.00 (↑ 12.4%)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <div id="app-footer"></div>
+
+  <!-- Scripts -->
+  <script src="../../js/mock-data.js"></script>
+  <script src="../../js/notifications.js"></script>
+  <script src="../../js/modal.js"></script>
+  <script src="../../js/charts.js"></script>
+  <script src="../../js/components.js"></script>
+  <script src="../../js/main.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      ChartEngine.renderPriceTrendChart('farmerHistoryChart', 30);
+    });
+  </script>
+</body>
+</html>

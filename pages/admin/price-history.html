@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Price Audit History | Admin | The Farmer Marketplace</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body class="bg-agri-bg text-gray-900 flex flex-col min-h-screen">
+
+  <div id="app-navbar"></div>
+
+  <div class="flex-1 flex max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 gap-6">
+    
+    <!-- Sidebar -->
+    <div id="app-sidebar"></div>
+
+    <!-- Main Content -->
+    <main class="flex-1 space-y-6">
+      
+      <div class="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm">
+        <h1 class="text-2xl font-extrabold text-gray-900">Price Audit Trail Log 📝</h1>
+        <p class="text-xs text-gray-500 mt-1">Complete timestamped record of all price updates and inspector entries</p>
+      </div>
+
+      <!-- Audit History Table -->
+      <div class="bg-white rounded-3xl border border-gray-200 shadow-sm overflow-hidden">
+        <div class="table-responsive">
+          <table class="agri-table">
+            <thead>
+              <tr>
+                <th>Audit ID</th>
+                <th>Crop Name</th>
+                <th>APMC Yard</th>
+                <th>Updated Rate</th>
+                <th>Recorded Date</th>
+                <th>Updated By</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-mono text-xs text-gray-500">AUD-9001</td>
+                <td class="font-extrabold text-gray-900">Hybrid Tomato</td>
+                <td class="text-xs text-gray-700">KR Market (Bengaluru)</td>
+                <td class="font-extrabold text-emerald-950">₹42/kg</td>
+                <td class="text-xs text-gray-500">2026-08-13 11:20 AM</td>
+                <td class="text-xs font-bold text-gray-700">APMC Inspector #12</td>
+              </tr>
+              <tr>
+                <td class="font-mono text-xs text-gray-500">AUD-9002</td>
+                <td class="font-extrabold text-gray-900">Red Onion (Nasik)</td>
+                <td class="text-xs text-gray-700">Yeshwanthpur APMC Yard</td>
+                <td class="font-extrabold text-gray-900">₹28/kg</td>
+                <td class="text-xs text-gray-500">2026-08-13 11:15 AM</td>
+                <td class="text-xs font-bold text-gray-700">APMC Inspector #04</td>
+              </tr>
+              <tr>
+                <td class="font-mono text-xs text-gray-500">AUD-9003</td>
+                <td class="font-extrabold text-gray-900">Kufri Potato</td>
+                <td class="text-xs text-gray-700">Hassan APMC Yard</td>
+                <td class="font-extrabold text-gray-900">₹24/kg</td>
+                <td class="text-xs text-gray-500">2026-08-13 11:08 AM</td>
+                <td class="text-xs font-bold text-gray-700">APMC Inspector #08</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <div id="app-footer"></div>
+
+  <!-- Scripts -->
+  <script src="../../js/mock-data.js"></script>
+  <script src="../../js/notifications.js"></script>
+  <script src="../../js/modal.js"></script>
+  <script src="../../js/components.js"></script>
+  <script src="../../js/main.js"></script>
+</body>
+</html>

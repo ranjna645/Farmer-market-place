@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crop Price Intelligence & Trend Analytics | The Farmer Marketplace</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome & Chart.js CDNs -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="bg-agri-bg text-gray-900 flex flex-col min-h-screen">
+
+  <div id="app-navbar"></div>
+
+  <!-- Breadcrumbs & Header -->
+  <section class="bg-white border-b border-gray-200 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-2 text-xs text-gray-500 mb-3">
+        <a href="../index.html" class="hover:text-emerald-800 font-semibold">Home</a>
+        <span>/</span>
+        <a href="prices.html" class="hover:text-emerald-800 font-semibold">Market Prices</a>
+        <span>/</span>
+        <span id="breadcrumb-crop-name" class="text-gray-900 font-bold">Hybrid Tomato</span>
+      </div>
+
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <img id="crop-img" src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=500&q=80" class="w-16 h-16 rounded-2xl object-cover border-2 border-emerald-600 shadow-md" />
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 id="crop-title" class="text-2xl sm:text-3xl font-extrabold text-gray-900">Hybrid Tomato</h1>
+              <span id="crop-cat-badge" class="agri-badge bg-emerald-100 text-emerald-900">Vegetables</span>
+            </div>
+            <p id="crop-market-subtitle" class="text-xs text-gray-500 mt-1">
+              <i class="fa-solid fa-store text-emerald-600 mr-1"></i> Listed in <span class="font-bold text-gray-800">KR Market (Kalasipalyam)</span> • Updated <span class="text-emerald-700 font-bold">2 min ago</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="farmer/compare-markets.html" class="btn-agri-secondary text-xs">
+            <i class="fa-solid fa-scale-balanced"></i> Compare Markets
+          </a>
+          <button onclick="openModal('alert-modal')" class="btn-agri-secondary text-xs">
+            <i class="fa-solid fa-bell"></i> Set Price Alert
+          </button>
+          <button id="btn-crop-buy-now" class="btn-agri-yellow text-xs shadow-md flex items-center gap-1.5">
+            <i class="fa-solid fa-cart-shopping"></i> Buy Crop Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full space-y-8">
+    
+    <!-- Price Summary Key Stats -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="agri-card p-5 border-l-4 border-l-emerald-600">
+        <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block">Current Live Price</span>
+        <div class="text-3xl font-extrabold text-emerald-950 mt-1" id="stat-current-price">₹42<span class="text-sm font-semibold text-gray-500">/kg</span></div>
+        <span class="text-xs font-bold text-emerald-700 mt-1 inline-block"><i class="fa-solid fa-arrow-trend-up"></i> +8.2% 24h change</span>
+      </div>
+
+      <div class="agri-card p-5 border-l-4 border-l-amber-500">
+        <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block">Weekly Avg Price</span>
+        <div class="text-3xl font-extrabold text-gray-900 mt-1" id="stat-avg-price">₹41.50<span class="text-sm font-semibold text-gray-500">/kg</span></div>
+        <span class="text-xs text-gray-500 mt-1 inline-block">7-Day APMC Weighted Average</span>
+      </div>
+
+      <div class="agri-card p-5 border-l-4 border-l-emerald-400">
+        <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block">Minimum Price</span>
+        <div class="text-3xl font-extrabold text-gray-900 mt-1" id="stat-min-price">₹38<span class="text-sm font-semibold text-gray-500">/kg</span></div>
+        <span class="text-xs text-gray-500 mt-1 inline-block">Lowest APMC Bid</span>
+      </div>
+
+      <div class="agri-card p-5 border-l-4 border-l-emerald-900">
+        <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block">Maximum Price</span>
+        <div class="text-3xl font-extrabold text-gray-900 mt-1" id="stat-max-price">₹46<span class="text-sm font-semibold text-gray-500">/kg</span></div>
+        <span class="text-xs text-gray-500 mt-1 inline-block">Peak APMC Bid</span>
+      </div>
+    </div>
+
+    <!-- Smart Market Insight Box -->
+    <div class="bg-gradient-to-r from-amber-500/10 via-emerald-500/10 to-amber-500/10 border border-amber-400/40 rounded-2xl p-5 flex items-start gap-4 shadow-sm">
+      <div class="w-10 h-10 bg-amber-400 text-emerald-950 rounded-xl flex items-center justify-center font-extrabold text-xl shrink-0">
+        💡
+      </div>
+      <div>
+        <h4 class="font-extrabold text-base text-gray-900">Smart Market Insight</h4>
+        <p id="smart-insight-text" class="text-xs text-gray-700 mt-1 leading-relaxed">
+          Hybrid Tomato prices have increased by <strong class="text-emerald-800">8.2%</strong> compared with the previous trading period due to reduced arrival volumes from Kolar district mandi yards. Current price yields optimal profit for sellers in <strong class="text-emerald-800">KR Market</strong>.
+        </p>
+      </div>
+    </div>
+
+    <!-- Interactive Price Trend Chart -->
+    <div class="agri-card p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 border-b border-gray-100 pb-4">
+        <div>
+          <h3 class="text-lg font-extrabold text-gray-900">Price Trend Analytics</h3>
+          <p class="text-xs text-gray-500">Historical daily price movement across regional APMC hubs</p>
+        </div>
+
+        <div class="flex items-center gap-2 bg-gray-100 p-1 rounded-xl">
+          <button onclick="updateTrendDays(7, this)" class="trend-time-btn px-3 py-1 text-xs font-bold rounded-lg bg-white text-emerald-950 shadow-sm">7 Days</button>
+          <button onclick="updateTrendDays(30, this)" class="trend-time-btn px-3 py-1 text-xs font-bold rounded-lg text-gray-600 hover:text-gray-900">30 Days</button>
+          <button onclick="updateTrendDays(90, this)" class="trend-time-btn px-3 py-1 text-xs font-bold rounded-lg text-gray-600 hover:text-gray-900">3 Months</button>
+        </div>
+      </div>
+
+      <div class="h-80 w-full relative">
+        <canvas id="cropTrendChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Market Comparison Breakdown -->
+    <div class="agri-card p-6">
+      <div class="mb-6">
+        <h3 class="text-lg font-extrabold text-gray-900">APMC Market Comparison</h3>
+        <p class="text-xs text-gray-500">Live prices for this commodity across 4 nearby market yards</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="border-2 border-amber-400 bg-amber-50/50 rounded-2xl p-5 relative">
+          <span class="absolute -top-3 left-4 bg-amber-400 text-emerald-950 font-extrabold text-[10px] uppercase px-3 py-0.5 rounded-full shadow-sm">
+            🏆 BEST PRICE
+          </span>
+          <div class="flex items-center justify-between mb-2 mt-1">
+            <h4 class="font-bold text-base text-gray-900">KR Market (Bengaluru)</h4>
+            <span class="agri-badge agri-badge-success">Active</span>
+          </div>
+          <div class="text-2xl font-extrabold text-emerald-950">₹42<span class="text-xs font-semibold text-gray-500">/kg</span></div>
+          <p class="text-xs text-emerald-700 font-semibold mt-1">+₹4.50 higher than regional avg</p>
+          <a href="farmer/compare-markets.html" class="w-full btn-agri-yellow text-xs mt-4 py-2">Select Best Market</a>
+        </div>
+
+        <div class="border border-gray-200 bg-white rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="font-bold text-base text-gray-900">Yeshwanthpur APMC</h4>
+            <span class="agri-badge agri-badge-success">Active</span>
+          </div>
+          <div class="text-2xl font-extrabold text-gray-900">₹39<span class="text-xs font-semibold text-gray-500">/kg</span></div>
+          <p class="text-xs text-gray-500 mt-1">High volume procurement yard</p>
+          <a href="farmer/compare-markets.html" class="w-full btn-agri-secondary text-xs mt-4 py-2">Compare Revenue</a>
+        </div>
+
+        <div class="border border-gray-200 bg-white rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="font-bold text-base text-gray-900">Bandipalya (Mysuru)</h4>
+            <span class="agri-badge agri-badge-success">Active</span>
+          </div>
+          <div class="text-2xl font-extrabold text-gray-900">₹36<span class="text-xs font-semibold text-gray-500">/kg</span></div>
+          <p class="text-xs text-gray-500 mt-1">Local distribution hub</p>
+          <a href="farmer/compare-markets.html" class="w-full btn-agri-secondary text-xs mt-4 py-2">Compare Revenue</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <div id="app-footer"></div>
+
+  <!-- Scripts -->
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/modal.js"></script>
+  <script src="../js/transaction.js"></script>
+  <script src="../js/charts.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/main.js"></script>
+
+  <script>
+    let trendChartInstance = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const cropId = urlParams.get('id') || 'crop-1';
+      const crop = MOCK_DATA.crops.find(c => c.id === cropId) || MOCK_DATA.crops[0];
+
+      // Populate elements
+      document.getElementById('breadcrumb-crop-name').innerText = crop.name;
+      document.getElementById('crop-title').innerText = crop.name;
+      document.getElementById('crop-img').src = crop.image;
+      document.getElementById('crop-cat-badge').innerText = crop.category;
+      document.getElementById('stat-current-price').innerHTML = `₹${crop.price}<span class="text-sm font-semibold text-gray-500">/${crop.unit}</span>`;
+      document.getElementById('stat-avg-price').innerHTML = `₹${crop.avgPrice}<span class="text-sm font-semibold text-gray-500">/${crop.unit}</span>`;
+      document.getElementById('stat-min-price').innerHTML = `₹${crop.minPrice}<span class="text-sm font-semibold text-gray-500">/${crop.unit}</span>`;
+      document.getElementById('stat-max-price').innerHTML = `₹${crop.maxPrice}<span class="text-sm font-semibold text-gray-500">/${crop.unit}</span>`;
+
+      // Bind buy now button
+      const buyBtn = document.getElementById('btn-crop-buy-now');
+      if (buyBtn) {
+        buyBtn.onclick = () => openOrderModal(crop.id);
+      }
+
+      // Render chart
+      trendChartInstance = ChartEngine.renderPriceTrendChart('cropTrendChart', 7);
+    });
+
+    function updateTrendDays(days, btn) {
+      document.querySelectorAll('.trend-time-btn').forEach(b => {
+        b.className = "trend-time-btn px-3 py-1 text-xs font-bold rounded-lg text-gray-600 hover:text-gray-900";
+      });
+      btn.className = "trend-time-btn px-3 py-1 text-xs font-bold rounded-lg bg-white text-emerald-950 shadow-sm";
+
+      if (trendChartInstance) trendChartInstance.destroy();
+      trendChartInstance = ChartEngine.renderPriceTrendChart('cropTrendChart', days);
+    }
+  </script>
+</body>
+</html>

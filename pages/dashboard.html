@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecting to Main Dashboard | The Farmer Marketplace</title>
+  <script>
+    const role = localStorage.getItem('agri_user_role') || 'public';
+    if (role === 'farmer') {
+      window.location.href = "farmer/dashboard.html";
+    } else if (role === 'buyer') {
+      window.location.href = "buyer/dashboard.html";
+    } else if (role === 'admin') {
+      window.location.href = "admin/dashboard.html";
+    } else {
+      window.location.href = "../index.html";
+    }
+  </script>
+</head>
+<body style="font-family: system-ui, sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #f0fdf4;">
+  <div style="text-align: center; color: #064e3b;">
+    <h2 style="margin-bottom: 8px;">Redirecting to Main Page / Dashboard...</h2>
+    <p>If you are not redirected automatically, <a href="../index.html" style="color: #059669; font-weight: bold;">click here</a>.</p>
+  </div>
+</body>
+</html>

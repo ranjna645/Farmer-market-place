@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADBMS Transaction Visualizer | Admin | The Farmer Marketplace</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body class="bg-agri-bg text-gray-900 flex flex-col min-h-screen">
+
+  <div id="app-navbar"></div>
+
+  <div class="flex-1 flex max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 gap-6">
+    
+    <!-- Sidebar -->
+    <div id="app-sidebar"></div>
+
+    <!-- Main Content -->
+    <main class="flex-1 space-y-6">
+      
+      <div class="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm">
+        <div class="flex items-center gap-3 mb-2">
+          <div class="w-10 h-10 bg-amber-400 text-emerald-950 rounded-xl flex items-center justify-center font-extrabold text-xl shadow">
+            <i class="fa-solid fa-database"></i>
+          </div>
+          <div>
+            <h1 class="text-2xl font-extrabold text-gray-900">ADBMS Transaction Step Visualizer ⚡</h1>
+            <p class="text-xs text-gray-500">Interactive frontend simulation of ACID database transactions & atomic rollbacks</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transaction Controls Card -->
+      <div class="agri-card p-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center border-b border-gray-100 pb-6 mb-6">
+          <div>
+            <span class="text-xs font-bold text-emerald-800 uppercase tracking-widest bg-emerald-100 px-3 py-1 rounded-full">Target Operation</span>
+            <h3 class="font-extrabold text-lg text-gray-900 mt-2">Update Tomato Price (Transaction ID: #TX-9082)</h3>
+            <p class="text-xs text-gray-600 mt-1">
+              Old Price: <strong class="text-gray-900">₹40/kg</strong> → Proposed New Price: <strong class="text-emerald-800 text-sm">₹45/kg</strong> (KR Market)
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 md:justify-end">
+            <button onclick="runTransactionDemo('commit')" class="btn-agri-primary text-xs py-2.5 px-5">
+              <i class="fa-solid fa-play"></i> Run Success Transaction (COMMIT)
+            </button>
+            <button onclick="runTransactionDemo('rollback')" class="px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-bold shadow transition">
+              <i class="fa-solid fa-triangle-exclamation"></i> Simulate Failure (ROLLBACK)
+            </button>
+          </div>
+        </div>
+
+        <!-- Step-by-Step Progress Pipeline -->
+        <h4 class="font-extrabold text-sm text-gray-900 mb-4">Transaction Execution Pipeline (ACID Isolation Level: REPEATABLE READ)</h4>
+
+        <div class="space-y-3" id="tx-steps-container">
+          
+          <div id="step-1" class="step-item pending">
+            <div class="w-8 h-8 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center font-bold text-xs step-badge">1</div>
+            <div class="flex-1">
+              <h5 class="font-bold text-sm text-gray-900">Step 1: Validate Proposed Price Input</h5>
+              <p class="text-xs text-gray-500">Checking data type, positive integer constraint & ceiling limits (P_PRICE > 0)</p>
+            </div>
+            <span class="step-status-text text-xs font-bold text-gray-400">Pending</span>
+          </div>
+
+          <div id="step-2" class="step-item pending">
+            <div class="w-8 h-8 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center font-bold text-xs step-badge">2</div>
+            <div class="flex-1">
+              <h5 class="font-bold text-sm text-gray-900">Step 2: Execute UPDATE Command on Live Price Table</h5>
+              <p class="text-xs text-gray-500">Acquiring ROW EXCLUSIVE lock on `crops` table where `crop_id` = 1</p>
+            </div>
+            <span class="step-status-text text-xs font-bold text-gray-400">Pending</span>
+          </div>
+
+          <div id="step-3" class="step-item pending">
+            <div class="w-8 h-8 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center font-bold text-xs step-badge">3</div>
+            <div class="flex-1">
+              <h5 class="font-bold text-sm text-gray-900">Step 3: Insert Historical Audit Log Entry</h5>
+              <p class="text-xs text-gray-500">Appending entry to `price_history` table with timestamp and inspector ID</p>
+            </div>
+            <span class="step-status-text text-xs font-bold text-gray-400">Pending</span>
+          </div>
+
+          <div id="step-4" class="step-item pending">
+            <div class="w-8 h-8 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center font-bold text-xs step-badge">4</div>
+            <div class="flex-1">
+              <h5 class="font-bold text-sm text-gray-900">Step 4: Evaluate Farmer Target Price Alerts</h5>
+              <p class="text-xs text-gray-500">Checking active trigger rules in `price_alerts` table (Target: ₹45/kg)</p>
+            </div>
+            <span class="step-status-text text-xs font-bold text-gray-400">Pending</span>
+          </div>
+
+          <div id="step-5" class="step-item pending">
+            <div class="w-8 h-8 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center font-bold text-xs step-badge">5</div>
+            <div class="flex-1">
+              <h5 class="font-bold text-sm text-gray-900">Step 5: Finalize Transaction (COMMIT / ROLLBACK)</h5>
+              <p class="text-xs text-gray-500">Releasing table locks and writing WAL log buffer to persistent storage</p>
+            </div>
+            <span class="step-status-text text-xs font-bold text-gray-400">Pending</span>
+          </div>
+
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <div id="app-footer"></div>
+
+  <!-- Scripts -->
+  <script src="../../js/mock-data.js"></script>
+  <script src="../../js/notifications.js"></script>
+  <script src="../../js/modal.js"></script>
+  <script src="../../js/components.js"></script>
+  <script src="../../js/main.js"></script>
+
+  <script>
+    function resetTxSteps() {
+      for (let i = 1; i <= 5; i++) {
+        const step = document.getElementById(`step-${i}`);
+        step.className = "step-item pending";
+        step.querySelector('.step-badge').className = "w-8 h-8 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center font-bold text-xs step-badge";
+        step.querySelector('.step-badge').innerText = i;
+        step.querySelector('.step-status-text').className = "step-status-text text-xs font-bold text-gray-400";
+        step.querySelector('.step-status-text').innerText = "Pending";
+      }
+    }
+
+    function runTransactionDemo(type) {
+      resetTxSteps();
+      showToast('Transaction Started', `Executing ${type.toUpperCase()} pipeline test...`, 'info');
+
+      let current = 1;
+      const interval = setInterval(() => {
+        if (current <= 4) {
+          const step = document.getElementById(`step-${current}`);
+          step.className = "step-item completed";
+          step.querySelector('.step-badge').className = "w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-xs step-badge";
+          step.querySelector('.step-badge').innerText = "✓";
+          step.querySelector('.step-status-text').className = "step-status-text text-xs font-bold text-emerald-700";
+          step.querySelector('.step-status-text').innerText = "Step Completed";
+          current++;
+        } else if (current === 5) {
+          const step5 = document.getElementById(`step-5`);
+          if (type === 'commit') {
+            step5.className = "step-item completed";
+            step5.querySelector('.step-badge').className = "w-8 h-8 rounded-full bg-emerald-700 text-white flex items-center justify-center font-bold text-xs step-badge";
+            step5.querySelector('.step-badge').innerText = "✓";
+            step5.querySelector('.step-status-text').className = "step-status-text text-xs font-bold text-emerald-800";
+            step5.querySelector('.step-status-text').innerText = "✓ Transaction Committed";
+            showToast('COMMIT Complete', 'Transaction changes written to database successfully.', 'success');
+          } else {
+            step5.className = "step-item failed";
+            step5.querySelector('.step-badge').className = "w-8 h-8 rounded-full bg-red-600 text-white flex items-center justify-center font-bold text-xs step-badge";
+            step5.querySelector('.step-badge').innerText = "✕";
+            step5.querySelector('.step-status-text').className = "step-status-text text-xs font-bold text-red-600";
+            step5.querySelector('.step-status-text').innerText = "✕ Step Failed → ↩ Rollback Completed";
+            showToast('ROLLBACK Triggered', 'Transaction failed at commit. All changes safely rolled back.', 'danger');
+          }
+          clearInterval(interval);
+        }
+      }, 700);
+    }
+  </script>
+</body>
+</html>

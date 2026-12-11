@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Farmer Marketplace | Smart Markets. Better Prices.</title>
+  <meta name="description"
+    content="Know the market, know your price, and make better agricultural selling and buying decisions with real-time APMC price updates.">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="css/style.css?v=20261111">
+  <link rel="stylesheet" href="css/components.css?v=20261111">
+  <link rel="stylesheet" href="css/responsive.css?v=20261111">
+</head>
+
+<body class="bg-agri-bg text-gray-900 flex flex-col min-h-screen">
+
+  <!-- Persistent Course Phases Top Navigation Bar (High Visibility) -->
+  <header id="top-phases-bar" class="bg-slate-950 text-white border-b-2 border-emerald-500 shadow-2xl sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      
+      <!-- Brand & Title -->
+      <div class="flex items-center gap-2.5">
+        <a href="index.html" class="flex items-center gap-2 text-white hover:text-amber-300 transition">
+          <div class="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center shadow">
+            <i class="fa-solid fa-wheat-awn text-white text-base"></i>
+          </div>
+          <span class="font-extrabold text-sm sm:text-base tracking-tight text-white">THE FARMER MARKETPLACE</span>
+        </a>
+        <span class="text-slate-600 font-bold hidden sm:inline">|</span>
+        <span class="text-[11px] font-black uppercase tracking-wider text-amber-300 bg-amber-400/15 px-2.5 py-1 rounded-lg border border-amber-400/40 flex items-center gap-1.5 shadow-sm">
+          <i class="fa-solid fa-layer-group text-amber-400"></i> Course Phases:
+        </span>
+      </div>
+
+      <!-- 4 Prominent Phase Tab Navigation Buttons -->
+      <div class="flex items-center gap-2 flex-wrap text-xs font-bold">
+        
+        <!-- Phase 1 Tab -->
+        <a href="pages/phase1-demo.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white shadow-md transition transform hover:-translate-y-0.5 border border-emerald-400" title="Phase 1: Farmer Personal Registration & Validation (CLO1)">
+          <i class="fa-solid fa-user-check"></i>
+          <span class="bg-white/20 px-1.5 py-0.5 rounded text-[10px] font-black">PHASE 1</span>
+          <span>Farmer Registration</span>
+        </a>
+
+        <!-- Phase 2 Tab -->
+        <a href="pages/servlet-demo.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md transition transform hover:-translate-y-0.5 border border-amber-300" title="Phase 2: Client-Server Data Flow & Servlets (CLO2)">
+          <i class="fa-solid fa-bolt"></i>
+          <span class="bg-black/15 px-1.5 py-0.5 rounded text-[10px] font-black">PHASE 2</span>
+          <span>Servlets (GET/POST)</span>
+        </a>
+
+        <!-- Phase 3 Tab -->
+        <a href="pages/phase3-demo.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white shadow-md transition transform hover:-translate-y-0.5 border border-sky-400" title="Phase 3: Data Handling & State Management (CLO3)">
+          <i class="fa-solid fa-memory"></i>
+          <span class="bg-white/20 px-1.5 py-0.5 rounded text-[10px] font-black">PHASE 3</span>
+          <span>State &amp; Sessions</span>
+        </a>
+
+        <!-- Phase 4 Tab -->
+        <a href="pages/phase4-demo.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white shadow-md transition transform hover:-translate-y-0.5 border border-purple-400" title="Phase 4: Data Processing & Final Integration (CLO3)">
+          <i class="fa-solid fa-chart-line"></i>
+          <span class="bg-white/20 px-1.5 py-0.5 rounded text-[10px] font-black">PHASE 4</span>
+          <span>Data Analytics</span>
+        </a>
+
+      </div>
+
+      <!-- Server Status Badge -->
+      <div class="hidden lg:flex items-center gap-2 text-xs font-mono text-emerald-400">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        <span class="font-bold">Tomcat 8080 Live</span>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Dynamic Navbar -->
+  <div id="app-navbar"></div>
+
+  <!-- Hero Section -->
+  <section
+    class="relative bg-gradient-to-b from-emerald-950 via-emerald-900 to-emerald-850 text-white pt-12 pb-20 overflow-hidden">
+    <div
+      class="absolute inset-0 opacity-10 bg-[radial-gradient(#F4C95D_1px,transparent_1px)] [background-size:16px_16px]">
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+        <div class="lg:col-span-7 space-y-6">
+          <div
+            class="inline-flex items-center gap-2 bg-emerald-800/80 border border-emerald-700/80 rounded-full px-4 py-1.5 text-xs font-bold text-amber-300 shadow-inner">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+            LIVE APMC MARKET PRICE MONITORING
+          </div>
+
+          <h1
+            class="hero-title text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+            Smart Markets.<br>
+            <span class="text-amber-400">Better Prices.</span><br>
+            Better Farming.
+          </h1>
+
+          <p class="text-lg text-emerald-100 max-w-2xl font-normal leading-relaxed">
+            Discover real-time agricultural crop prices across APMC yards, compare markets effortlessly, and maximize
+            your farm revenue or buyer savings.
+          </p>
+
+          <!-- Search Bar Input -->
+          <div class="bg-white p-2 rounded-2xl shadow-2xl flex flex-col sm:flex-row items-center gap-2 max-w-xl">
+            <div class="flex items-center gap-3 px-3 py-2 w-full">
+              <i class="fa-solid fa-magnifying-glass text-emerald-700 text-lg"></i>
+              <input type="text" id="hero-search-input" placeholder="Search crop (Tomato, Onion, Rice)..."
+                class="w-full text-gray-800 focus:outline-none text-sm font-medium" />
+            </div>
+            <button onclick="handleHeroSearch()"
+              class="btn-agri-primary w-full sm:w-auto text-sm py-3 px-6 whitespace-nowrap">
+              Search Prices
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="pages/phase1-demo.html" class="btn-agri-yellow text-sm py-3 px-5 shadow-lg flex items-center gap-2 font-bold">
+              <i class="fa-solid fa-user-plus"></i> Farmer Registration (Phase 1)
+            </a>
+            <a href="pages/buyer/browse-crops.html" class="btn-agri-secondary text-sm py-3 px-5 shadow-md flex items-center gap-2">
+              <i class="fa-solid fa-cart-shopping"></i> Buy Wholesale Crops
+            </a>
+            <a href="pages/prices.html"
+              class="px-4 py-3 bg-emerald-800/80 hover:bg-emerald-800 text-white rounded-xl text-sm font-semibold transition border border-emerald-700 flex items-center gap-2">
+              <i class="fa-solid fa-chart-line"></i> Market Rates &amp; Trends
+            </a>
+          </div>
+
+          <!-- Course Phase Tabs Quick Navigation Bar -->
+          <div class="pt-4 border-t border-emerald-800/80 space-y-2">
+            <span class="text-xs font-bold text-amber-300 uppercase tracking-wider flex items-center gap-1.5">
+              <i class="fa-solid fa-layer-group text-amber-400"></i> Course Syllabus Phases (Click any phase to navigate):
+            </span>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              <a href="pages/phase1-demo.html" class="p-3 bg-emerald-900/90 hover:bg-emerald-800 text-white rounded-xl border border-emerald-500/80 flex flex-col items-center justify-center text-center font-bold transition shadow-sm hover:scale-[1.02]">
+                <span class="text-[10px] text-emerald-300 uppercase font-extrabold flex items-center gap-1">
+                  <i class="fa-solid fa-user-check"></i> CLO1
+                </span>
+                <span class="text-sm font-extrabold text-white mt-0.5">Phase 1</span>
+                <span class="text-[11px] font-medium text-emerald-200">Farmer Registration</span>
+              </a>
+              <a href="pages/servlet-demo.html" class="p-3 bg-amber-950/90 hover:bg-amber-900 text-white rounded-xl border border-amber-500/80 flex flex-col items-center justify-center text-center font-bold transition shadow-sm hover:scale-[1.02]">
+                <span class="text-[10px] text-amber-300 uppercase font-extrabold flex items-center gap-1">
+                  <i class="fa-solid fa-bolt"></i> CLO2
+                </span>
+                <span class="text-sm font-extrabold text-amber-200 mt-0.5">Phase 2</span>
+                <span class="text-[11px] font-medium text-amber-200">Servlets (GET/POST)</span>
+              </a>
+              <a href="pages/phase3-demo.html" class="p-3 bg-sky-950/90 hover:bg-sky-900 text-white rounded-xl border border-sky-500/80 flex flex-col items-center justify-center text-center font-bold transition shadow-sm hover:scale-[1.02]">
+                <span class="text-[10px] text-sky-300 uppercase font-extrabold flex items-center gap-1">
+                  <i class="fa-solid fa-memory"></i> CLO3
+                </span>
+                <span class="text-sm font-extrabold text-sky-200 mt-0.5">Phase 3</span>
+                <span class="text-[11px] font-medium text-sky-200">State &amp; Sessions</span>
+              </a>
+              <a href="pages/phase4-demo.html" class="p-3 bg-purple-950/90 hover:bg-purple-900 text-white rounded-xl border border-purple-500/80 flex flex-col items-center justify-center text-center font-bold transition shadow-sm hover:scale-[1.02]">
+                <span class="text-[10px] text-purple-300 uppercase font-extrabold flex items-center gap-1">
+                  <i class="fa-solid fa-chart-line"></i> CLO3
+                </span>
+                <span class="text-sm font-extrabold text-purple-200 mt-0.5">Phase 4</span>
+                <span class="text-[11px] font-medium text-purple-200">Data Analytics</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="relative">
+            <div
+              class="absolute -inset-1 bg-gradient-to-r from-amber-400 to-emerald-500 rounded-3xl blur-xl opacity-30">
+            </div>
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-emerald-800/80 bg-emerald-900">
+              <img src="https://images.unsplash.com/photo-1595855759920-86582396756a?auto=format&fit=crop&w=800&q=80"
+                alt="Farmer Market Intelligence" class="w-full h-80 sm:h-96 object-cover" />
+
+              <div
+                class="absolute bottom-4 left-4 right-4 bg-emerald-950/90 backdrop-blur-md p-4 rounded-2xl border border-emerald-700/60 flex items-center justify-between text-white">
+                <div class="flex items-center gap-3">
+                  <div
+                    class="w-10 h-10 bg-amber-400 rounded-xl flex items-center justify-center text-emerald-950 font-extrabold">
+                    ↑ 8.2%
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-sm">Tomato Price Surge</h4>
+                    <p class="text-xs text-emerald-300">KR Market • ₹42/kg</p>
+                  </div>
+                </div>
+                <span class="agri-badge agri-badge-success text-[10px]">Verified Live</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Market Pulse Section -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20 mb-16">
+    <div class="bg-white rounded-2xl p-6 shadow-xl border border-emerald-900/10">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 border-b border-gray-100 pb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-3 h-3 rounded-full bg-emerald-600 animate-ping"></div>
+          <div>
+            <h2 class="text-xl font-extrabold text-gray-900">Live Market Pulse</h2>
+            <p class="text-xs text-gray-500">Updated in real-time across top Karnataka APMC yards</p>
+          </div>
+        </div>
+        <a href="pages/prices.html"
+          class="text-xs font-bold text-emerald-700 hover:text-emerald-900 flex items-center gap-1">
+          View All 48 Crops <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+
+      <div id="live-pulse-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <!-- Rendered dynamically -->
+      </div>
+  <!-- 3 Core Marketplace Portals Section: Public, Farmer, Buyer -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-extrabold text-amber-700 uppercase tracking-widest bg-amber-50 px-3.5 py-1 rounded-full border border-amber-200">
+        Platform Portals
+      </span>
+      <h2 class="text-3xl font-extrabold text-gray-900 mt-3">Three Portals. One Transparent Platform.</h2>
+      <p class="text-sm text-gray-600 mt-2">Whether you are checking market rates, selling your harvest at top prices, or procuring wholesale crops.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      
+      <!-- 1. PUBLIC PORTAL CARD -->
+      <div class="agri-card p-6 border-t-4 border-t-emerald-600 flex flex-col justify-between group hover:shadow-xl transition">
+        <div>
+          <div class="w-12 h-12 bg-emerald-100 text-emerald-800 rounded-2xl flex items-center justify-center text-2xl mb-4 font-bold">
+            🌐
+          </div>
+          <span class="agri-badge bg-emerald-100 text-emerald-900 text-[10px] uppercase font-bold mb-2 inline-block">Public Market Intelligence</span>
+          <h3 class="font-extrabold text-xl text-gray-900 mb-2">Live APMC Market Rates</h3>
+          <p class="text-xs text-gray-600 leading-relaxed mb-4">
+            Discover real-time prices across 6+ APMC market yards, check daily trend movements, and view historical min/max crop rates.
+          </p>
+        </div>
+        <a href="pages/prices.html" class="w-full btn-agri-secondary text-xs py-2.5 flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-chart-line"></i> Explore Prices & Trends →
+        </a>
+      </div>
+
+      <!-- 2. FARMER PORTAL CARD -->
+      <div class="agri-card p-6 border-t-4 border-t-amber-500 flex flex-col justify-between group hover:shadow-xl transition bg-amber-50/20">
+        <div>
+          <div class="w-12 h-12 bg-amber-100 text-amber-900 rounded-2xl flex items-center justify-center text-2xl mb-4 font-bold">
+            🌾
+          </div>
+          <span class="agri-badge bg-amber-100 text-amber-900 text-[10px] uppercase font-bold mb-2 inline-block">Farmer Selling Portal</span>
+          <h3 class="font-extrabold text-xl text-gray-900 mb-2">Sell Crops at Best Prices</h3>
+          <p class="text-xs text-gray-600 leading-relaxed mb-4">
+            Compare nearby APMC market rates to sell where you get maximum profit. Add your crop details directly to publish harvest listings.
+          </p>
+        </div>
+        <div class="space-y-2">
+          <button onclick="openAddCropModal(false)" class="w-full btn-agri-yellow text-xs py-2.5 flex items-center justify-center gap-1.5 shadow-sm">
+            <i class="fa-solid fa-plus-circle"></i> Add Crop Harvest Details
+          </button>
+          <a href="pages/farmer/compare-markets.html" class="w-full text-center block text-xs font-bold text-emerald-800 hover:underline pt-1">
+            Compare Selling Markets →
+          </a>
+        </div>
+      </div>
+
+      <!-- 3. BUYER PORTAL CARD -->
+      <div class="agri-card p-6 border-t-4 border-t-emerald-950 flex flex-col justify-between group hover:shadow-xl transition">
+        <div>
+          <div class="w-12 h-12 bg-emerald-950 text-amber-400 rounded-2xl flex items-center justify-center text-2xl mb-4 font-bold">
+            🛒
+          </div>
+          <span class="agri-badge bg-emerald-950 text-white text-[10px] uppercase font-bold mb-2 inline-block">Buyer Wholesale Procurement</span>
+          <h3 class="font-extrabold text-xl text-gray-900 mb-2">Direct Farm Purchasing</h3>
+          <p class="text-xs text-gray-600 leading-relaxed mb-4">
+            Buy verified agricultural produce directly from farmer listings. Benefit from AgriEscrow protection, itemized tax invoices, and APMC cess transparency.
+          </p>
+        </div>
+        <a href="pages/buyer/browse-crops.html" class="w-full btn-agri-primary text-xs py-2.5 flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-store"></i> Browse Wholesale Catalog →
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Core Marketplace Operations & Trading Modules -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+    <div class="bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 text-white rounded-3xl p-6 sm:p-10 border border-emerald-800 shadow-2xl space-y-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-6">
+        <div>
+          <div class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 px-3 py-1 rounded-full text-xs font-bold mb-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> CORE TRADING MODULES
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Agricultural Operations & Trading Tools</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">Direct produce listing, APMC mandi submissions, server inventory sessions, and live price analytics</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-medium">
+          <span class="bg-emerald-950 px-3 py-1.5 rounded-xl border border-emerald-700 text-emerald-300 font-bold">Tomcat 8080 Active</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Module 1: Harvest Entry -->
+        <div class="bg-slate-950/80 rounded-2xl p-6 border border-slate-800 flex flex-col justify-between hover:border-emerald-500/50 transition shadow-lg">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 font-extrabold text-lg flex items-center justify-center">🌾</span>
+              <span class="text-[10px] font-bold uppercase bg-emerald-950 text-emerald-300 px-2 py-0.5 rounded-full border border-emerald-800">Phase 1</span>
+            </div>
+            <h3 class="font-bold text-lg text-white">Harvest Produce Entry</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Enter crop harvest details with instant client-side validation, live economic valuation calculation, and dynamic table listing.
+            </p>
+            <div class="text-[11px] text-emerald-300 space-y-1 pt-1 font-medium">
+              <div>&bull; Multi-Field Form Validation</div>
+              <div>&bull; Live Dynamic Table Display</div>
+            </div>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-800/80">
+            <a href="pages/phase1-demo.html" class="w-full bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs py-2.5 rounded-xl text-center flex items-center justify-center gap-1.5 shadow-md transition">
+              <i class="fa-solid fa-pen-to-square"></i> Register Produce &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- Module 2: Mandi Gateway -->
+        <div class="bg-slate-950/80 rounded-2xl p-6 border border-slate-800 flex flex-col justify-between hover:border-amber-500/50 transition shadow-lg">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 font-extrabold text-lg flex items-center justify-center">🏛️</span>
+              <span class="text-[10px] font-bold uppercase bg-amber-950 text-amber-300 px-2 py-0.5 rounded-full border border-amber-800">Phase 2</span>
+            </div>
+            <h3 class="font-bold text-lg text-white">APMC Mandi Gateway</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Submit produce lots directly to Tomcat Servlets via HTTP GET and POST with real-time dynamic server response generation.
+            </p>
+            <div class="text-[11px] text-amber-300 space-y-1 pt-1 font-medium">
+              <div>&bull; HTTP GET / POST Transmission</div>
+              <div>&bull; Dynamic Server Processing</div>
+            </div>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-800/80">
+            <a href="pages/servlet-demo.html" class="w-full btn-agri-yellow text-xs py-2.5 text-center flex items-center justify-center gap-1.5 shadow-md">
+              <i class="fa-solid fa-paper-plane"></i> Submit via Gateway &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- Module 3: Active Inventory & Sessions -->
+        <div class="bg-slate-950/80 rounded-2xl p-6 border border-slate-800 flex flex-col justify-between hover:border-sky-500/50 transition shadow-lg">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-400 font-extrabold text-lg flex items-center justify-center">📦</span>
+              <span class="text-[10px] font-bold uppercase bg-sky-950 text-sky-300 px-2 py-0.5 rounded-full border border-sky-800">Phase 3</span>
+            </div>
+            <h3 class="font-bold text-lg text-white">Inventory & Sessions</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Thread-safe in-memory produce repository with active HTTP session tracking, multi-step flow wizard, and structured tables.
+            </p>
+            <div class="text-[11px] text-sky-300 space-y-1 pt-1 font-medium">
+              <div>&bull; In-Memory Data Repository</div>
+              <div>&bull; Session State Management</div>
+            </div>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-800/80">
+            <a href="pages/phase3-demo.html" class="w-full bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs py-2.5 rounded-xl text-center flex items-center justify-center gap-1.5 shadow-md transition">
+              <i class="fa-solid fa-box-archive"></i> View Inventory &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- Module 4: Market Analytics -->
+        <div class="bg-slate-950/80 rounded-2xl p-6 border border-slate-800 flex flex-col justify-between hover:border-purple-500/50 transition shadow-lg">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 font-extrabold text-lg flex items-center justify-center">📊</span>
+              <span class="text-[10px] font-bold uppercase bg-purple-950 text-purple-300 px-2 py-0.5 rounded-full border border-purple-800">Phase 4</span>
+            </div>
+            <h3 class="font-bold text-lg text-white">Market Analytics</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Multi-criteria produce filtering, batch counting, price extremes, category distribution share, and volume-weighted pricing.
+            </p>
+            <div class="text-[11px] text-purple-300 space-y-1 pt-1 font-medium">
+              <div>&bull; Multi-Criteria Live Filtering</div>
+              <div>&bull; Aggregations & Weighted Rates</div>
+            </div>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-800/80">
+            <a href="pages/phase4-demo.html" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs py-2.5 rounded-xl text-center flex items-center justify-center gap-1.5 shadow-md transition">
+              <i class="fa-solid fa-chart-line"></i> Open Analytics &rarr;
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Why MARKET PLACE? Section -->
+  <section class="py-12 bg-white border-y border-emerald-900/5 mb-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span
+          class="text-xs font-extrabold text-emerald-700 uppercase tracking-widest bg-emerald-50 px-3 py-1 rounded-full">Platform
+          Advantages</span>
+        <h2 class="text-3xl font-extrabold text-gray-900 mt-3">Why Choose MARKET PLACE?</h2>
+        <p class="text-sm text-gray-600 mt-2">Connecting farmers directly to transparent price discovery and buyer
+          demand.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div class="agri-card p-6 text-center hover:border-emerald-500">
+          <div
+            class="w-14 h-14 bg-emerald-100 text-emerald-800 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4 font-bold shadow-sm">
+            <i class="fa-solid fa-bolt-lightning"></i>
+          </div>
+          <h3 class="font-extrabold text-lg text-gray-900 mb-2">Real-Time Prices</h3>
+          <p class="text-xs text-gray-600 leading-relaxed">Direct feed from APMC mandi yards updated every few minutes.
+          </p>
+        </div>
+
+        <div class="agri-card p-6 text-center hover:border-emerald-500">
+          <div
+            class="w-14 h-14 bg-amber-100 text-amber-800 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4 font-bold shadow-sm">
+            <i class="fa-solid fa-scale-balanced"></i>
+          </div>
+          <h3 class="font-extrabold text-lg text-gray-900 mb-2">Market Comparison</h3>
+          <p class="text-xs text-gray-600 leading-relaxed">Compare prices across neighboring markets to find maximum
+            profit.</p>
+        </div>
+
+        <div class="agri-card p-6 text-center hover:border-emerald-500">
+          <div
+            class="w-14 h-14 bg-emerald-100 text-emerald-800 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4 font-bold shadow-sm">
+            <i class="fa-solid fa-lightbulb"></i>
+          </div>
+          <h3 class="font-extrabold text-lg text-gray-900 mb-2">Smart Insights</h3>
+          <p class="text-xs text-gray-600 leading-relaxed">Automated AI price trend analysis & target price alert
+            notifications.</p>
+        </div>
+
+        <div class="agri-card p-6 text-center hover:border-emerald-500">
+          <div
+            class="w-14 h-14 bg-amber-100 text-amber-800 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4 font-bold shadow-sm">
+            <i class="fa-solid fa-hand-holding-heart"></i>
+          </div>
+          <h3 class="font-extrabold text-lg text-gray-900 mb-2">Easy To Use</h3>
+          <p class="text-xs text-gray-600 leading-relaxed">Simple mobile-first interface designed specifically for local
+            farmers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Revenue Calculator Container -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+    <div id="calculator-section-widget"></div>
+  </section>
+
+  <!-- Popular Crops Grid Section -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <h2 class="text-2xl font-extrabold text-gray-900">Popular Produce & Commodities</h2>
+        <p class="text-xs text-gray-500">Trending agricultural crops in nearby APMC yards</p>
+      </div>
+      <a href="pages/prices.html" class="btn-agri-secondary text-xs">
+        View All Crops <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+
+    <div id="popular-crops-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      <!-- Rendered dynamically -->
+    </div>
+  </section>
+
+  <!-- Popular Markets Section -->
+  <section class="py-12 bg-emerald-50/60 border-y border-emerald-100 mb-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <h2 class="text-2xl font-extrabold text-gray-900">Featured APMC Markets</h2>
+          <p class="text-xs text-gray-500">Key trading centers and agricultural mandis</p>
+        </div>
+        <a href="pages/markets.html" class="btn-agri-primary text-xs">
+          <i class="fa-solid fa-map-location-dot"></i> Interactive Map
+        </a>
+      </div>
+
+      <div id="popular-markets-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span
+        class="text-xs font-extrabold text-emerald-700 uppercase tracking-widest bg-emerald-50 px-3 py-1 rounded-full">Simple
+        Workflow</span>
+      <h2 class="text-3xl font-extrabold text-gray-900 mt-3">How MARKET PLACE Works</h2>
+      <p class="text-sm text-gray-600 mt-2">4 easy steps to maximize your agricultural revenue.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 relative">
+      <div class="agri-card p-6 relative z-10 text-center">
+        <div
+          class="w-10 h-10 bg-emerald-900 text-amber-400 font-extrabold text-lg rounded-full flex items-center justify-center mx-auto mb-4">
+          1</div>
+        <h3 class="font-bold text-base text-gray-900 mb-2">Search Crop</h3>
+        <p class="text-xs text-gray-500">Look up any vegetable, fruit, grain, or pulse crop.</p>
+      </div>
+
+      <div class="agri-card p-6 relative z-10 text-center">
+        <div
+          class="w-10 h-10 bg-emerald-900 text-amber-400 font-extrabold text-lg rounded-full flex items-center justify-center mx-auto mb-4">
+          2</div>
+        <h3 class="font-bold text-base text-gray-900 mb-2">Compare Markets</h3>
+        <p class="text-xs text-gray-500">Compare live prices across 6+ APMC market yards.</p>
+      </div>
+
+      <div class="agri-card p-6 relative z-10 text-center">
+        <div
+          class="w-10 h-10 bg-emerald-900 text-amber-400 font-extrabold text-lg rounded-full flex items-center justify-center mx-auto mb-4">
+          3</div>
+        <h3 class="font-bold text-base text-gray-900 mb-2">Check Price</h3>
+        <p class="text-xs text-gray-500">Review historical trend analytics & best market badges.</p>
+      </div>
+
+      <div class="agri-card p-6 relative z-10 text-center">
+        <div
+          class="w-10 h-10 bg-emerald-900 text-amber-400 font-extrabold text-lg rounded-full flex items-center justify-center mx-auto mb-4">
+          4</div>
+        <h3 class="font-bold text-base text-gray-900 mb-2">Better Decision</h3>
+        <p class="text-xs text-gray-500">Sell at highest rate or buy at lowest cost.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+    <div
+      class="bg-gradient-to-r from-emerald-900 via-emerald-850 to-emerald-950 rounded-3xl p-8 sm:p-12 text-white shadow-2xl text-center relative overflow-hidden">
+      <div class="relative z-10 max-w-2xl mx-auto space-y-4">
+        <h2 class="text-3xl sm:text-4xl font-extrabold">Ready to find the right market?</h2>
+        <p class="text-emerald-200 text-sm">Join thousands of farmers and buyers making data-driven decisions today.</p>
+        <div class="pt-2">
+          <a href="pages/prices.html" class="btn-agri-yellow text-base py-3 px-8">
+            <i class="fa-solid fa-chart-line"></i> Explore Prices Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dynamic Footer -->
+  <div id="app-footer"></div>
+
+  <!-- JavaScript Modules -->
+  <script src="js/mock-data.js?v=20261111"></script>
+  <script src="js/notifications.js?v=20261111"></script>
+  <script src="js/modal.js?v=20261111"></script>
+  <script src="js/transaction.js?v=20261111"></script>
+  <script src="js/validation.js?v=20261111"></script>
+  <script src="js/auth.js?v=20261111"></script>
+  <script src="js/calculator.js?v=20261111"></script>
+  <script src="js/search-filters.js?v=20261111"></script>
+  <script src="js/components.js?v=20261111"></script>
+  <script src="js/main.js?v=20261111"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Render Live Market Pulse Ticker (Top 5 crops)
+      const pulseContainer = document.getElementById('live-pulse-container');
+      if (pulseContainer) {
+        const top5 = MOCK_DATA.crops.slice(0, 5);
+        pulseContainer.innerHTML = top5.map(c => `
+          <div class="bg-emerald-50/80 border border-emerald-100 p-3.5 rounded-xl hover:shadow-md transition">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-bold text-sm text-gray-900">${c.name}</span>
+              <span class="${c.change >= 0 ? 'text-emerald-700' : 'text-red-600'} text-xs font-bold">
+                ${c.change >= 0 ? '↑' : '↓'} ${Math.abs(c.change)}%
+              </span>
+            </div>
+            <div class="text-lg font-extrabold text-emerald-950">₹${c.price}<span class="text-xs font-normal text-gray-500">/${c.unit}</span></div>
+            <div class="text-[11px] text-gray-500 mt-1 truncate">${c.market.split('(')[0]}</div>
+          </div>
+        `).join('');
+      }
+
+      // 2. Render Revenue Calculator
+      PriceCalculator.renderCalculatorWidget('calculator-section-widget');
+
+      // 3. Render Popular Crops Grid
+      const cropsGrid = document.getElementById('popular-crops-grid');
+      if (cropsGrid) {
+        const engine = new SearchFilterEngine();
+        cropsGrid.innerHTML = MOCK_DATA.crops.slice(0, 8).map(c => engine.renderCropCard(c)).join('');
+      }
+
+      // 4. Render Popular Markets Grid
+      const marketsGrid = document.getElementById('popular-markets-grid');
+      if (marketsGrid) {
+        marketsGrid.innerHTML = MOCK_DATA.markets.slice(0, 3).map(m => `
+          <div class="agri-card overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="h-44 overflow-hidden relative">
+                <img src="${m.image}" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+                <span class="absolute top-3 right-3 agri-badge agri-badge-success">${m.status}</span>
+              </div>
+              <div class="p-5">
+                <span class="text-xs font-bold text-emerald-700 uppercase tracking-wider">${m.city}, ${m.state}</span>
+                <h3 class="font-bold text-lg text-gray-900 mt-1 mb-2">${m.name}</h3>
+                <p class="text-xs text-gray-500 leading-relaxed mb-4">${m.description}</p>
+                <div class="flex items-center justify-between text-xs border-t border-gray-100 pt-3">
+                  <span class="text-gray-500"><i class="fa-solid fa-wheat-awn text-emerald-600 mr-1"></i> ${m.cropCount} Commodities</span>
+                  <span class="font-bold text-emerald-800">${m.avgPrice}</span>
+                </div>
+              </div>
+            </div>
+            <div class="px-5 pb-5 pt-0">
+              <a href="pages/market-details.html?id=${m.id}" class="w-full btn-agri-primary text-xs py-2">
+                View Market Prices <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        `).join('');
+      }
+    });
+
+    function handleHeroSearch() {
+      const q = document.getElementById('hero-search-input').value;
+      window.location.href = `pages/prices.html?q=${encodeURIComponent(q)}`;
+    }
+  </script>
+</body>
+
+</html>

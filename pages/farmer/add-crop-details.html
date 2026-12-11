@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Crop Details | The Farmer Marketplace</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body class="bg-agri-bg text-gray-900 flex flex-col min-h-screen">
+
+  <div id="app-navbar"></div>
+
+  <div class="flex-1 flex max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 gap-6">
+    
+    <!-- Sidebar -->
+    <div id="app-sidebar"></div>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 space-y-6">
+      
+      <!-- Top Hero Header -->
+      <div class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 text-white p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <a href="my-crops.html" class="text-xs text-amber-300 font-bold hover:underline flex items-center gap-1">
+              <i class="fa-solid fa-arrow-left"></i> My Crops
+            </a>
+            <span class="text-emerald-600">•</span>
+            <span class="text-xs font-bold text-emerald-300 uppercase tracking-wider bg-emerald-800/80 px-2.5 py-0.5 rounded-full border border-emerald-700">Harvest Listing Form</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold mt-1">Add Crop Details 🌱</h1>
+          <p class="text-xs text-emerald-200 mt-1">List your harvest inventory with quality specs, APMC mandi choices, and competitive pricing.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="my-crops.html" class="btn-agri-secondary text-xs py-2.5 px-4 whitespace-nowrap">
+            <i class="fa-solid fa-list"></i> View My Inventory
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick APMC Benchmark Price Alert Banner -->
+      <div class="bg-gradient-to-r from-amber-500/10 via-emerald-500/10 to-amber-500/10 border border-emerald-200 p-4 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 bg-amber-400 text-emerald-950 rounded-xl flex items-center justify-center font-bold text-base shrink-0">
+            💡
+          </div>
+          <div>
+            <span class="font-extrabold text-emerald-950 block">Live APMC Market Price Guidance</span>
+            <span class="text-gray-600">Today's avg prices: Tomatoes ₹42/kg, Red Onion ₹28/kg, Potatoes ₹24/kg, Byadgi Chilli ₹210/kg</span>
+          </div>
+        </div>
+        <span class="text-[11px] font-bold bg-white text-emerald-900 px-3 py-1.5 rounded-xl border border-gray-200 shadow-sm whitespace-nowrap">
+          Updated 15 mins ago
+        </span>
+      </div>
+
+      <!-- Main Layout: Form (Left) & Live Preview (Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        
+        <!-- Form Container (2 Cols) -->
+        <div class="lg:col-span-2 space-y-6">
+          <form id="add-crop-details-form" action="../../AddCropServlet" method="POST" class="space-y-6">
+            
+            <!-- Card 1: Crop Identity -->
+            <div class="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm space-y-4">
+              <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-7 h-7 bg-emerald-100 text-emerald-800 rounded-lg flex items-center justify-center font-extrabold text-xs">1</span>
+                  <h3 class="font-extrabold text-gray-900 text-base">Crop Identity & Classification</h3>
+                </div>
+                <span class="text-xs text-gray-400 font-semibold">* Required fields</span>
+              </div>
+
+              <!-- Quick Presets -->
+              <div>
+                <label class="block text-xs font-bold text-gray-600 mb-2">Quick Commodity Presets:</label>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" onclick="applyPreset('Hybrid Tomato', 'Vegetables', 42, 'kg')" class="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 rounded-xl text-xs font-semibold transition">
+                    🍅 Hybrid Tomato
+                  </button>
+                  <button type="button" onclick="applyPreset('Red Onion (Nasik)', 'Vegetables', 28, 'kg')" class="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 rounded-xl text-xs font-semibold transition">
+                    🧅 Red Onion
+                  </button>
+                  <button type="button" onclick="applyPreset('Kufri Potato', 'Vegetables', 24, 'kg')" class="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 rounded-xl text-xs font-semibold transition">
+                    🥔 Kufri Potato
+                  </button>
+                  <button type="button" onclick="applyPreset('Sona Masoori Rice', 'Grains', 52, 'kg')" class="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 rounded-xl text-xs font-semibold transition">
+                    🌾 Sona Masoori Rice
+                  </button>
+                  <button type="button" onclick="applyPreset('Byadgi Red Chilli', 'Spices', 210, 'kg')" class="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 rounded-xl text-xs font-semibold transition">
+                    🌶️ Byadgi Chilli
+                  </button>
+                  <button type="button" onclick="applyPreset('Fresh Organic Ginger', 'Spices', 85, 'kg')" class="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 rounded-xl text-xs font-semibold transition">
+                    🫚 Fresh Ginger
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="form-group">
+                  <label class="block text-xs font-bold text-gray-700 mb-1">Crop Name *</label>
+                  <input type="text" id="cropName" required list="crop-suggestions" placeholder="e.g. Hybrid Tomato, Nasik Red Onion" oninput="updateLivePreview()" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                  <datalist id="crop-suggestions">
+                    <option value="Hybrid Tomato"></option>
+                    <option value="Red Onion (Nasik)"></option>
+                    <option value="Kufri Potato"></option>
+                    <option value="Sona Masoori Rice"></option>
+                    <option value="Byadgi Red Chilli"></option>
+                    <option value="Fresh Organic Ginger"></option>
+                    <option value="Green Peas"></option>
+                    <option value="Yellow Maize"></option>
+                    <option value="Turmeric Powder / Finger"></option>
+                    <option value="Organic Cotton"></option>
+                  </datalist>
+                </div>
+
+                <div class="form-group">
+                  <label class="block text-xs font-bold text-gray-700 mb-1">Category *</label>
+                  <select id="category" required onchange="updateLivePreview()" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                    <option value="Vegetables">Vegetables</option>
+                    <option value="Grains">Grains</option>
+                    <option value="Fruits">Fruits</option>
+                    <option value="Spices">Spices</option>
+                    <option value="Pulses">Pulses</option>
+                    <option value="Oilseeds">Oilseeds</option>
+                    <option value="Commercial Crops">Commercial Crops</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="form-group">
+                  <label class="block text-xs font-bold text-gray-700 mb-1">Crop Variety / Sub-breed</label>
+                  <input type="text" id="variety" placeholder="e.g. Arka Vikas / Desi Organic / Premium Grade" oninput="updateLivePreview()" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-medium focus:outline-none">
+                </div>
+
+                <div class="form-group">
+                  <label class="block text-xs font-bold text-gray-700 mb-1">Farm Origin District *</label>
+                  <input type="text" id="district" required placeholder="e.g. Kolar, Ramanagara, Mandya, Belagavi" value="Kolar District" oninput="updateLivePreview()" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-medium focus:outline-none">
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Quantity & Pricing -->
+            <div class="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm space-y-4">
+              <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-7 h-7 bg-emerald-100 text-emerald-800 rounded-lg flex items-center justify-center font-extrabold text-xs">2</span>
+                  <h3 class="font-extrabold text-gray-900 text-base">Quantity & Target Pricing</h3>
+                </div>
+                <span class="text-xs text-emerald-800 font-bold bg-emerald-50 px-2.5 py-1 rounded-lg">Real-time Revenue Estimator</span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="form-group">
+                  <label class="block text-xs font-bold text-gray-700 mb-1">Harvest Quantity *</label>
+                  <input type="number" id="quantity" required min="1" placeholder="e.g. 500" value="500" oninput="updateLivePreview()" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                </div>
+
+                <div class="form-group">
+                  <label class="block text-xs font-bold text-gray-700 mb-1">Unit of Measurement *</label>
+                  <select id="unit" required onchange="updateLivePreview()" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold focus:outline-none">
+                    <option value="kg">Kilograms (kg)</option>
+                    <option value="quintal">Quintals (100 kg)</option>
+                    <option value="ton">Metric Tons (1000 kg)</option>
+                    <option value="crate">Crates (25 kg)</option>
+                    <option value="bag">Bags (50 kg)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="block text-xs font-bold text-gray-700 mb-1">Expected Price (₹/unit) *</label>
+                  <input type="number" id="price" required min="1" placeholder="e.g. 42" value="42" oninput="updateLivePreview()" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-emerald-950 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                </div>
+              </div>
+
+              <!-- Revenue Calculation Box -->
+              <div class="bg-gradient-to-r from-emerald-900 to-emerald-950 text-white p-4 rounded-2xl flex items-center justify-between shadow-md">
+                <div>
+                  <span class="text-[10px] text-amber-300 font-bold uppercase tracking-wider block">Estimated Total Harvest Yield Value</span>
+                  <div id="calc-total-value" class="text-2xl font-black mt-0.5">₹21,000</div>
+                  <span class="text-[11px] text-emerald-200">Based on <span id="calc-qty-display">500 kg</span> @ <span id="calc-price-display">₹42/kg</span></span>
+                </div>
+                <div class="text-right">
+                  <span class="text-[10px] bg-emerald-800 text-emerald-200 px-2.5 py-1 rounded-full font-bold">Direct Buyer Escrow</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: Mandi Target & Harvest Schedule -->
+            <div class="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm space-y-4">
+              <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-7 h-7 bg-emerald-100 text-emerald-800 rounded-lg flex items-center justify-center font-extrabold text-xs">3</span>
+                  <h3 class="font-extrabold text-gray-900 text-base">APMC Market & Availability</h3>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="form-group">
+                  <label class="block text-xs font-bold text-gray-700 mb-1">Preferred APMC Mandi Yard *</label>
+                  <select id="market" required onchange="updateLivePreview()" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                    <option value="KR Market (Kalasipalyam)">KR Market (Bengaluru)</option>
+                    <option value="Yeshwanthpur APMC Yard">Yeshwanthpur APMC</option>
+                    <option value="Bandipalya APMC Market">Bandipalya (Mysuru)</option>
+                    <option value="Hassan APMC Yard">Hassan APMC Yard</option>
+                    <option value="Hubballi APMC Market">Hubballi APMC</option>
+                    <option value="Tumakuru Grain Market">Tumakuru Market</option>
+                    <option value="Belagavi APMC Yard">Belagavi APMC</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="block text-xs font-bold text-gray-700 mb-1">Harvest / Availability Date *</label>
+                  <input type="date" id="harvestDate" required onchange="updateLivePreview()" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold focus:outline-none">
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 4: Quality Grade & Storage -->
+            <div class="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm space-y-4">
+              <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-7 h-7 bg-emerald-100 text-emerald-800 rounded-lg flex items-center justify-center font-extrabold text-xs">4</span>
+                  <h3 class="font-extrabold text-gray-900 text-base">Quality Grade & Harvest Specs</h3>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="form-group">
+                  <label class="block text-xs font-bold text-gray-700 mb-1">Quality Grade *</label>
+                  <select id="grade" required onchange="updateLivePreview()" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold focus:outline-none">
+                    <option value="Grade A Premium Export">Grade A Premium Export</option>
+                    <option value="Grade A Standard Mandi" selected>Grade A Standard Mandi</option>
+                    <option value="Grade B Medium Quality">Grade B Medium Quality</option>
+                    <option value="Processing Grade">Processing Grade</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="block text-xs font-bold text-gray-700 mb-1">Farming Certification</label>
+                  <select id="certification" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold focus:outline-none">
+                    <option value="100% Certified Organic">100% Certified Organic</option>
+                    <option value="Natural Farm Produce" selected>Natural Farm Produce</option>
+                    <option value="Conventional Cultivation">Conventional Cultivation</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="block text-xs font-bold text-gray-700 mb-1">Storage Condition</label>
+                  <select id="storage" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold focus:outline-none">
+                    <option value="Freshly Harvested Field">Freshly Harvested Field</option>
+                    <option value="Ventilated Mandi Shed">Ventilated Mandi Shed</option>
+                    <option value="Temperature Controlled Cold Storage">Cold Storage</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="block text-xs font-bold text-gray-700 mb-1">Commodity Photo Sample</label>
+                <div class="grid grid-cols-4 sm:grid-cols-6 gap-2 mb-2">
+                  <img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=200&q=80" onclick="selectPresetPhoto(this.src)" class="h-16 w-full object-cover rounded-xl border-2 border-emerald-600 cursor-pointer hover:opacity-90 photo-thumb">
+                  <img src="https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?auto=format&fit=crop&w=200&q=80" onclick="selectPresetPhoto(this.src)" class="h-16 w-full object-cover rounded-xl border-2 border-transparent cursor-pointer hover:opacity-90 photo-thumb">
+                  <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=200&q=80" onclick="selectPresetPhoto(this.src)" class="h-16 w-full object-cover rounded-xl border-2 border-transparent cursor-pointer hover:opacity-90 photo-thumb">
+                  <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=200&q=80" onclick="selectPresetPhoto(this.src)" class="h-16 w-full object-cover rounded-xl border-2 border-transparent cursor-pointer hover:opacity-90 photo-thumb">
+                  <img src="https://images.unsplash.com/photo-1588252303782-cb80119abd6d?auto=format&fit=crop&w=200&q=80" onclick="selectPresetPhoto(this.src)" class="h-16 w-full object-cover rounded-xl border-2 border-transparent cursor-pointer hover:opacity-90 photo-thumb">
+                  <img src="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=200&q=80" onclick="selectPresetPhoto(this.src)" class="h-16 w-full object-cover rounded-xl border-2 border-transparent cursor-pointer hover:opacity-90 photo-thumb">
+                </div>
+                <input type="hidden" id="photoUrl" value="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=500&q=80">
+              </div>
+
+              <div class="form-group">
+                <label class="block text-xs font-bold text-gray-700 mb-1">Harvest Description & Buyer Notes</label>
+                <textarea id="description" rows="3" placeholder="Provide extra details such as firm size, moisture level, crate packaging format, transport availability..." oninput="updateLivePreview()" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-medium focus:outline-none">Grade A farm fresh harvest, sorted and ready for immediate loading at APMC yard.</textarea>
+              </div>
+            </div>
+
+            <!-- Action Buttons Footer -->
+            <div class="flex items-center justify-between bg-white p-6 rounded-3xl border border-gray-200 shadow-sm">
+              <a href="my-crops.html" class="px-5 py-2.5 rounded-xl border border-gray-300 text-xs font-bold text-gray-700 hover:bg-gray-50 transition">
+                Cancel
+              </a>
+              <div class="flex items-center gap-3">
+                <button type="button" onclick="showToast('Draft Saved 💾', 'Crop details saved locally as draft.', 'info')" class="btn-agri-secondary text-xs py-2.5 px-5">
+                  Save Draft
+                </button>
+                <button type="submit" class="btn-agri-yellow text-xs py-2.5 px-6 shadow-md flex items-center gap-2 font-black">
+                  <i class="fa-solid fa-paper-plane"></i> Publish Crop Listing
+                </button>
+              </div>
+            </div>
+
+          </form>
+        </div>
+
+        <!-- Sticky Right Live Preview Card (1 Col) -->
+        <div class="lg:sticky lg:top-24 space-y-4">
+          <div class="agri-card p-5 border border-emerald-200 bg-white shadow-xl space-y-4">
+            <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+              <span class="text-xs font-bold text-emerald-800 uppercase tracking-wider flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Live Listing Preview
+              </span>
+              <span class="agri-badge agri-badge-success text-[10px]">Market Active</span>
+            </div>
+
+            <!-- Card Image -->
+            <div class="relative h-44 rounded-2xl overflow-hidden bg-gray-100">
+              <img id="preview-img" src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=500&q=80" class="w-full h-full object-cover">
+              <div class="absolute top-3 left-3 bg-emerald-950/80 backdrop-blur-md text-amber-300 text-[10px] font-bold px-2.5 py-1 rounded-full border border-emerald-700">
+                <span id="preview-category">Vegetables</span>
+              </div>
+              <div class="absolute bottom-3 right-3 bg-white/95 text-emerald-950 font-black text-xs px-2.5 py-1 rounded-xl shadow">
+                <span id="preview-grade">Grade A Standard</span>
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div>
+              <h3 id="preview-title" class="text-lg font-extrabold text-emerald-950">Hybrid Tomato</h3>
+              <p id="preview-district" class="text-xs text-gray-500 font-medium">Kolar District • Ready Now</p>
+
+              <div class="grid grid-cols-2 gap-2 my-3 p-3 bg-emerald-50/70 rounded-xl border border-emerald-100">
+                <div>
+                  <span class="text-[10px] text-gray-500 font-bold block uppercase">Quantity</span>
+                  <span id="preview-qty" class="text-sm font-extrabold text-gray-900">500 kg</span>
+                </div>
+                <div>
+                  <span class="text-[10px] text-emerald-800 font-bold block uppercase">Asking Price</span>
+                  <span id="preview-price" class="text-sm font-extrabold text-emerald-900">₹42/kg</span>
+                </div>
+              </div>
+
+              <div class="space-y-1.5 text-xs text-gray-600">
+                <div class="flex items-center justify-between">
+                  <span>Target APMC Mandi:</span>
+                  <strong id="preview-market" class="text-gray-900">KR Market</strong>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span>Gross Inventory Yield:</span>
+                  <strong id="preview-total-value" class="text-emerald-950 font-extrabold">₹21,000</strong>
+                </div>
+              </div>
+
+              <p id="preview-desc" class="text-[11px] text-gray-500 italic mt-3 line-clamp-2">
+                "Grade A farm fresh harvest, sorted and ready for immediate loading at APMC yard."
+              </p>
+            </div>
+
+            <!-- Verification Guarantee Tag -->
+            <div class="pt-3 border-t border-gray-100 flex items-center gap-2 text-[11px] text-emerald-800 font-bold">
+              <i class="fa-solid fa-shield-halved text-amber-500 text-sm"></i> Verified Direct Farmer Harvest
+            </div>
+          </div>
+
+          <!-- Help Tip Card -->
+          <div class="p-4 bg-amber-50 rounded-2xl border border-amber-200 text-xs text-amber-900 space-y-1.5">
+            <span class="font-extrabold block">💡 APMC Mandi Tip</span>
+            <p class="text-[11px] leading-relaxed text-amber-800">
+              Listings with precise quality grades and harvest dates receive <strong>+35% higher buyer bids</strong> on average across regional yards.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <div id="app-footer"></div>
+
+  <!-- Scripts -->
+  <script src="../../js/mock-data.js"></script>
+  <script src="../../js/notifications.js"></script>
+  <script src="../../js/modal.js"></script>
+  <script src="../../js/transaction.js"></script>
+  <script src="../../js/validation.js"></script>
+  <script src="../../js/auth.js"></script>
+  <script src="../../js/components.js"></script>
+  <script src="../../js/main.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Set default date to today
+      document.getElementById('harvestDate').value = new Date().toISOString().split('T')[0];
+      
+      if (typeof AuthManager !== 'undefined') {
+        AuthManager.requireAuth('farmer');
+      }
+
+      updateLivePreview();
+    });
+
+    function applyPreset(name, cat, price, unit) {
+      document.getElementById('cropName').value = name;
+      document.getElementById('category').value = cat;
+      document.getElementById('price').value = price;
+      document.getElementById('unit').value = unit;
+
+      showToast('Preset Applied', `Loaded template for ${name}`, 'info');
+      updateLivePreview();
+    }
+
+    function selectPresetPhoto(src) {
+      document.getElementById('photoUrl').value = src;
+      document.querySelectorAll('.photo-thumb').forEach(img => {
+        if (img.src === src) {
+          img.className = "h-16 w-full object-cover rounded-xl border-2 border-emerald-600 cursor-pointer hover:opacity-90 photo-thumb";
+        } else {
+          img.className = "h-16 w-full object-cover rounded-xl border-2 border-transparent cursor-pointer hover:opacity-90 photo-thumb";
+        }
+      });
+      updateLivePreview();
+    }
+
+    function updateLivePreview() {
+      const cropName = document.getElementById('cropName').value || 'Hybrid Tomato';
+      const category = document.getElementById('category').value || 'Vegetables';
+      const quantity = parseFloat(document.getElementById('quantity').value) || 0;
+      const unit = document.getElementById('unit').value || 'kg';
+      const price = parseFloat(document.getElementById('price').value) || 0;
+      const market = document.getElementById('market').value || 'KR Market (Bengaluru)';
+      const district = document.getElementById('district').value || 'Kolar District';
+      const grade = document.getElementById('grade').value || 'Grade A Standard';
+      const description = document.getElementById('description').value || 'Fresh harvest listing';
+      const photoUrl = document.getElementById('photoUrl').value;
+
+      const totalVal = Math.round(quantity * price);
+
+      // Update Calculator Box
+      document.getElementById('calc-total-value').innerText = `₹${totalVal.toLocaleString('en-IN')}`;
+      document.getElementById('calc-qty-display').innerText = `${quantity.toLocaleString('en-IN')} ${unit}`;
+      document.getElementById('calc-price-display').innerText = `₹${price}/${unit}`;
+
+      // Update Preview Card
+      document.getElementById('preview-title').innerText = cropName;
+      document.getElementById('preview-category').innerText = category;
+      document.getElementById('preview-grade').innerText = grade;
+      document.getElementById('preview-qty').innerText = `${quantity.toLocaleString('en-IN')} ${unit}`;
+      document.getElementById('preview-price').innerText = `₹${price}/${unit}`;
+      document.getElementById('preview-market').innerText = market.split(' ')[0];
+      document.getElementById('preview-total-value').innerText = `₹${totalVal.toLocaleString('en-IN')}`;
+      document.getElementById('preview-district').innerText = `${district} • Ready Now`;
+      document.getElementById('preview-desc').innerText = `"${description}"`;
+      document.getElementById('preview-img').src = photoUrl;
+    }
+
+    function submitCropDetails(e) {
+      e.preventDefault();
+
+      const cropName = document.getElementById('cropName').value.trim();
+      const category = document.getElementById('category').value;
+      const variety = document.getElementById('variety').value.trim();
+      const district = document.getElementById('district').value.trim();
+      const quantity = document.getElementById('quantity').value;
+      const unit = document.getElementById('unit').value;
+      const price = document.getElementById('price').value;
+      const market = document.getElementById('market').value;
+      const harvestDate = document.getElementById('harvestDate').value;
+      const grade = document.getElementById('grade').value;
+      const description = document.getElementById('description').value.trim();
+
+      if (!cropName || !quantity || !price) {
+        showToast('Form Error', 'Please complete all required fields.', 'warning');
+        return;
+      }
+
+      TransactionEngine.addFarmerListing({
+        cropName,
+        category,
+        variety,
+        district,
+        quantity,
+        unit,
+        price,
+        market,
+        harvestDate,
+        grade,
+        description
+      });
+
+      // Synchronize with Tomcat AddCropServlet
+      try {
+        const params = new URLSearchParams();
+        params.append('cropName', cropName);
+        params.append('category', category);
+        params.append('variety', variety);
+        params.append('quantity', quantity);
+        params.append('price', price);
+        params.append('market', market);
+        params.append('location', district);
+        params.append('farmerEmail', 'farmer@mandi.org');
+        fetch('../../AddCropServlet', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json' },
+          body: params.toString()
+        }).catch(err => console.log('Servlet sync notice:', err));
+      } catch (err) {}
+
+      showToast('Crop Published! 🎉', `Harvest details for ${cropName} (${quantity} ${unit}) added to inventory.`, 'success');
+
+      setTimeout(() => {
+        window.location.href = 'my-crops.html';
+      }, 1000);
+    }
+  </script>
+</body>
+</html>

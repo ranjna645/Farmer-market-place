@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Price Alerts | The Farmer Marketplace</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body class="bg-agri-bg text-gray-900 flex flex-col min-h-screen">
+
+  <div id="app-navbar"></div>
+
+  <div class="flex-1 flex max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 gap-6">
+    
+    <!-- Sidebar -->
+    <div id="app-sidebar"></div>
+
+    <!-- Main Content -->
+    <main class="flex-1 space-y-6">
+      
+      <div class="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm flex items-center justify-between">
+        <div>
+          <h1 class="text-2xl font-extrabold text-gray-900 flex items-center gap-2">
+            My Price Alerts <i class="fa-solid fa-bell text-amber-500"></i>
+          </h1>
+          <p class="text-xs text-gray-500 mt-1">Get notified via SMS & Toast when Mandi prices hit your target price</p>
+        </div>
+        <button onclick="openModal('create-alert-modal')" class="btn-agri-yellow text-xs py-2.5">
+          <i class="fa-solid fa-plus-circle"></i> Create New Alert
+        </button>
+      </div>
+
+      <!-- Alerts Grid -->
+      <div id="alerts-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Rendered dynamically -->
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Create Alert Modal -->
+  <div id="create-alert-modal" class="modal-overlay">
+    <div class="modal-content p-6">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-3 mb-4">
+        <h3 class="font-extrabold text-lg text-gray-900">Set Mandi Target Price Alert</h3>
+        <button onclick="closeModal('create-alert-modal')" class="text-gray-400 hover:text-gray-600"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <form id="new-alert-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Crop Commodity</label>
+          <select name="crop" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none">
+            ${MOCK_DATA.crops.map(c => `<option value="${c.name}">${c.name}</option>`).join('')}
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Target Price (₹/kg)</label>
+          <input type="number" name="targetPrice" required placeholder="e.g. 45" min="1" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Target APMC Market</label>
+          <select name="market" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none">
+            <option value="KR Market (Kalasipalyam)">KR Market (Bengaluru)</option>
+            <option value="Yeshwanthpur APMC Yard">Yeshwanthpur APMC</option>
+            <option value="Hubballi APMC Market">Hubballi APMC</option>
+          </select>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-3 border-t border-gray-100">
+          <button type="button" onclick="closeModal('create-alert-modal')" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-xl text-xs font-semibold">Cancel</button>
+          <button type="submit" class="btn-agri-primary text-xs py-2 px-5">Save Alert</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="app-footer"></div>
+
+  <!-- Scripts -->
+  <script src="../../js/mock-data.js"></script>
+  <script src="../../js/notifications.js"></script>
+  <script src="../../js/modal.js"></script>
+  <script src="../../js/validation.js"></script>
+  <script src="../../js/components.js"></script>
+  <script src="../../js/main.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAlerts();
+
+      FormValidator.attach('new-alert-form', (formData) => {
+        closeModal('create-alert-modal');
+        MOCK_DATA.priceAlerts.push({
+          id: 'alt-' + (MOCK_DATA.priceAlerts.length + 1),
+          crop: formData.get('crop'),
+          targetPrice: `₹${formData.get('targetPrice')}/kg`,
+          currentPrice: '₹42/kg',
+          condition: 'Price reaches target',
+          market: formData.get('market'),
+          enabled: true,
+          status: 'Waiting'
+        });
+        renderAlerts();
+        showToast('Alert Created', 'Target price alert saved successfully.', 'success');
+      });
+    });
+
+    function renderAlerts() {
+      const grid = document.getElementById('alerts-cards-grid');
+      grid.innerHTML = MOCK_DATA.priceAlerts.map(alt => `
+        <div class="agri-card p-5 border-l-4 ${alt.status.includes('Triggered') ? 'border-l-amber-500 bg-amber-50/40' : 'border-l-emerald-600'}">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-extrabold text-base text-gray-900">${alt.crop}</h3>
+            <span class="agri-badge ${alt.status.includes('Triggered') ? 'agri-badge-warning' : 'agri-badge-success'}">${alt.status}</span>
+          </div>
+
+          <div class="text-xs text-gray-500 mb-3">Market: <strong class="text-gray-800">${alt.market}</strong></div>
+
+          <div class="grid grid-cols-2 gap-2 bg-white p-3 rounded-xl border border-gray-200 mb-4 text-center">
+            <div>
+              <span class="text-[10px] text-gray-400 uppercase font-bold block">Target Price</span>
+              <div class="text-lg font-extrabold text-amber-600">${alt.targetPrice}</div>
+            </div>
+            <div>
+              <span class="text-[10px] text-gray-400 uppercase font-bold block">Current Price</span>
+              <div class="text-lg font-extrabold text-emerald-950">${alt.currentPrice}</div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-2 border-t border-gray-100 text-xs">
+            <label class="flex items-center gap-2 font-bold text-gray-600 cursor-pointer">
+              <input type="checkbox" ${alt.enabled ? 'checked' : ''} onchange="showToast('Alert Status', 'Target alert state updated.', 'info')" class="rounded border-gray-300 text-emerald-700 focus:ring-emerald-600"> Enabled
+            </label>
+            <button onclick="Modal.confirm('Delete Alert?', 'Remove this alert?', () => { showToast('Alert Removed', 'Deleted alert.', 'warning'); })" class="text-red-600 font-bold hover:underline">
+              Delete
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+  </script>
+</body>
+</html>

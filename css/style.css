@@ -1,0 +1,213 @@
+/* The Farmer Marketplace - Design System & Custom Styles */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Primary Palette */
+  --color-primary-dark: #174D35;
+  --color-primary: #2E7D32;
+  --color-primary-light: #E8F5E9;
+  --color-primary-hover: #1e5823;
+  --color-accent-yellow: #F4C95D;
+  --color-accent-yellow-light: #FFF8E7;
+
+  /* Neutrals (Light Theme Defaults) */
+  --color-bg: #F8FAF5;
+  --color-card-bg: #FFFFFF;
+  --color-text-dark: #17221B;
+  --color-text-muted: #6B756D;
+  --color-border: #E2E8F0;
+  --color-border-light: #F1F5F9;
+
+  /* Status Colors */
+  --color-success: #2E7D32;
+  --color-warning: #F4B400;
+  --color-danger: #D64545;
+  --color-danger-light: #FDF2F2;
+  --color-info: #0284C7;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(23, 77, 53, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(23, 77, 53, 0.08), 0 2px 4px -1px rgba(23, 77, 53, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(23, 77, 53, 0.1), 0 4px 6px -2px rgba(23, 77, 53, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(23, 77, 53, 0.12), 0 10px 10px -5px rgba(23, 77, 53, 0.04);
+
+  /* Fonts */
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text-dark);
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--color-text-dark);
+  font-weight: 700;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(46, 125, 50, 0.4); }
+  50% { box-shadow: 0 0 0 10px rgba(46, 125, 50, 0); }
+}
+
+@keyframes pulseRed {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(214, 69, 69, 0.4); }
+  50% { box-shadow: 0 0 0 10px rgba(214, 69, 69, 0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.pulse-live {
+  animation: pulseGlow 2s infinite;
+}
+
+/* Custom Tailwind Utility Classes Overrides */
+.bg-agri-dark { background-color: var(--color-primary-dark); }
+.bg-agri-green { background-color: var(--color-primary); }
+.bg-agri-light { background-color: var(--color-primary-light); }
+.bg-agri-yellow { background-color: var(--color-accent-yellow); }
+.bg-agri-bg { background-color: var(--color-bg); }
+
+.text-agri-dark { color: var(--color-primary-dark); }
+.text-agri-green { color: var(--color-primary); }
+.text-agri-yellow { color: #d99a14; }
+.text-agri-muted { color: var(--color-text-muted); }
+
+.border-agri-green { border-color: var(--color-primary); }
+.border-agri-light { border-color: var(--color-primary-light); }
+
+/* Card Styles */
+.agri-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(23, 77, 53, 0.08);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.agri-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+  border-color: rgba(46, 125, 50, 0.2);
+}
+
+/* Badge Styles */
+.agri-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.agri-badge-success {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  border: 1px solid rgba(46, 125, 50, 0.2);
+}
+
+.agri-badge-danger {
+  background-color: var(--color-danger-light);
+  color: var(--color-danger);
+  border: 1px solid rgba(214, 69, 69, 0.2);
+}
+
+.agri-badge-warning {
+  background-color: var(--color-accent-yellow-light);
+  color: #B45309;
+  border: 1px solid rgba(244, 201, 93, 0.4);
+}
+
+/* Custom Buttons */
+.btn-agri-primary {
+  background-color: var(--color-primary-dark);
+  color: #FFFFFF;
+  font-weight: 600;
+  padding: 0.65rem 1.35rem;
+  border-radius: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(23, 77, 53, 0.15);
+}
+
+.btn-agri-primary:hover {
+  background-color: var(--color-primary);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(23, 77, 53, 0.25);
+}
+
+.btn-agri-secondary {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  font-weight: 600;
+  padding: 0.65rem 1.35rem;
+  border-radius: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.btn-agri-secondary:hover {
+  background-color: #D6EAD8;
+  color: var(--color-primary-dark);
+}
+
+.btn-agri-yellow {
+  background-color: var(--color-accent-yellow);
+  color: var(--color-primary-dark);
+  font-weight: 700;
+  padding: 0.65rem 1.35rem;
+  border-radius: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(244, 201, 93, 0.3);
+}
+
+.btn-agri-yellow:hover {
+  background-color: #E2B543;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(244, 201, 93, 0.4);
+}

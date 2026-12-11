@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phase 1: Farmer Personal Details Registration | The Farmer Marketplace</title>
+  <meta name="description" content="Phase 1: Basic Web Interface and Data Input. Multiple input fields for farmer personal details, real-time client-side JavaScript validation, live profile completion, and structured producer directory.">
+  
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css?v=20261111">
+  <link rel="stylesheet" href="../css/components.css?v=20261111">
+  <link rel="stylesheet" href="../css/responsive.css?v=20261111">
+</head>
+<body class="bg-agri-bg text-gray-900 min-h-screen flex flex-col justify-between">
+
+  <!-- Persistent Course Phases Top Navigation Bar (High Visibility) -->
+  <header id="top-phases-bar" class="bg-slate-950 text-white border-b-2 border-emerald-500 shadow-2xl sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      
+      <!-- Brand & Title -->
+      <div class="flex items-center gap-2.5">
+        <a href="../index.html" class="flex items-center gap-2 text-white hover:text-amber-300 transition">
+          <div class="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center shadow">
+            <i class="fa-solid fa-wheat-awn text-white text-base"></i>
+          </div>
+          <span class="font-extrabold text-sm sm:text-base tracking-tight text-white">THE FARMER MARKETPLACE</span>
+        </a>
+        <span class="text-slate-600 font-bold hidden sm:inline">|</span>
+        <span class="text-[11px] font-black uppercase tracking-wider text-amber-300 bg-amber-400/15 px-2.5 py-1 rounded-lg border border-amber-400/40 flex items-center gap-1.5 shadow-sm">
+          <i class="fa-solid fa-layer-group text-amber-400"></i> Course Phases:
+        </span>
+      </div>
+
+      <!-- 4 Prominent Phase Tab Navigation Buttons -->
+      <div class="flex items-center gap-2 flex-wrap text-xs font-bold">
+        
+        <!-- Phase 1 Tab (Active) -->
+        <a href="phase1-demo.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500 ring-2 ring-emerald-300 text-white shadow-md transition border border-emerald-300" title="Phase 1: Basic Web Interface & Data Input (CLO1)">
+          <i class="fa-solid fa-user-check"></i>
+          <span class="bg-white/20 px-1.5 py-0.5 rounded text-[10px] font-black">PHASE 1</span>
+          <span>Farmer Registration (Active)</span>
+        </a>
+
+        <!-- Phase 2 Tab -->
+        <a href="servlet-demo.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md transition transform hover:-translate-y-0.5 border border-amber-300" title="Phase 2: Client-Server Data Flow & Servlets (CLO2)">
+          <i class="fa-solid fa-bolt"></i>
+          <span class="bg-black/15 px-1.5 py-0.5 rounded text-[10px] font-black">PHASE 2</span>
+          <span>Servlets (GET/POST)</span>
+        </a>
+
+        <!-- Phase 3 Tab -->
+        <a href="phase3-demo.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white shadow-md transition transform hover:-translate-y-0.5 border border-sky-400" title="Phase 3: Data Handling & State Management (CLO3)">
+          <i class="fa-solid fa-memory"></i>
+          <span class="bg-white/20 px-1.5 py-0.5 rounded text-[10px] font-black">PHASE 3</span>
+          <span>State &amp; Sessions</span>
+        </a>
+
+        <!-- Phase 4 Tab -->
+        <a href="phase4-demo.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white shadow-md transition transform hover:-translate-y-0.5 border border-purple-400" title="Phase 4: Data Processing & Final Integration (CLO3)">
+          <i class="fa-solid fa-chart-line"></i>
+          <span class="bg-white/20 px-1.5 py-0.5 rounded text-[10px] font-black">PHASE 4</span>
+          <span>Data Analytics</span>
+        </a>
+
+      </div>
+
+      <!-- Live Server Indicator -->
+      <div class="hidden lg:flex items-center gap-2 text-xs font-mono text-emerald-400">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        <span class="font-bold">Tomcat 8080 Live</span>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Dynamic Navbar -->
+  <div id="app-navbar"></div>
+
+  <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-8">
+    
+    <!-- Hero Header -->
+    <div class="bg-gradient-to-r from-emerald-950 via-slate-900 to-emerald-900 text-white p-6 sm:p-10 rounded-3xl shadow-2xl relative overflow-hidden border border-emerald-800">
+      <div class="relative z-10 max-w-3xl">
+        <div class="inline-flex items-center gap-2 bg-emerald-800/80 border border-emerald-700/80 rounded-full px-4 py-1.5 text-xs font-bold text-emerald-200 mb-4 shadow-inner">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          PHASE 1 &bull; BASIC WEB INTERFACE &amp; DATA INPUT (CLO1)
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-3">
+          Farmer Personal Details Registration &amp; Directory
+        </h1>
+        <p class="text-sm text-emerald-100 leading-relaxed">
+          Comprehensive agricultural producer onboarding portal. Features multiple input fields for personal identity, contact verification, land holding details, real-time client-side JavaScript validation, and dynamic directory output.
+        </p>
+      </div>
+      
+      <div class="mt-6 flex flex-wrap gap-3 relative z-10 text-xs font-bold">
+        <span class="bg-emerald-900/90 text-emerald-300 px-3.5 py-1.5 rounded-xl border border-emerald-700/80 flex items-center gap-1.5 shadow-sm">
+          <i class="fa-solid fa-check-double text-emerald-400"></i> Real-Time JS Validation (Regex &amp; Rules)
+        </span>
+        <span class="bg-slate-900/90 text-amber-300 px-3.5 py-1.5 rounded-xl border border-slate-700/80 flex items-center gap-1.5 shadow-sm">
+          <i class="fa-solid fa-id-card text-amber-400"></i> Dynamic Kisan Card Preview
+        </span>
+        <span class="bg-slate-900/90 text-sky-300 px-3.5 py-1.5 rounded-xl border border-slate-700/80 flex items-center gap-1.5 shadow-sm">
+          <i class="fa-solid fa-table text-sky-400"></i> Structured Producer Directory
+        </span>
+      </div>
+    </div>
+
+    <!-- Live Metrics Counter -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      
+      <div class="agri-card p-5 border-l-4 border-l-emerald-600 flex flex-col justify-between shadow-sm">
+        <div class="flex items-center justify-between text-gray-500 text-xs font-bold mb-1">
+          <span>REGISTERED FARMERS</span>
+          <i class="fa-solid fa-users text-emerald-600 text-base"></i>
+        </div>
+        <div id="stat-total-farmers" class="text-3xl font-extrabold text-gray-900">4 <span class="text-sm font-medium text-gray-500">Producers</span></div>
+        <p class="text-[11px] text-gray-500 mt-2 pt-2 border-t border-gray-100">Live client-side registered farmers</p>
+      </div>
+
+      <div class="agri-card p-5 border-l-4 border-l-sky-500 flex flex-col justify-between shadow-sm">
+        <div class="flex items-center justify-between text-gray-500 text-xs font-bold mb-1">
+          <span>TOTAL CULTIVATED LAND</span>
+          <i class="fa-solid fa-mountain-sun text-sky-600 text-base"></i>
+        </div>
+        <div id="stat-total-land" class="text-3xl font-extrabold text-gray-900">28.7 <span class="text-sm font-medium text-gray-500">Acres</span></div>
+        <p class="text-[11px] text-gray-500 mt-2 pt-2 border-t border-gray-100">Aggregated registered acreage</p>
+      </div>
+
+      <div class="agri-card p-5 border-l-4 border-l-amber-500 flex flex-col justify-between shadow-sm">
+        <div class="flex items-center justify-between text-gray-500 text-xs font-bold mb-1">
+          <span>MANDI HUBS COVERED</span>
+          <i class="fa-solid fa-building-columns text-amber-600 text-base"></i>
+        </div>
+        <div id="stat-total-mandis" class="text-3xl font-extrabold text-amber-600 font-mono">4 <span class="text-sm font-medium text-gray-500">Yards</span></div>
+        <p class="text-[11px] text-gray-500 mt-2 pt-2 border-t border-gray-100">APMC market links established</p>
+      </div>
+
+      <div class="agri-card p-5 border-l-4 border-l-purple-600 flex flex-col justify-between shadow-sm">
+        <div class="flex items-center justify-between text-gray-500 text-xs font-bold mb-1">
+          <span>CLIENT VALIDATION</span>
+          <i class="fa-solid fa-shield-check text-purple-600 text-base"></i>
+        </div>
+        <div id="stat-val-status" class="text-2xl font-extrabold text-emerald-600 flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span> 100% Active
+        </div>
+        <p class="text-[11px] text-gray-500 mt-2 pt-2 border-t border-gray-100">Client-side JavaScript engine ready</p>
+      </div>
+
+    </div>
+
+    <!-- Main Working Studio: Input Form + Live Output -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Left Column: Farmer Personal Details Registration Form (Multiple Input Fields) -->
+      <div class="lg:col-span-5 bg-white rounded-3xl border border-gray-200 shadow-lg p-6 sm:p-8 space-y-6">
+        <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-emerald-100 text-emerald-800 rounded-xl flex items-center justify-center font-extrabold text-lg">
+              <i class="fa-solid fa-address-card"></i>
+            </div>
+            <div>
+              <h2 class="font-extrabold text-gray-900 text-base">Farmer Personal Registration</h2>
+              <p class="text-xs text-gray-500">Enter personal &amp; agricultural profile details</p>
+            </div>
+          </div>
+          <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-full border border-emerald-200">
+            Phase 1 &bull; CLO1
+          </span>
+        </div>
+
+        <!-- 1-Click Quick Fill Presets -->
+        <div class="bg-amber-50/70 p-3.5 rounded-2xl border border-amber-200/80 space-y-2">
+          <label class="block text-xs font-bold text-amber-950 flex items-center gap-1.5">
+            <i class="fa-solid fa-wand-magic-sparkles text-amber-600"></i> Quick Fill 1-Click Presets:
+          </label>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button type="button" onclick="loadFarmerPreset('Ramesh Gowda', '9845123456', 'ramesh.gowda@kisan.in', 'KA-KISAN-4812', 46, 'Male', 'Karnataka', 'Mandya', 'Pandavapura Hobli, Melukote Road', 5.5, 'Organic Farming', 'Canal / River Water', 'Mysuru Bandipalya Mandi', 'ramesh@sbi')" class="px-2.5 py-1 bg-white hover:bg-amber-100 border border-amber-300 rounded-lg font-bold text-gray-800 transition">
+              🌾 Ramesh (Mandya)
+            </button>
+            <button type="button" onclick="loadFarmerPreset('Lakshmi Devi', '9448109876', 'lakshmi.kolar@mandi.org', 'KA-KISAN-9021', 42, 'Female', 'Karnataka', 'Kolar', 'Srinivaspur Taluk, Tomato Belt', 3.2, 'Commercial Horticulture', 'Borewell & Drip Irrigation', 'Kolar APMC Market Yard', 'lakshmi@axis')" class="px-2.5 py-1 bg-white hover:bg-amber-100 border border-amber-300 rounded-lg font-bold text-gray-800 transition">
+              🍅 Lakshmi (Kolar)
+            </button>
+            <button type="button" onclick="loadFarmerPreset('Basavaraj Patil', '9980345678', 'basavaraj.patil@agri.gov.in', 'KA-KISAN-6734', 52, 'Male', 'Karnataka', 'Belagavi', 'Chikkodi Village, Nipani Border', 12.0, 'Food Grains & Cereals', 'Borewell & Drip Irrigation', 'Belagavi APMC Market', 'basavaraj@pnb')" class="px-2.5 py-1 bg-white hover:bg-amber-100 border border-amber-300 rounded-lg font-bold text-gray-800 transition">
+              🌽 Basavaraj (Belagavi)
+            </button>
+            <button type="button" onclick="loadFarmerPreset('Manjunath Reddy', '9731298765', 'm.reddy@kisanmail.com', 'KA-KISAN-3109', 38, 'Male', 'Karnataka', 'Ballari', 'Siruguppa Road, Kampli', 8.0, 'Cash Crops & Spices', 'Sprinkler System', 'Yeshwanthpur APMC - Bengaluru', 'mreddy@icici')" class="px-2.5 py-1 bg-white hover:bg-amber-100 border border-amber-300 rounded-lg font-bold text-gray-800 transition">
+              🌶️ Manjunath (Ballari)
+            </button>
+          </div>
+        </div>
+
+        <!-- The Interactive Form with JavaScript Client Validation -->
+        <form id="farmer-registration-form" onsubmit="handleFarmerSubmit(event)" novalidate class="space-y-4">
+          
+          <!-- Section 1: Personal Identity -->
+          <div class="border-b border-gray-100 pb-2">
+            <span class="text-[11px] font-black uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
+              <i class="fa-solid fa-user text-emerald-600"></i> Personal Identity Details
+            </span>
+          </div>
+
+          <!-- Field 1: Farmer Full Name -->
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-xs font-bold text-gray-700">Farmer Full Name *</label>
+              <span id="err-farmerName" class="text-[11px] font-bold text-rose-600 hidden">Required (min 3 letters, alphabets only)</span>
+            </div>
+            <div class="relative">
+              <input type="text" id="inp-farmerName" value="Ramesh Gowda" placeholder="e.g. Ramesh Gowda" oninput="validateField('farmerName')" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 font-medium transition" />
+              <i id="ico-farmerName" class="fa-solid fa-circle-check text-emerald-600 absolute right-3.5 top-3 text-sm"></i>
+            </div>
+          </div>
+
+          <!-- Field 2: Mobile Number & Kisan ID -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="block text-xs font-bold text-gray-700">Mobile Number (10 digits) *</label>
+                <span id="err-mobile" class="text-[11px] font-bold text-rose-600 hidden">10 digits (6-9)</span>
+              </div>
+              <div class="relative">
+                <input type="tel" id="inp-mobile" value="9845123456" maxlength="10" placeholder="e.g. 9845123456" oninput="validateField('mobile')" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 font-medium transition" />
+                <i id="ico-mobile" class="fa-solid fa-circle-check text-emerald-600 absolute right-3.5 top-3 text-sm"></i>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="block text-xs font-bold text-gray-700">Kisan ID / Aadhaar *</label>
+                <span id="err-kisanId" class="text-[11px] font-bold text-rose-600 hidden">Valid ID required</span>
+              </div>
+              <div class="relative">
+                <input type="text" id="inp-kisanId" value="KA-KISAN-4812" placeholder="e.g. KA-KISAN-4812" oninput="validateField('kisanId')" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 font-medium transition font-mono uppercase" />
+                <i id="ico-kisanId" class="fa-solid fa-circle-check text-emerald-600 absolute right-3.5 top-3 text-sm"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Field 3: Email Address -->
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-xs font-bold text-gray-700">Email Address (For e-Mandi receipts) *</label>
+              <span id="err-email" class="text-[11px] font-bold text-rose-600 hidden">Valid email format required</span>
+            </div>
+            <div class="relative">
+              <input type="email" id="inp-email" value="ramesh.gowda@kisan.in" placeholder="e.g. farmer@kisan.in" oninput="validateField('email')" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 transition" />
+              <i id="ico-email" class="fa-solid fa-circle-check text-emerald-600 absolute right-3.5 top-3 text-sm"></i>
+            </div>
+          </div>
+
+          <!-- Field 4: Age & Gender -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="block text-xs font-bold text-gray-700">Age (Years) *</label>
+                <span id="err-age" class="text-[11px] font-bold text-rose-600 hidden">18-90</span>
+              </div>
+              <div class="relative">
+                <input type="number" id="inp-age" value="46" min="18" max="90" oninput="validateField('age')" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+                <i id="ico-age" class="fa-solid fa-circle-check text-emerald-600 absolute right-3 top-3 text-sm"></i>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Gender</label>
+              <select id="inp-gender" onchange="updateLivePreview()" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Section 2: Location & Farm Details -->
+          <div class="border-b border-gray-100 pb-2 pt-2">
+            <span class="text-[11px] font-black uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
+              <i class="fa-solid fa-map-location-dot text-emerald-600"></i> Agricultural Land &amp; Location
+            </span>
+          </div>
+
+          <!-- Field 5: State & District -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">State</label>
+              <select id="inp-state" onchange="updateLivePreview()" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                <option value="Karnataka">Karnataka</option>
+                <option value="Maharashtra">Maharashtra</option>
+                <option value="Andhra Pradesh">Andhra Pradesh</option>
+                <option value="Tamil Nadu">Tamil Nadu</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">District *</label>
+              <select id="inp-district" onchange="updateLivePreview()" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                <option value="Mandya">Mandya (Sugar Belt)</option>
+                <option value="Kolar">Kolar (Tomato / Silk)</option>
+                <option value="Belagavi">Belagavi (Commercial)</option>
+                <option value="Tumakuru">Tumakuru (Coconut / Ragi)</option>
+                <option value="Mysuru">Mysuru (Paddy / Fruit)</option>
+                <option value="Ballari">Ballari (Cotton / Chilli)</option>
+                <option value="Shimoga">Shimoga (Arecanut / Spice)</option>
+                <option value="Bengaluru Rural">Bengaluru Rural</option>
+                <option value="Hassan">Hassan (Potato / Coffee)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Field 6: Village / Taluk Address -->
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-xs font-bold text-gray-700">Village &amp; Taluk Address *</label>
+              <span id="err-address" class="text-[11px] font-bold text-rose-600 hidden">Min 5 characters required</span>
+            </div>
+            <div class="relative">
+              <input type="text" id="inp-address" value="Pandavapura Hobli, Melukote Road" placeholder="e.g. Village, Taluk, Post" oninput="validateField('address')" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 font-medium transition" />
+              <i id="ico-address" class="fa-solid fa-circle-check text-emerald-600 absolute right-3.5 top-3 text-sm"></i>
+            </div>
+          </div>
+
+          <!-- Field 7: Farm Size & Farming Specialization -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="block text-xs font-bold text-gray-700">Land Holding (Acres) *</label>
+                <span id="err-farmSize" class="text-[11px] font-bold text-rose-600 hidden">Must be &gt; 0</span>
+              </div>
+              <div class="relative">
+                <input type="number" id="inp-farmSize" value="5.5" step="0.5" min="0.1" max="500" oninput="validateField('farmSize')" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm font-extrabold text-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-600 transition" />
+                <i id="ico-farmSize" class="fa-solid fa-circle-check text-emerald-600 absolute right-3.5 top-3 text-sm"></i>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Farming Type</label>
+              <select id="inp-farmingType" onchange="updateLivePreview()" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                <option value="Organic Farming">🌱 Organic Farming</option>
+                <option value="Commercial Horticulture">🍅 Commercial Horticulture</option>
+                <option value="Food Grains & Cereals">🌾 Food Grains & Cereals</option>
+                <option value="Cash Crops & Spices">🌶️ Cash Crops & Spices</option>
+                <option value="Dairy & Mixed Farming">🐄 Dairy & Mixed Farming</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Field 8: Irrigation Source & APMC Mandi Preference -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Irrigation Facility</label>
+              <select id="inp-irrigation" onchange="updateLivePreview()" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                <option value="Canal / River Water">💧 Canal / River Water</option>
+                <option value="Borewell & Drip Irrigation">⚡ Borewell & Drip Irrigation</option>
+                <option value="Rainfed / Dryland">🌧️ Rainfed / Dryland</option>
+                <option value="Sprinkler System">🚿 Sprinkler System</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Preferred APMC Mandi</label>
+              <select id="inp-mandi" onchange="updateLivePreview()" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                <option value="Mysuru Bandipalya Mandi">Mysuru Bandipalya Mandi</option>
+                <option value="Kolar APMC Market Yard">Kolar APMC Market Yard</option>
+                <option value="Yeshwanthpur APMC - Bengaluru">Yeshwanthpur APMC - Bengaluru</option>
+                <option value="Belagavi APMC Market">Belagavi APMC Market</option>
+                <option value="Hubballi APMC Yard">Hubballi APMC Yard</option>
+                <option value="Tumakuru APMC Market">Tumakuru APMC Market</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Field 9: Bank Account / UPI ID -->
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-xs font-bold text-gray-700">Bank Account / UPI ID (For Direct Mandi Payments) *</label>
+              <span id="err-bankAccount" class="text-[11px] font-bold text-rose-600 hidden">Min 4 chars required</span>
+            </div>
+            <div class="relative">
+              <input type="text" id="inp-bankAccount" value="ramesh@sbi" placeholder="e.g. mobile@upi or Account number" oninput="validateField('bankAccount')" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 font-mono transition" />
+              <i id="ico-bankAccount" class="fa-solid fa-circle-check text-emerald-600 absolute right-3.5 top-3 text-sm"></i>
+            </div>
+          </div>
+
+          <!-- Live Form Completion Meter -->
+          <div class="bg-gray-50 p-3.5 rounded-2xl border border-gray-200 space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-gray-700 flex items-center gap-1.5">
+                <i class="fa-solid fa-bars-progress text-emerald-600"></i> Profile Completion:
+              </span>
+              <span id="val-completion-pct" class="text-emerald-700 font-mono">100%</span>
+            </div>
+            <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
+              <div id="val-completion-bar" class="bg-emerald-500 h-2 rounded-full transition-all duration-300" style="width: 100%;"></div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex items-center gap-3 pt-2">
+            <button type="submit" class="flex-1 btn-agri-primary text-sm py-3 shadow-md flex items-center justify-center gap-2">
+              <i class="fa-solid fa-user-plus"></i> Validate &amp; Register Farmer
+            </button>
+            <button type="button" onclick="resetFarmerForm()" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-3 rounded-xl text-sm font-semibold transition" title="Clear inputs">
+              Reset
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- Right Column: Live Dynamic Preview & Structured Directory Table -->
+      <div class="lg:col-span-7 space-y-6">
+        
+        <!-- Live Farmer Identity Card Dynamic Preview -->
+        <div class="bg-white rounded-3xl border border-gray-200 shadow-sm p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+            <h3 class="font-extrabold text-gray-900 text-base flex items-center gap-2">
+              <i class="fa-solid fa-id-badge text-emerald-600"></i> Live Farmer Identity Card (Active Preview)
+            </h3>
+            <span class="text-[11px] font-bold text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
+              Updates in Real-Time
+            </span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-5 p-5 rounded-2xl bg-gradient-to-r from-emerald-950 via-slate-900 to-emerald-900 text-white shadow-md border border-emerald-800">
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-400 to-emerald-500 flex items-center justify-center text-slate-950 text-2xl font-black shadow-lg">
+                <span id="preview-avatar-letter">R</span>
+              </div>
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <span id="preview-kisan-id" class="bg-amber-400 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded uppercase">KA-KISAN-4812</span>
+                  <span class="text-[10px] text-emerald-300 font-semibold flex items-center gap-1">
+                    <i class="fa-solid fa-circle-check text-emerald-400"></i> Verified Producer
+                  </span>
+                </div>
+                <h4 id="preview-name" class="text-xl font-extrabold text-white">Ramesh Gowda</h4>
+                <p id="preview-location" class="text-xs text-slate-300">Mandya, Karnataka &bull; Age 46</p>
+                <p id="preview-type" class="text-xs text-amber-300 font-bold">🌱 Organic Farming &bull; 5.5 Acres</p>
+              </div>
+            </div>
+            
+            <div class="text-left sm:text-right border-t sm:border-t-0 sm:border-l border-emerald-800/80 pt-3 sm:pt-0 sm:pl-5 space-y-1 w-full sm:w-auto">
+              <span class="text-[11px] text-slate-400 block font-medium">Assigned APMC Yard</span>
+              <strong id="preview-mandi" class="text-sm font-extrabold text-emerald-200 block">Mysuru Bandipalya Mandi</strong>
+              <span id="preview-contact" class="text-xs text-slate-300 block font-mono">📱 9845123456</span>
+              <span id="preview-bank" class="text-[11px] text-amber-300/90 block font-mono">DBT: ramesh@sbi</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Structured Output Table: Registered Farmers Directory -->
+        <div class="bg-white rounded-3xl border border-gray-200 shadow-lg p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-gray-100 pb-3 gap-3">
+            <div>
+              <h3 class="font-extrabold text-gray-900 text-base flex items-center gap-2">
+                <i class="fa-solid fa-table-list text-emerald-700"></i> Structured Registered Farmers Directory
+              </h3>
+              <p class="text-xs text-gray-500">Dynamically rendered table based on client input submissions</p>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <button onclick="clearAllFarmers()" class="text-xs text-rose-600 hover:text-rose-700 font-bold px-3 py-1.5 rounded-lg border border-rose-200 hover:bg-rose-50 transition">
+                <i class="fa-solid fa-trash-can mr-1"></i> Clear All
+              </button>
+              <button onclick="restoreDefaultFarmers()" class="text-xs text-emerald-700 hover:text-emerald-800 font-bold px-3 py-1.5 rounded-lg border border-emerald-200 hover:bg-emerald-50 transition">
+                <i class="fa-solid fa-rotate-left mr-1"></i> Reload Samples
+              </button>
+            </div>
+          </div>
+
+          <!-- Search Filter Box -->
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-gray-400 text-xs"></i>
+            <input type="text" id="table-search-input" oninput="filterFarmersTable()" placeholder="Search directory by farmer name, district, or farming type..." class="w-full bg-gray-50 border border-gray-200 rounded-xl pl-9 pr-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600 transition" />
+          </div>
+
+          <!-- Table Container -->
+          <div class="overflow-x-auto rounded-2xl border border-gray-100">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="bg-gray-50 border-b border-gray-200 text-gray-600 font-bold">
+                  <th class="py-3 px-3">Kisan ID</th>
+                  <th class="py-3 px-3">Farmer Name</th>
+                  <th class="py-3 px-3">Contact (Phone &amp; Email)</th>
+                  <th class="py-3 px-3">District / Mandi</th>
+                  <th class="py-3 px-3 text-right">Land Size</th>
+                  <th class="py-3 px-3">Farming Practice</th>
+                  <th class="py-3 px-3 text-center">Status</th>
+                  <th class="py-3 px-3 text-center">Action</th>
+                </tr>
+              </thead>
+              <tbody id="farmers-table-body" class="divide-y divide-gray-100">
+                <!-- Injected via JavaScript -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="p-3 bg-gray-50 rounded-2xl border border-gray-200 text-xs text-gray-600 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span class="flex items-center gap-1.5">
+              <i class="fa-solid fa-shield-halved text-emerald-600"></i> Client-Side JavaScript Form Validation + Dynamic Rendering Active
+            </span>
+            <span class="font-mono text-gray-500 text-[11px]" id="table-record-count">Showing 4 registered farmers</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Farmer Smart ID Card Modal Dialog -->
+  <div id="farmer-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-5 shadow-2xl border border-gray-200 relative animate-in fade-in">
+      <button onclick="closeFarmerModal()" class="absolute right-4 top-4 text-gray-400 hover:text-gray-700 text-xl font-bold">
+        &times;
+      </button>
+
+      <div class="text-center border-b border-gray-100 pb-3">
+        <span class="text-[10px] font-black uppercase tracking-widest text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+          Official Kisan Smart Identity Card
+        </span>
+        <h3 class="text-xl font-extrabold text-gray-900 mt-2" id="modal-farmer-name">Farmer Name</h3>
+        <p class="text-xs text-gray-500" id="modal-kisan-id">KA-KISAN-0000</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 text-xs bg-gray-50 p-4 rounded-2xl border border-gray-200">
+        <div>
+          <span class="text-gray-400 block text-[10px] uppercase font-bold">Mobile Number</span>
+          <strong class="text-gray-900 font-mono" id="modal-mobile">-</strong>
+        </div>
+        <div>
+          <span class="text-gray-400 block text-[10px] uppercase font-bold">Email Address</span>
+          <strong class="text-gray-900 truncate block" id="modal-email">-</strong>
+        </div>
+        <div>
+          <span class="text-gray-400 block text-[10px] uppercase font-bold">District &amp; State</span>
+          <strong class="text-gray-900" id="modal-location">-</strong>
+        </div>
+        <div>
+          <span class="text-gray-400 block text-[10px] uppercase font-bold">Land Holding</span>
+          <strong class="text-emerald-700 font-extrabold" id="modal-land">-</strong>
+        </div>
+        <div>
+          <span class="text-gray-400 block text-[10px] uppercase font-bold">Farming Specialization</span>
+          <strong class="text-gray-900" id="modal-type">-</strong>
+        </div>
+        <div>
+          <span class="text-gray-400 block text-[10px] uppercase font-bold">Irrigation Facility</span>
+          <strong class="text-gray-900" id="modal-irrigation">-</strong>
+        </div>
+        <div class="col-span-2 pt-2 border-t border-gray-200">
+          <span class="text-gray-400 block text-[10px] uppercase font-bold">Assigned APMC Mandi</span>
+          <strong class="text-amber-700" id="modal-mandi">-</strong>
+        </div>
+        <div class="col-span-2">
+          <span class="text-gray-400 block text-[10px] uppercase font-bold">Direct Benefit Transfer (DBT) UPI/Bank</span>
+          <strong class="text-slate-900 font-mono" id="modal-bank">-</strong>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-2">
+        <span class="text-xs text-emerald-600 font-bold flex items-center gap-1.5">
+          <i class="fa-solid fa-circle-check"></i> 100% Client-Side Validated
+        </span>
+        <button onclick="closeFarmerModal()" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition">
+          Close Card
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic Footer -->
+  <div id="app-footer"></div>
+
+  <!-- Scripts -->
+  <script src="../js/auth.js"></script>
+  <script src="../js/components.js"></script>
+  <script>
+    // State: Registered Farmers (Client-Side State)
+    let registeredFarmers = [
+      {
+        id: 'KA-KISAN-4812',
+        name: 'Ramesh Gowda',
+        mobile: '9845123456',
+        email: 'ramesh.gowda@kisan.in',
+        age: 46,
+        gender: 'Male',
+        state: 'Karnataka',
+        district: 'Mandya',
+        address: 'Pandavapura Hobli, Melukote Road',
+        farmSize: 5.5,
+        farmingType: 'Organic Farming',
+        irrigation: 'Canal / River Water',
+        mandi: 'Mysuru Bandipalya Mandi',
+        bankAccount: 'ramesh@sbi'
+      },
+      {
+        id: 'KA-KISAN-9021',
+        name: 'Lakshmi Devi',
+        mobile: '9448109876',
+        email: 'lakshmi.kolar@mandi.org',
+        age: 42,
+        gender: 'Female',
+        state: 'Karnataka',
+        district: 'Kolar',
+        address: 'Srinivaspur Taluk, Tomato Belt',
+        farmSize: 3.2,
+        farmingType: 'Commercial Horticulture',
+        irrigation: 'Borewell & Drip Irrigation',
+        mandi: 'Kolar APMC Market Yard',
+        bankAccount: 'lakshmi@axis'
+      },
+      {
+        id: 'KA-KISAN-6734',
+        name: 'Basavaraj Patil',
+        mobile: '9980345678',
+        email: 'basavaraj.patil@agri.gov.in',
+        age: 52,
+        gender: 'Male',
+        state: 'Karnataka',
+        district: 'Belagavi',
+        address: 'Chikkodi Village, Nipani Border',
+        farmSize: 12.0,
+        farmingType: 'Food Grains & Cereals',
+        irrigation: 'Borewell & Drip Irrigation',
+        mandi: 'Belagavi APMC Market',
+        bankAccount: 'basavaraj@pnb'
+      },
+      {
+        id: 'KA-KISAN-3109',
+        name: 'Manjunath Reddy',
+        mobile: '9731298765',
+        email: 'm.reddy@kisanmail.com',
+        age: 38,
+        gender: 'Male',
+        state: 'Karnataka',
+        district: 'Ballari',
+        address: 'Siruguppa Road, Kampli',
+        farmSize: 8.0,
+        farmingType: 'Cash Crops & Spices',
+        irrigation: 'Sprinkler System',
+        mandi: 'Yeshwanthpur APMC - Bengaluru',
+        bankAccount: 'mreddy@icici'
+      }
+    ];
+
+    // Real-Time Field-Level Validation (JavaScript Client-Side)
+    function validateField(fieldName) {
+      let isValid = true;
+
+      // 1. Farmer Name: At least 3 chars, letters and spaces only
+      if (fieldName === 'farmerName') {
+        const val = document.getElementById('inp-farmerName').value.trim();
+        const err = document.getElementById('err-farmerName');
+        const ico = document.getElementById('ico-farmerName');
+        const inp = document.getElementById('inp-farmerName');
+        const nameRegex = /^[a-zA-Z\s.]{3,50}$/;
+
+        if (!nameRegex.test(val)) {
+          err.classList.remove('hidden');
+          ico.className = 'fa-solid fa-circle-xmark text-rose-500 absolute right-3.5 top-3 text-sm';
+          inp.classList.add('border-rose-400', 'bg-rose-50/50');
+          inp.classList.remove('border-emerald-400');
+          isValid = false;
+        } else {
+          err.classList.add('hidden');
+          ico.className = 'fa-solid fa-circle-check text-emerald-600 absolute right-3.5 top-3 text-sm';
+          inp.classList.remove('border-rose-400', 'bg-rose-50/50');
+          inp.classList.add('border-emerald-400');
+        }
+      }
+
+      // 2. Mobile: Exactly 10 digits starting with 6, 7, 8, or 9
+      if (fieldName === 'mobile') {
+        const val = document.getElementById('inp-mobile').value.trim();
+        const err = document.getElementById('err-mobile');
+        const ico = document.getElementById('ico-mobile');
+        const inp = document.getElementById('inp-mobile');
+        const mobileRegex = /^[6-9]\d{9}$/;
+
+        if (!mobileRegex.test(val)) {
+          err.classList.remove('hidden');
+          ico.className = 'fa-solid fa-circle-xmark text-rose-500 absolute right-3.5 top-3 text-sm';
+          inp.classList.add('border-rose-400', 'bg-rose-50/50');
+          inp.classList.remove('border-emerald-400');
+          isValid = false;
+        } else {
+          err.classList.add('hidden');
+          ico.className = 'fa-solid fa-circle-check text-emerald-600 absolute right-3.5 top-3 text-sm';
+          inp.classList.remove('border-rose-400', 'bg-rose-50/50');
+          inp.classList.add('border-emerald-400');
+        }
+      }
+
+      // 3. Kisan ID: min 4 chars
+      if (fieldName === 'kisanId') {
+        const val = document.getElementById('inp-kisanId').value.trim();
+        const err = document.getElementById('err-kisanId');
+        const ico = document.getElementById('ico-kisanId');
+        const inp = document.getElementById('inp-kisanId');
+
+        if (val.length < 4) {
+          err.classList.remove('hidden');
+          ico.className = 'fa-solid fa-circle-xmark text-rose-500 absolute right-3.5 top-3 text-sm';
+          inp.classList.add('border-rose-400', 'bg-rose-50/50');
+          inp.classList.remove('border-emerald-400');
+          isValid = false;
+        } else {
+          err.classList.add('hidden');
+          ico.className = 'fa-solid fa-circle-check text-emerald-600 absolute right-3.5 top-3 text-sm';
+          inp.classList.remove('border-rose-400', 'bg-rose-50/50');
+          inp.classList.add('border-emerald-400');
+        }
+      }
+
+      // 4. Email: standard regex
+      if (fieldName === 'email') {
+        const val = document.getElementById('inp-email').value.trim();
+        const err = document.getElementById('err-email');
+        const ico = document.getElementById('ico-email');
+        const inp = document.getElementById('inp-email');
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailRegex.test(val)) {
+          err.classList.remove('hidden');
+          ico.className = 'fa-solid fa-circle-xmark text-rose-500 absolute right-3.5 top-3 text-sm';
+          inp.classList.add('border-rose-400', 'bg-rose-50/50');
+          inp.classList.remove('border-emerald-400');
+          isValid = false;
+        } else {
+          err.classList.add('hidden');
+          ico.className = 'fa-solid fa-circle-check text-emerald-600 absolute right-3.5 top-3 text-sm';
+          inp.classList.remove('border-rose-400', 'bg-rose-50/50');
+          inp.classList.add('border-emerald-400');
+        }
+      }
+
+      // 5. Age: between 18 and 90
+      if (fieldName === 'age') {
+        const val = parseInt(document.getElementById('inp-age').value);
+        const err = document.getElementById('err-age');
+        const ico = document.getElementById('ico-age');
+        const inp = document.getElementById('inp-age');
+
+        if (isNaN(val) || val < 18 || val > 90) {
+          err.classList.remove('hidden');
+          ico.className = 'fa-solid fa-circle-xmark text-rose-500 absolute right-3 top-3 text-sm';
+          inp.classList.add('border-rose-400', 'bg-rose-50/50');
+          inp.classList.remove('border-emerald-400');
+          isValid = false;
+        } else {
+          err.classList.add('hidden');
+          ico.className = 'fa-solid fa-circle-check text-emerald-600 absolute right-3 top-3 text-sm';
+          inp.classList.remove('border-rose-400', 'bg-rose-50/50');
+          inp.classList.add('border-emerald-400');
+        }
+      }
+
+      // 6. Address: min 5 chars
+      if (fieldName === 'address') {
+        const val = document.getElementById('inp-address').value.trim();
+        const err = document.getElementById('err-address');
+        const ico = document.getElementById('ico-address');
+        const inp = document.getElementById('inp-address');
+
+        if (val.length < 5) {
+          err.classList.remove('hidden');
+          ico.className = 'fa-solid fa-circle-xmark text-rose-500 absolute right-3.5 top-3 text-sm';
+          inp.classList.add('border-rose-400', 'bg-rose-50/50');
+          inp.classList.remove('border-emerald-400');
+          isValid = false;
+        } else {
+          err.classList.add('hidden');
+          ico.className = 'fa-solid fa-circle-check text-emerald-600 absolute right-3.5 top-3 text-sm';
+          inp.classList.remove('border-rose-400', 'bg-rose-50/50');
+          inp.classList.add('border-emerald-400');
+        }
+      }
+
+      // 7. Farm Land Size: > 0 and <= 500
+      if (fieldName === 'farmSize') {
+        const val = parseFloat(document.getElementById('inp-farmSize').value);
+        const err = document.getElementById('err-farmSize');
+        const ico = document.getElementById('ico-farmSize');
+        const inp = document.getElementById('inp-farmSize');
+
+        if (isNaN(val) || val <= 0 || val > 500) {
+          err.classList.remove('hidden');
+          ico.className = 'fa-solid fa-circle-xmark text-rose-500 absolute right-3.5 top-3 text-sm';
+          inp.classList.add('border-rose-400', 'bg-rose-50/50');
+          inp.classList.remove('border-emerald-400');
+          isValid = false;
+        } else {
+          err.classList.add('hidden');
+          ico.className = 'fa-solid fa-circle-check text-emerald-600 absolute right-3.5 top-3 text-sm';
+          inp.classList.remove('border-rose-400', 'bg-rose-50/50');
+          inp.classList.add('border-emerald-400');
+        }
+      }
+
+      // 8. Bank Account: min 4 chars
+      if (fieldName === 'bankAccount') {
+        const val = document.getElementById('inp-bankAccount').value.trim();
+        const err = document.getElementById('err-bankAccount');
+        const ico = document.getElementById('ico-bankAccount');
+        const inp = document.getElementById('inp-bankAccount');
+
+        if (val.length < 4) {
+          err.classList.remove('hidden');
+          ico.className = 'fa-solid fa-circle-xmark text-rose-500 absolute right-3.5 top-3 text-sm';
+          inp.classList.add('border-rose-400', 'bg-rose-50/50');
+          inp.classList.remove('border-emerald-400');
+          isValid = false;
+        } else {
+          err.classList.add('hidden');
+          ico.className = 'fa-solid fa-circle-check text-emerald-600 absolute right-3.5 top-3 text-sm';
+          inp.classList.remove('border-rose-400', 'bg-rose-50/50');
+          inp.classList.add('border-emerald-400');
+        }
+      }
+
+      updateLivePreview();
+      updateCompletionMeter();
+      return isValid;
+    }
+
+    // Dynamic Live Preview of Active Farmer Card
+    function updateLivePreview() {
+      const name = document.getElementById('inp-farmerName').value.trim() || 'New Farmer';
+      const kisanId = document.getElementById('inp-kisanId').value.trim() || 'KA-KISAN-NEW';
+      const district = document.getElementById('inp-district').value;
+      const state = document.getElementById('inp-state').value;
+      const age = document.getElementById('inp-age').value || '--';
+      const farmSize = document.getElementById('inp-farmSize').value || '0';
+      const farmingType = document.getElementById('inp-farmingType').value;
+      const mandi = document.getElementById('inp-mandi').value;
+      const mobile = document.getElementById('inp-mobile').value.trim() || '----------';
+      const bank = document.getElementById('inp-bankAccount').value.trim() || 'Pending';
+
+      document.getElementById('preview-avatar-letter').innerText = name.charAt(0).toUpperCase() || 'F';
+      document.getElementById('preview-kisan-id').innerText = kisanId.toUpperCase();
+      document.getElementById('preview-name').innerText = name;
+      document.getElementById('preview-location').innerText = `${district}, ${state} • Age ${age}`;
+      document.getElementById('preview-type').innerText = `${farmingType} • ${farmSize} Acres`;
+      document.getElementById('preview-mandi').innerText = mandi;
+      document.getElementById('preview-contact').innerText = `📱 ${mobile}`;
+      document.getElementById('preview-bank').innerText = `DBT: ${bank}`;
+    }
+
+    // Update Profile Completion Meter
+    function updateCompletionMeter() {
+      const fields = ['farmerName', 'mobile', 'kisanId', 'email', 'age', 'address', 'farmSize', 'bankAccount'];
+      let validCount = 0;
+
+      const nameVal = document.getElementById('inp-farmerName').value.trim();
+      if (/^[a-zA-Z\s.]{3,50}$/.test(nameVal)) validCount++;
+
+      const mobileVal = document.getElementById('inp-mobile').value.trim();
+      if (/^[6-9]\d{9}$/.test(mobileVal)) validCount++;
+
+      const kisanVal = document.getElementById('inp-kisanId').value.trim();
+      if (kisanVal.length >= 4) validCount++;
+
+      const emailVal = document.getElementById('inp-email').value.trim();
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) validCount++;
+
+      const ageVal = parseInt(document.getElementById('inp-age').value);
+      if (!isNaN(ageVal) && ageVal >= 18 && ageVal <= 90) validCount++;
+
+      const addrVal = document.getElementById('inp-address').value.trim();
+      if (addrVal.length >= 5) validCount++;
+
+      const sizeVal = parseFloat(document.getElementById('inp-farmSize').value);
+      if (!isNaN(sizeVal) && sizeVal > 0 && sizeVal <= 500) validCount++;
+
+      const bankVal = document.getElementById('inp-bankAccount').value.trim();
+      if (bankVal.length >= 4) validCount++;
+
+      const pct = Math.round((validCount / fields.length) * 100);
+      document.getElementById('val-completion-pct').innerText = `${pct}%`;
+      const bar = document.getElementById('val-completion-bar');
+      bar.style.width = `${pct}%`;
+
+      if (pct === 100) {
+        bar.className = 'bg-emerald-500 h-2 rounded-full transition-all duration-300';
+      } else if (pct >= 50) {
+        bar.className = 'bg-amber-500 h-2 rounded-full transition-all duration-300';
+      } else {
+        bar.className = 'bg-rose-500 h-2 rounded-full transition-all duration-300';
+      }
+    }
+
+    // 1-Click Quick Fill Preset Loader
+    function loadFarmerPreset(name, mobile, email, kisanId, age, gender, state, district, address, farmSize, farmingType, irrigation, mandi, bank) {
+      document.getElementById('inp-farmerName').value = name;
+      document.getElementById('inp-mobile').value = mobile;
+      document.getElementById('inp-email').value = email;
+      document.getElementById('inp-kisanId').value = kisanId;
+      document.getElementById('inp-age').value = age;
+      document.getElementById('inp-gender').value = gender;
+      document.getElementById('inp-state').value = state;
+      document.getElementById('inp-district').value = district;
+      document.getElementById('inp-address').value = address;
+      document.getElementById('inp-farmSize').value = farmSize;
+      document.getElementById('inp-farmingType').value = farmingType;
+      document.getElementById('inp-irrigation').value = irrigation;
+      document.getElementById('inp-mandi').value = mandi;
+      document.getElementById('inp-bankAccount').value = bank;
+
+      // Run validation on all
+      validateField('farmerName');
+      validateField('mobile');
+      validateField('kisanId');
+      validateField('email');
+      validateField('age');
+      validateField('address');
+      validateField('farmSize');
+      validateField('bankAccount');
+    }
+
+    // Handle Form Submit
+    function handleFarmerSubmit(e) {
+      e.preventDefault();
+
+      const v1 = validateField('farmerName');
+      const v2 = validateField('mobile');
+      const v3 = validateField('kisanId');
+      const v4 = validateField('email');
+      const v5 = validateField('age');
+      const v6 = validateField('address');
+      const v7 = validateField('farmSize');
+      const v8 = validateField('bankAccount');
+
+      if (!v1 || !v2 || !v3 || !v4 || !v5 || !v6 || !v7 || !v8) {
+        document.getElementById('stat-val-status').innerHTML = '<span class="w-3 h-3 rounded-full bg-rose-500"></span> Validation Failed';
+        if (typeof showToast !== 'undefined') {
+          showToast('Validation Error', 'Please correct the highlighted fields with red markers.', 'error');
+        }
+        return;
+      }
+
+      const newFarmer = {
+        id: document.getElementById('inp-kisanId').value.trim().toUpperCase(),
+        name: document.getElementById('inp-farmerName').value.trim(),
+        mobile: document.getElementById('inp-mobile').value.trim(),
+        email: document.getElementById('inp-email').value.trim(),
+        age: parseInt(document.getElementById('inp-age').value),
+        gender: document.getElementById('inp-gender').value,
+        state: document.getElementById('inp-state').value,
+        district: document.getElementById('inp-district').value,
+        address: document.getElementById('inp-address').value.trim(),
+        farmSize: parseFloat(document.getElementById('inp-farmSize').value),
+        farmingType: document.getElementById('inp-farmingType').value,
+        irrigation: document.getElementById('inp-irrigation').value,
+        mandi: document.getElementById('inp-mandi').value,
+        bankAccount: document.getElementById('inp-bankAccount').value.trim()
+      };
+
+      // Check duplicate ID
+      const existingIdx = registeredFarmers.findIndex(f => f.id === newFarmer.id);
+      if (existingIdx >= 0) {
+        registeredFarmers[existingIdx] = newFarmer;
+      } else {
+        registeredFarmers.unshift(newFarmer);
+      }
+
+      renderFarmersTable();
+
+      document.getElementById('stat-val-status').innerHTML = '<span class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span> Validated &amp; Added!';
+      if (typeof showToast !== 'undefined') {
+        showToast('Success', `Farmer ${newFarmer.name} registered and validated!`, 'success');
+      }
+
+      setTimeout(() => {
+        document.getElementById('stat-val-status').innerHTML = '<span class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span> 100% Active';
+      }, 3000);
+    }
+
+    // Reset Form
+    function resetFarmerForm() {
+      document.getElementById('farmer-registration-form').reset();
+      document.getElementById('inp-farmerName').value = '';
+      document.getElementById('inp-mobile').value = '';
+      document.getElementById('inp-email').value = '';
+      document.getElementById('inp-kisanId').value = '';
+      document.getElementById('inp-address').value = '';
+      document.getElementById('inp-bankAccount').value = '';
+      updateLivePreview();
+      updateCompletionMeter();
+    }
+
+    // Delete Farmer
+    function deleteFarmer(id) {
+      registeredFarmers = registeredFarmers.filter(f => f.id !== id);
+      renderFarmersTable();
+      if (typeof showToast !== 'undefined') {
+        showToast('Deleted', `Record ${id} removed from client register.`, 'info');
+      }
+    }
+
+    // View Farmer Card Modal
+    function viewFarmerModal(id) {
+      const f = registeredFarmers.find(item => item.id === id);
+      if (!f) return;
+
+      document.getElementById('modal-farmer-name').innerText = f.name;
+      document.getElementById('modal-kisan-id').innerText = f.id;
+      document.getElementById('modal-mobile').innerText = f.mobile;
+      document.getElementById('modal-email').innerText = f.email;
+      document.getElementById('modal-location').innerText = `${f.district}, ${f.state} (Age ${f.age}, ${f.gender})`;
+      document.getElementById('modal-land').innerText = `${f.farmSize} Acres`;
+      document.getElementById('modal-type').innerText = f.farmingType;
+      document.getElementById('modal-irrigation').innerText = f.irrigation;
+      document.getElementById('modal-mandi').innerText = f.mandi;
+      document.getElementById('modal-bank').innerText = f.bankAccount;
+
+      document.getElementById('farmer-modal').classList.remove('hidden');
+    }
+
+    function closeFarmerModal() {
+      document.getElementById('farmer-modal').classList.add('hidden');
+    }
+
+    // Restore Defaults
+    function restoreDefaultFarmers() {
+      registeredFarmers = [
+        {
+          id: 'KA-KISAN-4812',
+          name: 'Ramesh Gowda',
+          mobile: '9845123456',
+          email: 'ramesh.gowda@kisan.in',
+          age: 46,
+          gender: 'Male',
+          state: 'Karnataka',
+          district: 'Mandya',
+          address: 'Pandavapura Hobli, Melukote Road',
+          farmSize: 5.5,
+          farmingType: 'Organic Farming',
+          irrigation: 'Canal / River Water',
+          mandi: 'Mysuru Bandipalya Mandi',
+          bankAccount: 'ramesh@sbi'
+        },
+        {
+          id: 'KA-KISAN-9021',
+          name: 'Lakshmi Devi',
+          mobile: '9448109876',
+          email: 'lakshmi.kolar@mandi.org',
+          age: 42,
+          gender: 'Female',
+          state: 'Karnataka',
+          district: 'Kolar',
+          address: 'Srinivaspur Taluk, Tomato Belt',
+          farmSize: 3.2,
+          farmingType: 'Commercial Horticulture',
+          irrigation: 'Borewell & Drip Irrigation',
+          mandi: 'Kolar APMC Market Yard',
+          bankAccount: 'lakshmi@axis'
+        },
+        {
+          id: 'KA-KISAN-6734',
+          name: 'Basavaraj Patil',
+          mobile: '9980345678',
+          email: 'basavaraj.patil@agri.gov.in',
+          age: 52,
+          gender: 'Male',
+          state: 'Karnataka',
+          district: 'Belagavi',
+          address: 'Chikkodi Village, Nipani Border',
+          farmSize: 12.0,
+          farmingType: 'Food Grains & Cereals',
+          irrigation: 'Borewell & Drip Irrigation',
+          mandi: 'Belagavi APMC Market',
+          bankAccount: 'basavaraj@pnb'
+        },
+        {
+          id: 'KA-KISAN-3109',
+          name: 'Manjunath Reddy',
+          mobile: '9731298765',
+          email: 'm.reddy@kisanmail.com',
+          age: 38,
+          gender: 'Male',
+          state: 'Karnataka',
+          district: 'Ballari',
+          address: 'Siruguppa Road, Kampli',
+          farmSize: 8.0,
+          farmingType: 'Cash Crops & Spices',
+          irrigation: 'Sprinkler System',
+          mandi: 'Yeshwanthpur APMC - Bengaluru',
+          bankAccount: 'mreddy@icici'
+        }
+      ];
+      renderFarmersTable();
+    }
+
+    // Clear All
+    function clearAllFarmers() {
+      if (confirm('Clear all registered farmers from this browser session?')) {
+        registeredFarmers = [];
+        renderFarmersTable();
+      }
+    }
+
+    // Filter Table
+    function filterFarmersTable() {
+      const q = document.getElementById('table-search-input').value.toLowerCase().trim();
+      renderFarmersTable(q);
+    }
+
+    // Render Farmers Table & KPI Stats
+    function renderFarmersTable(query = '') {
+      const tbody = document.getElementById('farmers-table-body');
+      tbody.innerHTML = '';
+
+      const filtered = registeredFarmers.filter(f => {
+        if (!query) return true;
+        return f.name.toLowerCase().includes(query) ||
+               f.id.toLowerCase().includes(query) ||
+               f.district.toLowerCase().includes(query) ||
+               f.farmingType.toLowerCase().includes(query) ||
+               f.mandi.toLowerCase().includes(query);
+      });
+
+      let totalLand = 0;
+      const uniqueMandis = new Set();
+
+      registeredFarmers.forEach(f => {
+        totalLand += f.farmSize;
+        uniqueMandis.add(f.mandi);
+      });
+
+      // Update KPI Cards
+      document.getElementById('stat-total-farmers').innerHTML = `${registeredFarmers.length} <span class="text-sm font-medium text-gray-500">Producers</span>`;
+      document.getElementById('stat-total-land').innerHTML = `${totalLand.toFixed(1)} <span class="text-sm font-medium text-gray-500">Acres</span>`;
+      document.getElementById('stat-total-mandis').innerHTML = `${uniqueMandis.size} <span class="text-sm font-medium text-gray-500">Yards</span>`;
+      document.getElementById('table-record-count').innerText = `Showing ${filtered.length} of ${registeredFarmers.length} registered farmers`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="text-center py-8 text-gray-400">
+              <i class="fa-solid fa-folder-open text-2xl mb-1 block"></i>
+              No farmers matching search criteria.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      filtered.forEach(f => {
+        let typeBadge = 'bg-emerald-100 text-emerald-800 border-emerald-200';
+        if (f.farmingType.includes('Horticulture')) typeBadge = 'bg-rose-100 text-rose-800 border-rose-200';
+        else if (f.farmingType.includes('Grains')) typeBadge = 'bg-amber-100 text-amber-800 border-amber-200';
+        else if (f.farmingType.includes('Cash')) typeBadge = 'bg-purple-100 text-purple-800 border-purple-200';
+        else if (f.farmingType.includes('Dairy')) typeBadge = 'bg-sky-100 text-sky-800 border-sky-200';
+
+        const row = document.createElement('tr');
+        row.className = 'hover:bg-gray-50/80 transition';
+        row.innerHTML = `
+          <td class="py-3 px-3 font-mono font-bold text-gray-900">${f.id}</td>
+          <td class="py-3 px-3">
+            <strong class="text-gray-900 block font-bold">${f.name}</strong>
+            <span class="text-[11px] text-gray-500">${f.age} yrs &bull; ${f.gender}</span>
+          </td>
+          <td class="py-3 px-3">
+            <span class="block text-gray-900 font-mono text-[11px]">📱 ${f.mobile}</span>
+            <span class="text-gray-500 text-[11px] truncate block max-w-[150px]">✉️ ${f.email}</span>
+          </td>
+          <td class="py-3 px-3">
+            <strong class="text-gray-800 block">${f.district}</strong>
+            <span class="text-[11px] text-amber-700 font-semibold truncate block max-w-[140px]">${f.mandi}</span>
+          </td>
+          <td class="py-3 px-3 text-right font-extrabold text-emerald-700 font-mono">
+            ${f.farmSize.toFixed(1)} <span class="text-[10px] text-gray-500 font-normal">Acres</span>
+          </td>
+          <td class="py-3 px-3">
+            <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold border ${typeBadge}">
+              ${f.farmingType}
+            </span>
+          </td>
+          <td class="py-3 px-3 text-center">
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <i class="fa-solid fa-check text-[9px]"></i> Verified
+            </span>
+          </td>
+          <td class="py-3 px-3 text-center">
+            <div class="flex items-center justify-center gap-1.5">
+              <button onclick="viewFarmerModal('${f.id}')" class="px-2 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-md text-[11px] font-bold transition" title="View Digital Smart Card">
+                <i class="fa-solid fa-id-card"></i> Card
+              </button>
+              <button onclick="deleteFarmer('${f.id}')" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 rounded-md text-[11px] font-bold transition" title="Delete record">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      ComponentRenderer.renderNavbar('app-navbar');
+      ComponentRenderer.renderFooter('app-footer');
+      renderFarmersTable();
+      updateLivePreview();
+      updateCompletionMeter();
+    });
+  </script>
+</body>
+</html>
